@@ -18,10 +18,19 @@
   <div class="stage" id="stage" aria-hidden="true"></div>
   <div class="shade" aria-hidden="true"></div>
 
+  <!-- 붓으로 찍은 모양의 따옴표 (닫는 따옴표 ’ 모양, 여는 따옴표는 뒤집어서 사용) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <path id="qmark" fill="#fff" d="M10.5 1.5c5 0 8.5 3.6 8.5 8.6 0 9.4-6.2 18.6-15.8 24.4-.7.4-1.3-.3-.8-.9 4.3-5 6.7-9.6 6.9-14.2C4.5 19 2 15.4 2 10.6 2 5.3 5.6 1.5 10.5 1.5z"/>
+  </svg>
+
+  <!-- 붓글씨 이미지(흰 글씨, 배경 투명) -->
   <div class="center">
-    <p class="mount">本覺山 · 본각산</p>
-    <h1><span class="ko"><span class="tall">진성사</span></span><span class="hanja"><span class="tall">眞性寺</span></span></h1>
-    <p class="words"><span class="tall">“본디 무엇이냐.”</span></p>
+    <h1><img class="t-name" src="images/title-jinseongsa.png" alt="진성사"></h1>
+    <img class="t-line" src="images/title-line.png" alt="">
+    <p class="words">
+      <span class="s1"><svg class="q open" viewBox="0 0 20 36" aria-hidden="true"><use href="#qmark"/></svg><img class="t-bondi" src="images/title-bondi.png" alt="‘본디 무엇이냐.’"><svg class="q" viewBox="0 0 20 36" aria-hidden="true"><use href="#qmark"/></svg></span>
+      <img class="t-myeong" src="images/title-myeongmok.png" alt="본래의 명목을 찾는다.">
+    </p>
   </div>
 
   <nav class="menu" aria-label="진성사 바로가기">
