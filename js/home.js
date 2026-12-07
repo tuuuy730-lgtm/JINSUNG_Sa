@@ -18,3 +18,15 @@
     }
   });
 }
+
+// 맨 위로 버튼: 조금 내려가면 나타나고, 누르면 맨 위로 이동
+{
+  const totop = document.getElementById('totop');
+  const check = () => totop.classList.toggle('show', window.scrollY > 400);
+  window.addEventListener('scroll', check, { passive: true });
+  check();
+  totop.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}

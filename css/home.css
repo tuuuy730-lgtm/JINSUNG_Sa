@@ -41,8 +41,10 @@ h2 { font-size: clamp(26px, 3.2vw, 36px); margin-bottom: 14px; }
   border-bottom: 1px solid var(--line);
 }
 .logo { display: flex; align-items: baseline; gap: 10px; }
-.logo strong { font-family: "Nanum Brush Script", serif; font-weight: 400; font-size: 34px; line-height: 1; }
-.logo small { font-family: "Nanum Myeongjo", serif; font-size: 13px; color: var(--sup); letter-spacing: .2em; }
+/* 헤더 로고와 첫 화면 글씨: 궁서체 (윈도우 기본 글꼴, 없는 기기에서는 Song Myung) */
+.logo strong, .logo small, .hero-txt { font-family: "Gungsuh", "궁서", "GungSeo", "Song Myung", serif; }
+.logo strong { font-weight: 400; font-size: 30px; line-height: 1; }
+.logo small { font-size: 13px; color: var(--sup); letter-spacing: .2em; }
 .nav { display: flex; gap: clamp(14px, 2vw, 30px); font-weight: 500; font-size: 15px; }
 .nav a:hover { color: var(--acc); }
 .nav .vr { color: var(--acc); font-weight: 700; }
@@ -66,8 +68,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,22,24,.7), rgba(20,22,24,.1) 55%); }
 .hero-txt { position: absolute; left: max(5vw, 16px); right: max(5vw, 16px); bottom: clamp(32px, 6vw, 72px); z-index: 1; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
-.kicker { margin: 0 0 8px; font-family: "Nanum Myeongjo", serif; letter-spacing: .4em; color: #E2CC9A; }
-.hero h1 { font-family: "Nanum Brush Script", serif; font-weight: 400; font-size: clamp(52px, 8vw, 104px); line-height: 1; }
+.kicker { margin: 0 0 8px; letter-spacing: .4em; color: #E2CC9A; }
+.hero h1 { font-family: inherit; font-weight: 400; font-size: clamp(40px, 6vw, 76px); line-height: 1.15; }
 .hero-txt p:last-child { margin: 12px 0 0; font-size: clamp(16px, 1.6vw, 19px); }
 
 /* ── 바로가기 ── */
@@ -102,7 +104,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .spot figure { margin: 0; overflow: hidden; border-radius: 4px; box-shadow: 0 10px 30px rgba(30,33,36,.15); }
 .spot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .8s ease; }
 .spot figure:hover img { transform: scale(1.04); }
-.crop-pagoda { object-position: 84% 60%; }
+/* 대웅전 사진에서 오른쪽 석탑 부분만 확대 */
+.crop-pagoda { transform: scale(1.7); transform-origin: 100% 62%; }
+.spot figure:hover .crop-pagoda { transform: scale(1.75); }
 .no { display: inline-block; font-size: 13px; font-weight: 600; color: var(--sup); border: 1px solid var(--sup); border-radius: 999px; padding: 2px 12px; margin-bottom: 12px; }
 .spot h3 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 12px; }
 .spot h3 small { font-size: .55em; font-weight: 400; color: var(--gold); letter-spacing: .2em; margin-left: 8px; }
@@ -178,3 +182,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   html { scroll-behavior: auto; }
   .spot img { transition: none; }
 }
+
+/* ── 맨 위로 버튼 (오른쪽 아래, 동그란 모양) ── */
+.totop {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .25);
+  box-shadow: 0 6px 18px rgba(30, 33, 36, .3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .3s, transform .3s, visibility .3s, background .2s;
+}
+.totop.show { opacity: 1; visibility: visible; transform: none; }
+.totop:hover { background: #962F25; }
+.totop svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
