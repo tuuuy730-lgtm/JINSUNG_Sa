@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko" data-p="a">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진성사 디자인 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE  고요한 산사, 전통의 뼈대에 깊은 색 몇 가지와 넉넉한 여백
+   IDEA   산 아래에서 대웅전까지 오르는 길: 화면을 내릴수록 절 안으로 들어간다
+   PICTURE 겹겹의 산 능선과 안개 속 전각을 그린 첫 화면, 전각별 그림 갤러리
+   COLOUR 한지 바탕 + 먹, 심홍 포인트, 석록 보조, 금니 선 (시안 A/B/C 전환)
+   TYPE   Noto Serif KR(제목) + Pretendard(본문)
+   LAYOUT 휴대폰: 그림 → 제목 → 바로가기 순서로 한 줄씩 / PC: 넓은 띠 단위 구성 */
+:root{color-scheme:light;--ink:#1E2124;--paper:#F2EDE3;--acc:#7E2A22;--sup:#2E5A55;--gold:#A8864F}
+html[data-p=b]{--ink:#1B2436;--paper:#EEEAE0;--acc:#9A4B2C;--sup:#2F4A6B;--gold:#B39256}
+html[data-p=c]{--ink:#241C22;--paper:#F1ECE4;--acc:#5E2A3E;--sup:#4B6650;--gold:#A9894A}
+:root{--m1:color-mix(in srgb,var(--sup) 22%,var(--paper));--m2:color-mix(in srgb,var(--sup) 42%,var(--paper));--m3:color-mix(in srgb,var(--sup) 70%,var(--ink));--m4:color-mix(in srgb,var(--sup) 35%,var(--ink));--stone:color-mix(in srgb,var(--paper) 62%,var(--ink));--stone2:color-mix(in srgb,var(--paper) 42%,var(--ink));--line:color-mix(in srgb,var(--ink) 14%,transparent);--soft:color-mix(in srgb,var(--paper) 88%,var(--sup))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;transition:background .3s}
+h1,h2,h3,.serif{font-family:"Noto Serif KR",serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0}
+h2{font-size:clamp(24px,3vw,32px);text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.f-ink{fill:var(--ink)}.f-acc{fill:var(--acc)}.f-sup{fill:var(--sup)}.f-gold{fill:var(--gold)}.f-paper{fill:var(--paper)}.f-stone{fill:var(--stone)}.f-stone2{fill:var(--stone2)}.f-m1{fill:var(--m1)}.f-m2{fill:var(--m2)}.f-m3{fill:var(--m3)}.f-m4{fill:var(--m4)}
+.s-gold{stroke:var(--gold);fill:none}
+.st-sky1{stop-color:color-mix(in srgb,var(--sup) 30%,var(--paper))}.st-sky2{stop-color:var(--paper)}
+.st-n1{stop-color:color-mix(in srgb,var(--ink) 92%,var(--sup))}.st-n2{stop-color:color-mix(in srgb,var(--sup) 55%,var(--ink))}
+
+/* 시안 전환 막대 */
+.pick{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px max(5vw,16px);background:#141414;color:#eee;font-size:14px}
+.pick b{font-weight:600;margin-right:4px}
+.pick button{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px;border:1px solid #444;border-radius:999px;background:#222;color:#eee}
+.pick button[aria-pressed=true]{border-color:#eee;background:#333}
+.dots{display:flex}.dots i{width:14px;height:14px;border-radius:50%;margin-left:-4px;border:1.5px solid #222}
+.sw{display:flex;flex-wrap:wrap;gap:6px;width:100%;font-size:13px;color:#bbb}
+.sw span{display:flex;align-items:center;gap:6px;padding-right:10px}.sw i{width:12px;height:12px;border-radius:3px}
+
+/* 상단 메뉴 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:baseline;gap:8px}
+.logo strong{font-size:24px}.logo small{font-size:13px;color:var(--sup);letter-spacing:.1em}
+.nav{display:flex;gap:clamp(14px,2vw,28px);font-size:15px;font-weight:500}
+.nav a:hover{color:var(--acc)}
+.nav .vr{color:var(--acc)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink)}
+@media(max-width:900px){.nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:10}.nav a{padding:14px max(5vw,16px);border-top:1px solid var(--line)}.nav.open{display:flex}.burger{display:block}.top{position:relative}}
+
+/* 첫 화면 */
+.hero{position:relative;height:clamp(560px,82svh,760px);overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:clamp(36px,7vw,90px) max(5vw,16px)}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:1.05}
+.hero p{margin:16px 0 26px;font-size:17px;max-width:24em}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:600;border:1px solid var(--ink)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.btn:focus-visible,.pick button:focus-visible,.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* 바로가기 */
+.quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--paper)}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 6px;font-size:14px;font-weight:500;border-right:1px solid var(--line)}
+.quick a:last-child{border-right:0}
+.quick a:hover{background:var(--soft)}
+.quick svg{width:30px;height:30px;stroke:var(--sup);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.quick a:last-child svg{stroke:var(--acc)}
+@media(max-width:600px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.quick a:nth-child(3){border-right:0}.quick a:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+
+/* 참배 안내 + 일정 */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{border-top:2px solid var(--ink);padding-top:18px}
+.box h2{margin-bottom:16px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows .t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.cal li{justify-content:flex-start}
+.cal .d{width:4.2em;flex:none;color:var(--acc);font-family:"Noto Serif KR",serif;font-weight:700;font-size:18px}
+.cal small{display:block;color:color-mix(in srgb,var(--ink) 65%,var(--paper));font-size:14px}
+.note{font-size:13px;color:color-mix(in srgb,var(--ink) 60%,var(--paper));margin-top:12px}
+
+/* 갤러리 */
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;background:none;color:var(--ink);font-size:18px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(78vw,420px);margin:0;scroll-snap-align:start}
+.gal svg{display:block;width:100%;aspect-ratio:4/3;border-radius:4px}
+.gal figcaption{padding-top:10px}
+.gal figcaption b{font-family:"Noto Serif KR",serif;font-size:18px;display:block}
+.gal figcaption span{font-size:14px;color:color-mix(in srgb,var(--ink) 70%,var(--paper))}
+
+/* 가상 사찰 띠 */
+.vrband{background:var(--ink);color:var(--paper)}
+.vrband .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.vrband svg{width:100%;aspect-ratio:4/3;display:block;border-radius:4px}
+.vrband p{opacity:.85;margin:14px 0 24px}
+.vrband .btn{border-color:var(--gold);color:var(--paper)}
+@media(max-width:760px){.vrband .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* 등산로 */
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:24px;position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:15px;border-top:2px dashed var(--sup)}
+.route div{position:relative;text-align:center;padding:0 4px}
+.route i{display:block;width:32px;height:32px;margin:0 auto 10px;border-radius:50%;background:var(--paper);border:2px solid var(--sup)}
+.route div:last-child i{background:var(--acc);border-color:var(--acc)}
+.route b{display:block;font-family:"Noto Serif KR",serif}
+.route span{font-size:14px;white-space:nowrap}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.route::before{left:15px;right:auto;top:16px;bottom:16px;border-top:0;border-left:2px dashed var(--sup)}.route div{display:flex;align-items:center;gap:14px;text-align:left;padding:8px 0}.route i{margin:0;flex:none}.route b{margin-right:8px}}
+
+footer{background:color-mix(in srgb,var(--ink) 92%,var(--sup));color:color-mix(in srgb,var(--paper) 80%,transparent);font-size:14px}
+footer strong{color:var(--paper);font-size:20px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+@media(prefers-reduced-motion:no-preference){.fog{animation:drift 26s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(60px)}}}
+</style>
+</head>
+<body>
+
+<div class="pick" role="group" aria-label="색상 시안 고르기">
+  <b>색상 시안</b>
+  <button data-k="a">A 먹·심홍·석록 <span class="dots"><i style="background:#1E2124"></i><i style="background:#7E2A22"></i><i style="background:#2E5A55"></i><i style="background:#A8864F"></i></span></button>
+  <button data-k="b">B 쪽빛·주토 <span class="dots"><i style="background:#1B2436"></i><i style="background:#9A4B2C"></i><i style="background:#2F4A6B"></i><i style="background:#B39256"></i></span></button>
+  <button data-k="c">C 자주·송록 <span class="dots"><i style="background:#241C22"></i><i style="background:#5E2A3E"></i><i style="background:#4B6650"></i><i style="background:#A9894A"></i></span></button>
+  <div class="sw" id="sw"></div>
+</div>
+
+<!-- 공용 그림 부품 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-sky1"/><stop offset="1" class="st-sky2"/></linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-n1"/><stop offset="1" class="st-n2"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <g id="pine">
+      <path class="f-ink" d="M-2 0 C-4 -30 4 -50 -2 -90 L3 -90 C8 -52 2 -30 4 0Z"/>
+      <ellipse cx="-6" cy="-70" rx="36" ry="11"/><ellipse cx="8" cy="-92" rx="28" ry="10"/><ellipse cx="-2" cy="-112" rx="20" ry="8"/>
+    </g>
+    <g id="hall">
+      <rect class="f-stone" x="-125" y="-20" width="250" height="20"/>
+      <rect class="f-stone2" x="-125" y="-6" width="250" height="6"/>
+      <rect class="f-stone2" x="-28" y="-20" width="56" height="20"/>
+      <rect class="f-paper" x="-98" y="-82" width="196" height="62"/>
+      <g class="f-sup" opacity=".55"><rect x="-56" y="-74" width="34" height="54"/><rect x="-17" y="-74" width="34" height="54"/><rect x="22" y="-74" width="34" height="54"/></g>
+      <g class="f-acc"><rect x="-100" y="-82" width="7" height="62"/><rect x="-62" y="-82" width="7" height="62"/><rect x="-23" y="-82" width="7" height="62"/><rect x="16" y="-82" width="7" height="62"/><rect x="55" y="-82" width="7" height="62"/><rect x="93" y="-82" width="7" height="62"/></g>
+      <rect class="f-sup" x="-104" y="-92" width="208" height="10"/>
+      <rect class="f-ink" x="-104" y="-82" width="208" height="5" opacity=".35"/>
+      <path class="f-ink" d="M-150 -104 Q-128 -88 -100 -92 L100 -92 Q128 -88 150 -104 L108 -146 L-108 -146Z"/>
+      <path class="s-gold" stroke-width="2" d="M-146 -101 Q-126 -88 -100 -91 L100 -91 Q126 -88 146 -101"/>
+      <path class="f-ink" d="M-122 -144 L122 -144 Q128 -150 132 -158 Q0 -150 -132 -158 Q-128 -150 -122 -144Z"/>
+      <rect class="f-ink" x="-18" y="-120" width="36" height="16" opacity=".9"/><rect class="s-gold" x="-18" y="-120" width="36" height="16"/>
+    </g>
+    <g id="gate">
+      <rect class="f-acc" x="-52" y="-96" width="9" height="96"/><rect class="f-acc" x="43" y="-96" width="9" height="96"/>
+      <rect class="f-stone2" x="-56" y="-8" width="17" height="8"/><rect class="f-stone2" x="39" y="-8" width="17" height="8"/>
+      <rect class="f-sup" x="-60" y="-104" width="120" height="10"/>
+      <path class="f-ink" d="M-92 -112 Q-76 -100 -58 -104 L58 -104 Q76 -100 92 -112 L64 -138 L-64 -138Z"/>
+      <path class="s-gold" stroke-width="1.5" d="M-89 -110 Q-75 -100 -58 -103 L58 -103 Q75 -100 89 -110"/>
+      <path class="f-ink" d="M-74 -136 L74 -136 Q78 -141 82 -148 Q0 -141 -82 -148 Q-78 -141 -74 -136Z"/>
+      <rect class="f-ink" x="-18" y="-92" width="36" height="15"/><rect class="s-gold" x="-18" y="-92" width="36" height="15"/>
+    </g>
+    <g id="tap">
+      <rect class="f-stone" x="-42" y="-16" width="84" height="16"/><rect class="f-stone2" x="0" y="-16" width="42" height="16"/>
+      <rect class="f-stone" x="-23" y="-58" width="46" height="42"/><rect class="f-stone2" x="0" y="-58" width="23" height="42"/>
+      <path class="f-stone" d="M-40 -58 L40 -58 L34 -66 L-34 -66Z"/>
+      <rect class="f-stone" x="-17" y="-82" width="34" height="16"/><rect class="f-stone2" x="0" y="-82" width="17" height="16"/>
+      <path class="f-stone" d="M-33 -82 L33 -82 L28 -89 L-28 -89Z"/>
+      <rect class="f-stone" x="-13" y="-103" width="26" height="14"/><rect class="f-stone2" x="0" y="-103" width="13" height="14"/>
+      <path class="f-stone" d="M-28 -103 L28 -103 L23 -109 L-23 -109Z"/>
+      <rect class="f-stone2" x="-2.5" y="-132" width="5" height="23"/>
+    </g>
+    <g id="lan">
+      <circle r="26" fill="url(#glow)"/>
+      <line class="s-gold" y1="-22" y2="-9" stroke-width="1"/>
+      <path d="M-11 -2 Q-12 -10 0 -10 Q12 -10 11 -2 Q12 8 0 10 Q-12 8 -11 -2Z"/>
+      <path class="f-gold" d="M-6 9 L6 9 L4 15 L-4 15Z"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="logo" href="#"><strong class="serif">진성사</strong><small>眞性寺</small></a>
+  <nav class="nav" id="nav">
+    <a href="#">진성사</a><a href="#gallery">둘러보기</a><a href="#info">법회·행사</a><a href="#info">진성사 소식</a><a href="#">기도·참여</a><a href="#">산사 체험</a><a class="vr" href="#vr">가상 사찰</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+</header>
+
+<section class="hero">
+  <svg id="heroSvg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="txt">
+    <h1>본디<br>무엇이냐.</h1>
+    <p>깊은 산길을 따라 오르는 절, 진성사. 본래의 나를 찾아 걷는 길입니다.</p>
+    <div class="btns"><a class="btn main" href="#vr">가상 사찰 입장</a><a class="btn" href="#route">오시는 길</a></div>
+  </div>
+</section>
+
+<nav class="quick" aria-label="바로가기">
+  <a href="#route"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>오시는 길</a>
+  <a href="#route"><svg viewBox="0 0 24 24"><path d="M2 20 L9 8 L13 14 L16 10 L22 20Z"/><path d="M9 20 Q11 17 10 15"/></svg>등산로</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M10 3c1 2-1 3 0 5M14 4c1 2-1 3 0 5"/><path d="M5 13h14l-2 8H7z"/><path d="M12 9v4"/></svg>기도 접수</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M6 12c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5z"/><path d="M10 17h4l-1 3h-2z"/></svg>소원 연등</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M2 10 Q12 2 22 10"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>템플스테이</a>
+  <a href="#vr"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>가상 사찰</a>
+</nav>
+
+<section class="band" id="info">
+  <div class="wrap two">
+    <div class="box">
+      <h2>참배 안내</h2>
+      <ul class="rows">
+        <li><span>산문 개방</span><span class="t">06:00 – 18:00</span></li>
+        <li><span>새벽 예불</span><span class="t">04:00</span></li>
+        <li><span>사시 예불</span><span class="t">10:00</span></li>
+        <li><span>저녁 예불</span><span class="t">18:00</span></li>
+        <li><span>입장료</span><span class="t">없음</span></li>
+        <li><span>주차장에서 대웅전까지</span><span class="t">도보 약 35분</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>12월 법회·행사</h2>
+      <ul class="rows cal">
+        <li><span class="d">12.09</span><span>초하루 법회<small>오전 10시 · 대웅전</small></span></li>
+        <li><span class="d">12.16</span><span>약사재일 기도<small>오전 10시 · 대웅전</small></span></li>
+        <li><span class="d">12.22</span><span>동지 기도와 팥죽 나눔<small>종일 · 마당</small></span></li>
+        <li><span class="d">12.26</span><span>지장재일 기도<small>오전 10시 · 명부전</small></span></li>
+        <li><span class="d">12.31</span><span>제야의 종 타종<small>밤 11시 30분 · 범종각</small></span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap note">시안용 예시 내용입니다. 실제 시간과 행사는 나중에 정합니다.</p>
+</section>
+
+<section class="band" id="gallery" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="gal-head"><h2>경내 둘러보기</h2><div class="arrows"><button id="prev" aria-label="이전">←</button><button id="next" aria-label="다음">→</button></div></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band vrband" id="vr">
+  <div class="wrap">
+    <svg id="vrSvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div>
+      <h2>산을 오르지 않아도<br>진성사에 닿는 길</h2>
+      <p>휴대폰 화면을 밀어 일주문부터 대웅전까지 걸어 보세요. 법당에서 삼배를 올리고, 마당에 소원 연등을 달 수 있습니다.</p>
+      <a class="btn" href="#">3D 가상 사찰 입장 (준비 중)</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="route">
+  <div class="wrap">
+    <h2>산길 따라 오시는 길</h2>
+    <div class="route">
+      <div><i></i><b>주차장</b><span>출발</span></div>
+      <div><i></i><b>계곡길</b><span>15분</span></div>
+      <div><i></i><b>일주문</b><span>10분</span></div>
+      <div><i></i><b>천왕문</b><span>5분</span></div>
+      <div><i></i><b>대웅전</b><span>5분</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><strong class="serif">진성사 眞性寺</strong><br>본 사이트는 가상의 사찰을 위한 시안입니다.</div>
+    <div>주소 미정 (가상 사찰)<br>© 진성사</div>
+  </div>
+</footer>
+
+<script>
+{
+  const P={a:["먹","#1E2124","심홍","#7E2A22","석록","#2E5A55","금니","#A8864F","한지","#F2EDE3"],
+           b:["먹남","#1B2436","주토","#9A4B2C","쪽빛","#2F4A6B","금니","#B39256","한지","#EEEAE0"],
+           c:["흑자","#241C22","자주","#5E2A3E","송록","#4B6650","금니","#A9894A","한지","#F1ECE4"]};
+  const sw=document.getElementById('sw');
+  const setP=k=>{
+    document.documentElement.dataset.p=k;
+    document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+    const p=P[k];let h='';for(let i=0;i<p.length;i+=2)h+=`<span><i style="background:${p[i+1]}"></i>${p[i]} ${p[i+1]}</span>`;
+    sw.innerHTML=h;
+    try{localStorage.setItem('jsp-palette',k)}catch(e){}
+  };
+  document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>setP(b.dataset.k)));
+  let saved='a';try{saved=localStorage.getItem('jsp-palette')||'a'}catch(e){}
+  setP(P[saved]?saved:'a');
+
+  const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+
+  const pine=(x,y,s,c)=>`<use href="#pine" class="${c}" transform="translate(${x} ${y}) scale(${s})"/>`;
+  const use=(id,x,y,s)=>`<use href="#${id}" transform="translate(${x} ${y}) scale(${s})"/>`;
+
+  document.getElementById('heroSvg').innerHTML=`
+    <rect width="1200" height="700" fill="url(#sky)"/>
+    <circle class="f-gold" cx="930" cy="150" r="58" opacity=".45"/>
+    <path class="f-m1" d="M0 360 C140 290 250 320 380 270 C500 225 610 300 730 245 C850 195 960 255 1080 210 L1200 225 V700 H0Z"/>
+    <path class="f-m2" d="M0 455 C120 400 230 430 340 385 C460 335 550 400 670 360 C790 322 890 380 1010 340 C1100 312 1160 345 1200 338 V700 H0Z"/>
+    ${pine(560,402,.55,'f-m3')}${pine(600,396,.45,'f-m3')}
+    ${use('gate',500,420,.45)}${use('tap',665,412,.55)}${use('hall',790,405,.62)}
+    ${pine(900,392,.6,'f-m3')}${pine(940,386,.5,'f-m3')}
+    <g class="fog" fill="#fff" opacity=".55"><ellipse cx="300" cy="448" rx="320" ry="26"/><ellipse cx="900" cy="440" rx="380" ry="22"/></g>
+    <path class="f-m3" d="M0 560 C160 500 300 540 440 500 C600 455 760 520 900 488 C1040 458 1120 500 1200 482 V700 H0Z"/>
+    ${pine(90,560,1.1,'f-m4')}${pine(150,548,.9,'f-m4')}${pine(1080,500,1.2,'f-m4')}${pine(1140,520,1,'f-m4')}
+    <path class="f-m4" d="M0 650 C220 610 380 640 560 618 C760 595 960 640 1200 610 V700 H0Z"/>
+    <path class="f-stone" opacity=".7" d="M560 700 C590 670 620 650 640 618 L652 618 C640 650 625 675 610 700Z"/>`;
+
+  const ground=c=>`<rect y="250" width="400" height="50" class="${c}"/>`;
+  const sceneGate=`<rect width="400" height="300" fill="url(#sky)"/>
+    <path class="f-m1" d="M0 150 C80 110 160 130 230 100 C300 75 360 110 400 100 V300 H0Z"/>
+    <path class="f-m2" d="M0 200 C90 170 170 190 250 165 C320 145 370 170 400 162 V300 H0Z"/>
+    ${ground('f-m3')}
+    <path class="f-stone" d="M150 300 L185 222 L215 222 L250 300Z"/>
+    ${use('gate',200,226,1.05)}
+    ${pine(40,300,1.5,'f-m4')}${pine(95,285,1.1,'f-m4')}${pine(330,295,1.4,'f-m4')}${pine(375,300,1.6,'f-m4')}`;
+  const sceneHall=`<rect width="400" height="300" fill="url(#sky)"/>
+    <path class="f-m1" d="M0 140 C90 95 180 120 260 90 C330 70 370 95 400 90 V300 H0Z"/>
+    <path class="f-m2" d="M0 190 C100 165 300 175 400 160 V300 H0Z"/>
+    <rect y="238" width="400" height="62" class="f-stone"/><rect y="238" width="400" height="4" class="f-stone2"/>
+    ${use('hall',200,240,1.2)}
+    ${pine(22,240,1,'f-m3')}${pine(380,240,1.1,'f-m3')}`;
+  const sceneTap=`<rect width="400" height="300" fill="url(#sky)"/>
+    <path class="f-m1" d="M0 120 C100 80 200 110 280 80 C340 60 380 85 400 80 V300 H0Z"/>
+    <path class="f-m2" d="M0 175 C120 150 260 165 400 145 V300 H0Z"/>
+    ${use('hall',285,205,.62)}
+    <rect y="230" width="400" height="70" class="f-stone"/>
+    <ellipse cx="170" cy="268" rx="70" ry="8" class="f-stone2"/>
+    ${use('tap',170,268,1.7)}
+    ${pine(370,236,.9,'f-m3')}`;
+  let s=7,lans='';const R=()=>(s=s*16807%2147483647)/2147483647;
+  for(const [y0,sag] of [[60,28],[120,22],[175,18]]){
+    lans+=`<path class="s-gold" stroke-width=".8" opacity=".6" d="M-10 ${y0} Q200 ${y0+sag*2} 410 ${y0}"/>`;
+    for(let x=20;x<400;x+=38){const y=y0+sag*Math.sin(Math.PI*(x+10)/420)*1.0+ (R()*4-2);
+      lans+=`<use href="#lan" class="${R()<.7?'f-acc':'f-gold'}" transform="translate(${x} ${y+16}) scale(.95)"/>`;}
+  }
+  const sceneLan=`<rect width="400" height="300" fill="url(#night)"/>
+    <circle cx="330" cy="50" r="22" fill="#f1e6c8" opacity=".85"/>
+    <path class="f-ink" opacity=".7" d="M0 200 C90 170 180 190 260 165 C330 145 370 170 400 160 V300 H0Z"/>
+    <g opacity=".85">${use('hall',200,262,.9)}</g>
+    <rect y="262" width="400" height="38" class="f-ink"/>${lans}`;
+
+  const G=[["일주문","속세와 절의 경계, 한 마음으로 들어서는 첫 문",sceneGate],
+           ["대웅전","석가모니 부처님을 모신 진성사의 중심 법당",sceneHall],
+           ["삼층 석탑","대웅전 앞마당을 지키는 오래된 돌탑",sceneTap],
+           ["연등 마당","소원을 적은 연등이 밤 마당을 밝힙니다",sceneLan]];
+  const gal=document.getElementById('gal');
+  gal.innerHTML=G.map(g=>`<figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${g[0]} 그림">${g[2]}</svg><figcaption><b>${g[0]}</b><span>${g[1]}</span></figcaption></figure>`).join('');
+  const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+  document.getElementById('vrSvg').innerHTML=sceneLan;
+}
+</script>
+</body>
+</html>
