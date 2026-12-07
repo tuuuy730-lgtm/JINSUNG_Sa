@@ -66,30 +66,33 @@ body {
   position: relative;
   align-self: center;
   text-align: center;
-  text-shadow: 0 2px 18px rgba(0,0,0,.45);
+  color: #fff;
+  /* 흰 글씨 뒤의 연한 그림자 */
+  text-shadow: 0 2px 12px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
   animation: fade 2.4s ease-out both;
 }
-/* 진중한 느낌: 전통 명조체(나눔명조), 굵기를 낮추고 글자 사이를 넓게 */
+/* 진중한 느낌: 얇은 전통 명조체(나눔명조 보통 굵기)를 세로로 살짝 늘려 길쭉하게 */
+.tall { display: inline-block; transform: scaleY(1.18); transform-origin: center bottom; }
 .mount {
-  margin: 0 0 18px;
+  margin: 0 0 22px;
   font-family: "Nanum Myeongjo", "Noto Serif KR", serif;
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(14px, 1.5vw, 18px);
   letter-spacing: .4em;
   padding-left: .4em;
   color: var(--gold);
 }
-h1 { margin: 0; font-family: "Nanum Myeongjo", "Noto Serif KR", serif; font-weight: 800; line-height: 1.1; }
-h1 .ko { display: block; font-size: clamp(52px, 8vw, 108px); letter-spacing: .18em; padding-left: .18em; }
-h1 .hanja { display: block; margin-top: 14px; font-family: "Noto Serif KR", serif; font-size: clamp(20px, 2.3vw, 30px); font-weight: 500; letter-spacing: .7em; padding-left: .7em; opacity: .85; }
+h1 { margin: 0; font-family: "Nanum Myeongjo", "Noto Serif KR", serif; font-weight: 400; line-height: 1.1; }
+h1 .ko { display: block; font-size: clamp(52px, 8vw, 108px); letter-spacing: .22em; padding-left: .22em; }
+h1 .hanja { display: block; margin-top: 22px; font-size: clamp(20px, 2.3vw, 30px); letter-spacing: .7em; padding-left: .7em; opacity: .9; }
 .words {
-  margin: 28px auto 0;
-  padding-top: 22px;
+  margin: 30px auto 0;
+  padding-top: 24px;
   width: fit-content;
   border-top: 1px solid rgba(201,169,106,.6);
   font-family: "Nanum Myeongjo", "Noto Serif KR", serif;
   font-weight: 400;
-  font-size: clamp(17px, 1.9vw, 22px);
+  font-size: clamp(18px, 2vw, 24px);
   letter-spacing: .15em;
 }
 
