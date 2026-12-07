@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>본각산 진성사</title>
+<meta name="description" content="본각산 진성사(眞性寺) - 본디 무엇이냐. 본래의 나를 찾아 오르는 산속 절">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="preload" as="image" href="images/hero.jpg">
+</head>
+<body>
+
+<main class="intro">
+  <!-- 배경: 사진 장면들이 영상처럼 바뀌는 곳 (js/intro.js에서 채움) -->
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+
+  <div class="center">
+    <p class="mount">本覺山 · 본각산</p>
+    <h1><span class="ko">진성사</span><span class="hanja">眞性寺</span></h1>
+    <p class="words">본디 무엇이냐.</p>
+  </div>
+
+  <nav class="menu" aria-label="진성사 바로가기">
+    <a class="b1" href="docs/디자인시안.html">
+      <svg viewBox="0 0 24 24"><path d="M2 11 Q12 3 22 11"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+      <span>홈페이지</span>
+    </a>
+    <a class="b2" href="docs/디자인시안.html#vr">
+      <svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+      <span>가상 사찰</span>
+    </a>
+    <a class="b3" href="docs/디자인시안.html">
+      <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M6 12c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5z"/><path d="M10 17h4l-1 3h-2z"/></svg>
+      <span>기도·소원 연등</span>
+    </a>
+    <a class="b4" href="docs/디자인시안.html">
+      <svg viewBox="0 0 24 24"><path d="M12 3c-3 3-4 6-4 9a4 4 0 0 0 8 0c0-3-1-6-4-9z"/><path d="M4 21h16"/></svg>
+      <span>산사 체험</span>
+    </a>
+    <a class="b5" href="docs/디자인시안.html#route">
+      <svg viewBox="0 0 24 24"><path d="M2 20 L9 8 L13 14 L16 10 L22 20Z"/><path d="M9 20 Q11 17 10 15"/></svg>
+      <span>오시는 길</span>
+    </a>
+  </nav>
+
+  <div class="bar">
+    <p class="cap" id="cap">본각산 진성사 전경</p>
+    <div class="dots" id="dots"></div>
+    <button class="pause" id="pause" aria-label="장면 멈춤">❚❚</button>
+  </div>
+
+  <p class="copy">© 본각산 진성사 · 가상의 사찰입니다</p>
+</main>
+
+<script src="js/intro.js"></script>
+</body>
+</html>
