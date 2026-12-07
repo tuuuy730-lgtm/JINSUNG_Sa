@@ -11,11 +11,9 @@
 // 일주문·대웅전 등 새 사진이 생기면 src만 바꾸면 된다.
 {
   const SCENES = [
-    { src: 'images/hero.jpg', pos: '55% 50%', from: [1.04, '0%', '0%'],   to: [1.14, '-1%', '1%'],   name: '본각산 진성사 전경' },
-    { src: 'images/hero.jpg', pos: '62% 78%', from: [1.35, '-4%', '-6%'], to: [1.5, '-6%', '-8%'],   name: '대웅전' },
-    { src: 'images/hero.jpg', pos: '52% 38%', from: [1.6, '0%', '6%'],    to: [1.75, '-1%', '8%'],   name: '산중턱의 전각들' },
-    { src: 'images/hero.jpg', pos: '22% 72%', from: [1.5, '10%', '-6%'],  to: [1.62, '12%', '-7%'],  name: '계곡과 무지개다리' },
-    { src: 'images/hero.jpg', pos: '50% 15%', from: [1.3, '0%', '9%'],    to: [1.2, '0%', '7%'],     name: '본각산 능선' },
+    { src: 'images/hero.jpg',       pos: '55% 50%', from: [1.04, '0%', '0%'], to: [1.14, '-1%', '1%'], name: '본각산 진성사 전경' },
+    { src: 'images/iljumun.jpg',    pos: '52% 45%', from: [1.02, '0%', '0%'], to: [1.16, '0%', '1%'],  name: '일주문 가는 숲길' },
+    { src: 'images/daeungjeon.jpg', pos: '50% 40%', from: [1.16, '2%', '0%'], to: [1.05, '0%', '0%'],  name: '대웅전과 삼층 석탑' },
   ];
   const STAY = 6500; // 한 장면이 머무는 시간 (밀리초)
 
