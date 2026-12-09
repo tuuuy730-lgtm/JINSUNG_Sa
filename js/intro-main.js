@@ -99,10 +99,12 @@
     if (reduce) stop(); else play();
   }
 
-  // ── 먹빛 화면 → 로고가 서서히 → 화면이 걷히며 사진 시작 ──
+  // ── 먹빛 화면 → 로고가 서서히 → 화면이 걷히며 사진 시작 (모바일 화면에서만) ──
+  // PC(가로로 넓은 화면)에서는 먹빛 화면 없이 바로 사진부터 시작
+  const mobile = matchMedia('(max-aspect-ratio: 5/4)').matches;
   let seen = false;
   try { seen = sessionStorage.getItem('jinseongsa-intro-seen') === '1'; } catch (e) {}
-  if (!splash || seen || reduce) {
+  if (!splash || !mobile || seen || reduce) {
     if (splash) splash.remove();
     start();
   } else {
