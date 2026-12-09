@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진성사 디자인 시안 2 · 다섯 가지 스타일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 시안 비교 페이지: 같은 홈 화면 내용을 다섯 가지 스타일로 그려 봄
+   글자 크기 기준(고령층)은 다섯 시안 모두 같게: 본문 18~20px, 제목 본명조, 본문 본고딕 */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: #DDD8CE; color: #1E2124; font: 500 1.125rem/1.75 "Noto Sans KR", sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.serif { font-family: "Noto Serif KR", serif; }
+
+/* 맨 위 시안 고르기 */
+.pick { position: sticky; top: 0; z-index: 10; display: flex; gap: 6px; overflow-x: auto; padding: 12px max(4vw, 12px); background: #1E2124; }
+.pick a { flex: none; padding: 8px 16px; border-radius: 999px; color: #F2EDE3; border: 1px solid rgba(255,255,255,.25); font-weight: 600; white-space: nowrap; }
+.pick a:hover { background: rgba(255,255,255,.12); }
+.intro { max-width: 1240px; margin: 0 auto; padding: 36px max(4vw, 12px) 8px; }
+.intro h1 { font-family: "Noto Serif KR", serif; font-size: clamp(1.75rem, 3vw, 2.25rem); margin: 0 0 8px; }
+.intro p { margin: 0; color: #4E4339; }
+
+/* 시안 한 칸 */
+.opt { max-width: 1240px; margin: 0 auto; padding: 40px max(4vw, 12px) 24px; }
+.opt-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: end; margin-bottom: 16px; }
+.opt-head .no { display: inline-block; font-weight: 700; color: #7E2A22; letter-spacing: .1em; }
+.opt-head h2 { font-family: "Noto Serif KR", serif; font-size: clamp(1.625rem, 2.6vw, 2.125rem); margin: 2px 0 6px; }
+.opt-head p { margin: 0; color: #4E4339; max-width: 46em; }
+.chips { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.chips li { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.fit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.fit div { background: rgba(255,255,255,.6); border-radius: 6px; padding: 12px 16px; font-size: 1.0625rem; }
+.fit b { display: block; color: #7E2A22; }
+@media (max-width: 760px) { .opt-head { grid-template-columns: 1fr; } .fit { grid-template-columns: 1fr; } }
+
+/* 모형 공통 틀 */
+.mock { overflow: hidden; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.18); }
+.m-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(16px, 3vw, 40px); min-height: 76px; }
+.m-logo { display: flex; align-items: center; gap: 10px; }
+.m-logo img { height: 46px; }
+.m-logo b { font-family: "Noto Serif KR", serif; font-size: 1.75rem; font-weight: 700; line-height: 1; }
+.m-logo small { font-size: 1rem; letter-spacing: .2em; opacity: .8; }
+.m-nav { display: flex; gap: clamp(12px, 1.8vw, 26px); font-weight: 600; font-size: 1.1875rem; white-space: nowrap; }
+.m-burger { display: none; width: 44px; height: 44px; border-radius: 8px; border: 1px solid currentColor; opacity: .6; }
+@media (max-width: 1060px) { .m-nav { display: none; } .m-burger { display: block; } }
+.m-quick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.m-quick span { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 4px; font-weight: 600; font-size: 1.0625rem; text-align: center; }
+.m-quick i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid currentColor; }
+@media (max-width: 600px) { .m-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.m-boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px); }
+@media (max-width: 860px) { .m-boards { grid-template-columns: 1fr; } }
+.bd h3 { font-family: "Noto Serif KR", serif; font-size: 1.375rem; margin: 0 0 12px; }
+.bd img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.bd ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.bd li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; font-size: 1.0625rem; }
+.bd li time { flex: none; opacity: .7; font-size: 1rem; }
+.cal li { display: flex; gap: 14px; padding: 8px 0; }
+.cal li b { flex: none; width: 5.4em; }
+
+/* ───────── 시안 1. 한지와 단청 (지금 방향을 다듬은 안) ───────── */
+.A .mock { background: #F4EFE6; color: #1E2124; }
+.A .m-top { border-bottom: 1px solid rgba(30,33,36,.12); }
+.A .m-logo small { color: #2E5A55; }
+.A .m-nav span:last-child { color: #7E2A22; }
+.A .hero { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; margin: clamp(16px, 3vw, 32px); box-shadow: 0 12px 30px rgba(30,33,36,.12); }
+.A .ban { position: relative; min-height: 380px; color: #fff; display: flex; align-items: flex-end; }
+.A .ban img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.A .ban::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,22,24,.8), rgba(20,22,24,.1)); }
+.A .ban div { position: relative; z-index: 1; padding: 36px; max-width: 520px; }
+.A .ban h4 { font-family: "Noto Serif KR", serif; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 600; margin: 0 0 8px; line-height: 1.3; }
+.A .ban em { font-style: normal; display: inline-block; margin-top: 14px; padding: 8px 22px; border: 1.5px solid #fff; border-radius: 999px; font-weight: 600; font-size: 1.25rem; }
+.A .cal { background: #7E2A22; color: #fff; padding: 26px; }
+.A .cal h4 { font-family: "Noto Serif KR", serif; font-size: 1.375rem; margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.3); }
+.A .cal ul { list-style: none; margin: 0; padding: 0; }
+.A .cal li { border-bottom: 1px dashed rgba(255,255,255,.25); }
+.A .m-quick { border-top: 1px solid rgba(30,33,36,.12); border-bottom: 1px solid rgba(30,33,36,.12); color: #2E5A55; }
+.A .m-quick span + span { border-left: 1px solid rgba(30,33,36,.12); }
+.A .bd h3 { border-bottom: 2px solid #1E2124; padding-bottom: 8px; }
+.A .bd li { border-bottom: 1px solid rgba(30,33,36,.12); }
+@media (max-width: 860px) { .A .hero { grid-template-columns: 1fr; } }
+
+/* ───────── 시안 2. 먹빛 야경 (어둡고 고급스럽게) ───────── */
+.B .mock { background: #121416; color: #EDE6D6; }
+.B .m-top { position: absolute; left: 0; right: 0; z-index: 2; background: linear-gradient(rgba(10,11,12,.75), transparent); }
+.B .m-logo img { filter: brightness(0) invert(.78) sepia(.6) saturate(2.2) hue-rotate(5deg); }
+.B .m-logo small, .B .m-nav span:last-child { color: #D6B36A; }
+.B .wrapB { position: relative; }
+.B .hero { position: relative; min-height: 560px; display: grid; place-items: center; text-align: center; padding: 120px 20px 60px; }
+.B .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45) saturate(.9); }
+.B .hero div { position: relative; }
+.B .hero .k { color: #D6B36A; letter-spacing: .5em; font-weight: 600; }
+.B .hero h4 { font-family: "Noto Serif KR", serif; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 500; margin: 10px 0 12px; letter-spacing: .06em; }
+.B .hero p { margin: 0 auto 26px; max-width: 30em; opacity: .9; }
+.B .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.B .btns span { padding: 10px 26px; border: 1.5px solid #D6B36A; color: #F2E3BE; font-weight: 600; font-size: 1.25rem; }
+.B .btns span:first-child { background: #D6B36A; color: #121416; }
+.B .strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid rgba(214,179,106,.35); border-bottom: 1px solid rgba(214,179,106,.35); }
+.B .strip div { padding: 16px 12px; text-align: center; font-size: 1.0625rem; }
+.B .strip div + div { border-left: 1px solid rgba(214,179,106,.2); }
+.B .strip b { display: block; color: #D6B36A; font-family: "Noto Serif KR", serif; font-size: 1.25rem; }
+.B .m-quick { color: #D6B36A; }
+.B .m-quick span { color: #EDE6D6; }
+.B .m-quick i { border-color: #D6B36A; }
+.B .bd { background: #1B1E21; padding: 18px; border: 1px solid rgba(214,179,106,.2); }
+.B .bd h3 { color: #F2E3BE; }
+.B .bd li { border-bottom: 1px solid rgba(237,230,214,.12); }
+@media (max-width: 760px) { .B .strip { grid-template-columns: 1fr 1fr; } }
+
+/* ───────── 시안 3. 산사의 숲 (밝고 편안한 자연색) ───────── */
+.C .mock { background: #F3F5EF; color: #1F2A24; }
+.C .m-top { background: #fff; }
+.C .m-logo img { filter: hue-rotate(60deg) saturate(.6) brightness(.8); }
+.C .m-logo small { color: #2F5D50; }
+.C .m-nav span:last-child { color: #2F5D50; }
+.C .hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 40px); align-items: center; padding: clamp(24px, 4vw, 56px) clamp(16px, 3vw, 40px); }
+.C .hero .k { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #DDE8DF; color: #2F5D50; font-weight: 600; }
+.C .hero h4 { font-family: "Noto Serif KR", serif; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 600; margin: 12px 0 10px; line-height: 1.3; color: #1F3A31; }
+.C .hero p { margin: 0 0 22px; color: #3E4A42; }
+.C .hero em { font-style: normal; display: inline-block; padding: 12px 28px; border-radius: 999px; background: #2F5D50; color: #fff; font-weight: 600; font-size: 1.25rem; }
+.C .hero img { border-radius: 28px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 16px 40px rgba(31,58,49,.18); }
+.C .m-quick { gap: 10px; padding: 0 clamp(16px, 3vw, 40px); }
+.C .m-quick span { background: #fff; border-radius: 18px; color: #2F5D50; box-shadow: 0 4px 12px rgba(31,58,49,.06); }
+.C .bd { background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 6px 18px rgba(31,58,49,.07); }
+.C .bd img { border-radius: 14px; }
+.C .bd li { border-bottom: 1px solid #E3E9E2; }
+.C .cal { background: #2F5D50; color: #fff; border-radius: 20px; padding: 18px 22px; }
+.C .cal li { border-bottom: 1px solid rgba(255,255,255,.18); }
+@media (max-width: 860px) { .C .hero { grid-template-columns: 1fr; } .C .hero img { order: -1; } }
+
+/* ───────── 시안 4. 단청 색면 (선명하고 현대적인 색 블록) ───────── */
+.D .mock { background: #fff; color: #1C1C1C; }
+.D .m-top { border-bottom: 4px solid #1C1C1C; }
+.D .m-logo img { filter: brightness(0); }
+.D .m-nav span:last-child { color: #A3262A; }
+.D .hero { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 260px 200px; }
+.D .t1 { grid-row: 1 / 3; background: #A3262A; color: #fff; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; }
+.D .t1 .k { font-weight: 700; letter-spacing: .3em; opacity: .85; }
+.D .t1 h4 { font-family: "Noto Serif KR", serif; font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 900; margin: 0; line-height: 1.2; }
+.D .t1 em { font-style: normal; align-self: flex-start; padding: 10px 24px; background: #fff; color: #A3262A; font-weight: 700; font-size: 1.25rem; }
+.D .t2 { grid-column: 2 / 4; position: relative; }
+.D .t2 img { width: 100%; height: 100%; object-fit: cover; }
+.D .t3 { background: #1F5C6B; color: #fff; padding: 20px 24px; }
+.D .t3 h4 { margin: 0 0 6px; font-family: "Noto Serif KR", serif; font-size: 1.25rem; }
+.D .t3 li { padding: 3px 0; }
+.D .t3 ul { list-style: none; margin: 0; padding: 0; }
+.D .t4 { background: #D9A23A; color: #1C1C1C; padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.D .t4 b { font-family: "Noto Serif KR", serif; font-size: 1.5rem; line-height: 1.3; }
+.D .m-quick span { color: #fff; }
+.D .m-quick span:nth-child(1) { background: #1F5C6B; } .D .m-quick span:nth-child(2) { background: #2F7A5C; }
+.D .m-quick span:nth-child(3) { background: #A3262A; } .D .m-quick span:nth-child(4) { background: #D9A23A; color: #1C1C1C; }
+.D .m-quick span:nth-child(5) { background: #3A3F8F; } .D .m-quick span:nth-child(6) { background: #1C1C1C; }
+.D .bd h3 { display: inline-block; background: #1C1C1C; color: #fff; padding: 4px 14px; font-size: 1.25rem; }
+.D .bd li { border-bottom: 2px solid #1C1C1C; }
+@media (max-width: 860px) { .D .hero { grid-template-columns: 1fr 1fr; grid-template-rows: auto 200px auto; } .D .t1 { grid-row: auto; grid-column: 1 / 3; min-height: 260px; } .D .t2 { grid-column: 1 / 3; } }
+
+/* ───────── 시안 5. 여백의 미 (미술관 같은 절제) ───────── */
+.E .mock { background: #FAFAF7; color: #111; }
+.E .m-top { min-height: 84px; }
+.E .m-logo img { filter: brightness(0); height: 40px; }
+.E .m-logo b { font-weight: 500; letter-spacing: .15em; }
+.E .m-nav { font-weight: 500; letter-spacing: .05em; }
+.E .m-nav span:last-child { color: #9B2B22; }
+.E .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 64px); padding: 8px clamp(16px, 4vw, 64px) clamp(32px, 5vw, 64px); align-items: stretch; }
+.E .hero img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+.E .vt { writing-mode: vertical-rl; display: flex; gap: 22px; align-items: flex-start; }
+.E .vt h4 { font-family: "Noto Serif KR", serif; font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 400; margin: 0; letter-spacing: .3em; }
+.E .vt p { margin: 0; letter-spacing: .25em; color: #555; font-size: 1.125rem; }
+.E .seal { writing-mode: horizontal-tb; width: 54px; height: 54px; background: #9B2B22; color: #fff; display: grid; place-items: center; font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 1.125rem; line-height: 1.1; text-align: center; }
+.E .m-quick { border-top: 1px solid #111; border-bottom: 1px solid #111; margin: 0 clamp(16px, 4vw, 64px); }
+.E .m-quick i { display: none; }
+.E .m-quick span { padding: 20px 4px; font-weight: 500; }
+.E .bd h3 { font-weight: 400; letter-spacing: .1em; border-top: 1px solid #111; padding-top: 12px; }
+.E .bd img { filter: grayscale(.15); }
+.E .bd li { border-bottom: 1px solid #DDD; }
+@media (max-width: 760px) { .E .hero { grid-template-columns: 1fr; } .E .vt { writing-mode: horizontal-tb; flex-direction: column; } .E .hero img { min-height: 260px; } }
+
+.end { max-width: 1240px; margin: 0 auto; padding: 32px max(4vw, 12px) 60px; color: #4E4339; }
+</style>
+</head>
+<body>
+
+<nav class="pick" aria-label="시안 고르기">
+  <a href="#a">1 · 한지와 단청</a><a href="#b">2 · 먹빛 야경</a><a href="#c">3 · 산사의 숲</a><a href="#d">4 · 단청 색면</a><a href="#e">5 · 여백의 미</a>
+</nav>
+
+<header class="intro">
+  <h1>진성사 홈 화면 · 다섯 가지 스타일 시안</h1>
+  <p>같은 내용(로고, 메뉴, 첫 화면, 바로가기, 게시판)을 다섯 가지 분위기로 그려 보았습니다. 글자 크기와 글꼴(제목 본명조 · 본문 본고딕)은 다섯 시안 모두 어르신이 읽기 편한 기준 그대로입니다. 마음에 드는 번호를 알려 주시면 그 스타일로 홈페이지 전체를 바꿉니다. 두 시안을 섞는 것도 가능합니다.</p>
+</header>
+
+<!-- ═════ 시안 1 ═════ -->
+<section class="opt A" id="a">
+  <div class="opt-head">
+    <div><span class="no">시안 1</span><h2>한지와 단청</h2><p>지금 홈페이지를 다듬은 안. 한지색 바탕에 심홍·석록·금니를 조금씩. 통도사처럼 익숙한 사찰 홈페이지 구성이라 처음 오신 분도 헤매지 않습니다.</p></div>
+    <ul class="chips"><li style="background:#F4EFE6"></li><li style="background:#7E2A22"></li><li style="background:#2E5A55"></li><li style="background:#A8864F"></li><li style="background:#1E2124"></li></ul>
+  </div>
+  <div class="mock">
+    <div class="m-top"><div class="m-logo"><img src="../images/mark-symbol.png" alt=""><b>진성사</b><small>本覺山 眞性寺</small></div><nav class="m-nav"><span>진성사</span><span>둘러보기</span><span>법회·행사</span><span>진성사 소식</span><span>기도·참여</span><span>산사 체험</span><span>가상 사찰</span></nav><span class="m-burger"></span></div>
+    <div class="hero">
+      <div class="ban"><img src="../images/lanterns.jpg" alt=""><div><span>12월 22일 · 동지</span><h4>동지 기도와 팥죽 나눔</h4><p style="margin:0">한 해의 묵은 마음을 내려놓는 기도에 함께하세요.</p><em>자세히 보기</em></div></div>
+      <div class="cal"><h4>12월 법회·행사</h4><ul><li><b>12.09(수)</b>초하루 법회</li><li><b>12.16(수)</b>약사재일 기도</li><li><b>12.22(화)</b>동지 기도</li><li><b>12.31(목)</b>제야의 종</li></ul></div>
+    </div>
+    <div class="m-quick"><span><i></i>오시는 길</span><span><i></i>법회 일정</span><span><i></i>기도 접수</span><span><i></i>소원 연등</span><span><i></i>템플스테이</span><span><i></i>가상 사찰</span></div>
+    <div class="m-boards">
+      <div class="bd"><h3>진성사 공지</h3><img src="../images/valley.jpg" alt=""><ul><li>동지 팥죽 봉사자 모집<time>12.05</time></li><li>겨울철 산길 결빙 안내<time>12.01</time></li></ul></div>
+      <div class="bd"><h3>행사 소식</h3><img src="../images/lanterns.jpg" alt=""><ul><li>제야의 종 타종 안내<time>12.08</time></li><li>김장 나눔 회향<time>11.14</time></li></ul></div>
+      <div class="bd"><h3>사진으로 보는 진성사</h3><img src="../images/autumn.jpg" alt=""><ul><li>가을, 단풍 든 석탑<time>11.02</time></li><li>다실 운수실<time>10.20</time></li></ul></div>
+    </div>
+  </div>
+  <div class="fit"><div><b>좋은 점</b>익숙하고 정돈된 느낌. 정보가 한눈에 보임</div><div><b>아쉬운 점</b>다른 사찰 홈페이지와 비슷해 보일 수 있음</div><div><b>어울리는 곳</b>법회·기도 안내가 중심인 홈페이지</div></div>
+</section>
+
+<!-- ═════ 시안 2 ═════ -->
+<section class="opt B" id="b">
+  <div class="opt-head">
+    <div><span class="no">시안 2</span><h2>먹빛 야경</h2><p>짙은 먹색 바탕에 금빛 글씨. 연등이 켜진 밤 산사처럼 고요하고 고급스럽습니다. 첫 화면이 가장 인상적인 안이며, 사진이 돋보입니다.</p></div>
+    <ul class="chips"><li style="background:#121416"></li><li style="background:#1B1E21"></li><li style="background:#D6B36A"></li><li style="background:#EDE6D6"></li><li style="background:#7E2A22"></li></ul>
+  </div>
+  <div class="mock">
+    <div class="wrapB">
+      <div class="m-top"><div class="m-logo"><img src="../images/mark-symbol.png" alt=""><b>진성사</b><small>本覺山 眞性寺</small></div><nav class="m-nav"><span>진성사</span><span>둘러보기</span><span>법회·행사</span><span>진성사 소식</span><span>기도·참여</span><span>산사 체험</span><span>가상 사찰</span></nav><span class="m-burger"></span></div>
+      <div class="hero"><img src="../images/lanterns.jpg" alt=""><div><span class="k">本覺山 眞性寺</span><h4>본디 무엇이냐</h4><p>산길 끝에서 본래의 나를 만나는 절, 본각산 진성사입니다.</p><div class="btns"><span>기도 접수</span><span>템플스테이</span></div></div></div>
+    </div>
+    <div class="strip"><div><b>12.09</b>초하루 법회</div><div><b>12.16</b>약사재일</div><div><b>12.22</b>동지 기도</div><div><b>12.23</b>보름 법회</div><div><b>12.31</b>제야의 종</div></div>
+    <div class="m-quick"><span><i></i>오시는 길</span><span><i></i>법회 일정</span><span><i></i>기도 접수</span><span><i></i>소원 연등</span><span><i></i>템플스테이</span><span><i></i>가상 사찰</span></div>
+    <div class="m-boards">
+      <div class="bd"><h3>진성사 공지</h3><img src="../images/valley.jpg" alt=""><ul><li>동지 팥죽 봉사자 모집<time>12.05</time></li><li>겨울철 산길 결빙 안내<time>12.01</time></li></ul></div>
+      <div class="bd"><h3>행사 소식</h3><img src="../images/daeungjeon.jpg" alt=""><ul><li>제야의 종 타종 안내<time>12.08</time></li><li>김장 나눔 회향<time>11.14</time></li></ul></div>
+      <div class="bd"><h3>사진으로 보는 진성사</h3><img src="../images/autumn.jpg" alt=""><ul><li>가을, 단풍 든 석탑<time>11.02</time></li><li>다실 운수실<time>10.20</time></li></ul></div>
+    </div>
+  </div>
+  <div class="fit"><div><b>좋은 점</b>가장 고급스럽고 인상적. 연등·야경 사진과 잘 맞음</div><div><b>아쉬운 점</b>어두운 화면은 낮에 밖에서 보기 조금 어려울 수 있음 (글자 대비는 충분히 확보)</div><div><b>어울리는 곳</b>가상 사찰·관광 홍보 중심</div></div>
+</section>
+
+<!-- ═════ 시안 3 ═════ -->
+<section class="opt C" id="c">
+  <div class="opt-head">
+    <div><span class="no">시안 3</span><h2>산사의 숲</h2><p>밝은 숲빛 바탕에 둥근 모서리. 산을 오르는 사찰이라는 특징을 살려 편안하고 따뜻하게. 버튼과 칸이 커서 휴대폰에서 누르기 가장 쉽습니다.</p></div>
+    <ul class="chips"><li style="background:#F3F5EF"></li><li style="background:#2F5D50"></li><li style="background:#DDE8DF"></li><li style="background:#1F3A31"></li><li style="background:#fff"></li></ul>
+  </div>
+  <div class="mock">
+    <div class="m-top"><div class="m-logo"><img src="../images/mark-symbol.png" alt=""><b>진성사</b><small>本覺山 眞性寺</small></div><nav class="m-nav"><span>진성사</span><span>둘러보기</span><span>법회·행사</span><span>진성사 소식</span><span>기도·참여</span><span>산사 체험</span><span>가상 사찰</span></nav><span class="m-burger"></span></div>
+    <div class="hero">
+      <div><span class="k">본각산 산길 끝의 절</span><h4>숲길을 걸어 본래의 나를 만나다</h4><p>계곡 물소리를 따라 35분, 각운샘을 지나면 진성사가 있습니다.</p><em>오시는 길 보기</em></div>
+      <img src="../images/valley.jpg" alt="">
+    </div>
+    <div class="m-quick"><span><i></i>오시는 길</span><span><i></i>법회 일정</span><span><i></i>기도 접수</span><span><i></i>소원 연등</span><span><i></i>템플스테이</span><span><i></i>가상 사찰</span></div>
+    <div class="m-boards">
+      <div class="cal"><h3 style="color:#fff">12월 법회·행사</h3><ul style="list-style:none;margin:0;padding:0"><li><b>12.09(수)</b>초하루 법회</li><li><b>12.16(수)</b>약사재일 기도</li><li><b>12.22(화)</b>동지 기도</li><li><b>12.31(목)</b>제야의 종</li></ul></div>
+      <div class="bd"><h3>진성사 소식</h3><img src="../images/dasil.jpg" alt=""><ul><li>겨울 템플스테이 접수<time>12.05</time></li><li>산길 결빙 안내<time>12.01</time></li></ul></div>
+      <div class="bd"><h3>사진으로 보는 진성사</h3><img src="../images/autumn.jpg" alt=""><ul><li>가을, 단풍 든 석탑<time>11.02</time></li><li>초여름 계곡<time>07.10</time></li></ul></div>
+    </div>
+  </div>
+  <div class="fit"><div><b>좋은 점</b>편안하고 친근함. 큰 버튼으로 누르기 쉬움</div><div><b>아쉬운 점</b>전통 사찰의 무게감은 조금 덜함</div><div><b>어울리는 곳</b>템플스테이·명상·등산객 중심</div></div>
+</section>
+
+<!-- ═════ 시안 4 ═════ -->
+<section class="opt D" id="d">
+  <div class="opt-head">
+    <div><span class="no">시안 4</span><h2>단청 색면</h2><p>단청의 빨강·청록·황토를 큰 색 블록으로. 선명하고 현대적이며, 색으로 메뉴를 구분해 어르신도 "빨간 칸은 기도"처럼 쉽게 기억할 수 있습니다.</p></div>
+    <ul class="chips"><li style="background:#A3262A"></li><li style="background:#1F5C6B"></li><li style="background:#D9A23A"></li><li style="background:#2F7A5C"></li><li style="background:#1C1C1C"></li></ul>
+  </div>
+  <div class="mock">
+    <div class="m-top"><div class="m-logo"><img src="../images/mark-symbol.png" alt=""><b>진성사</b><small>本覺山 眞性寺</small></div><nav class="m-nav"><span>진성사</span><span>둘러보기</span><span>법회·행사</span><span>진성사 소식</span><span>기도·참여</span><span>산사 체험</span><span>가상 사찰</span></nav><span class="m-burger"></span></div>
+    <div class="hero">
+      <div class="t1"><span class="k">本覺山 眞性寺</span><h4>본디<br>무엇이냐</h4><em>진성사 이야기</em></div>
+      <div class="t2"><img src="../images/daeungjeon.jpg" alt=""></div>
+      <div class="t3"><h4>12월 법회·행사</h4><ul><li>12.09 초하루 법회</li><li>12.22 동지 기도</li><li>12.31 제야의 종</li></ul></div>
+      <div class="t4"><b>겨울 템플스테이<br>접수 중</b><span>자세히 보기 →</span></div>
+    </div>
+    <div class="m-quick"><span><i></i>오시는 길</span><span><i></i>법회 일정</span><span><i></i>기도 접수</span><span><i></i>소원 연등</span><span><i></i>템플스테이</span><span><i></i>가상 사찰</span></div>
+    <div class="m-boards">
+      <div class="bd"><h3>진성사 공지</h3><img src="../images/valley.jpg" alt=""><ul><li>동지 팥죽 봉사자 모집<time>12.05</time></li><li>겨울철 산길 결빙 안내<time>12.01</time></li></ul></div>
+      <div class="bd"><h3>행사 소식</h3><img src="../images/lanterns.jpg" alt=""><ul><li>제야의 종 타종 안내<time>12.08</time></li><li>김장 나눔 회향<time>11.14</time></li></ul></div>
+      <div class="bd"><h3>사진으로 보는 진성사</h3><img src="../images/autumn.jpg" alt=""><ul><li>가을, 단풍 든 석탑<time>11.02</time></li><li>다실 운수실<time>10.20</time></li></ul></div>
+    </div>
+  </div>
+  <div class="fit"><div><b>좋은 점</b>가장 현대적이고 개성 있음. 색으로 길 찾기가 쉬움</div><div><b>아쉬운 점</b>색이 강해 고요한 분위기는 덜함</div><div><b>어울리는 곳</b>젊은 층 홍보, 행사 알림이 많은 경우</div></div>
+</section>
+
+<!-- ═════ 시안 5 ═════ -->
+<section class="opt E" id="e">
+  <div class="opt-head">
+    <div><span class="no">시안 5</span><h2>여백의 미</h2><p>흰 바탕과 큰 사진, 세로쓰기 제목과 붉은 낙관 하나. 미술관이나 전통 서화처럼 절제된 고급스러움. "본디 무엇이냐"라는 물음과 가장 잘 어울리는 고요한 안입니다.</p></div>
+    <ul class="chips"><li style="background:#FAFAF7"></li><li style="background:#111"></li><li style="background:#9B2B22"></li><li style="background:#DDD"></li><li style="background:#555"></li></ul>
+  </div>
+  <div class="mock">
+    <div class="m-top"><div class="m-logo"><img src="../images/mark-symbol.png" alt=""><b>진성사</b><small>本覺山 眞性寺</small></div><nav class="m-nav"><span>진성사</span><span>둘러보기</span><span>법회·행사</span><span>진성사 소식</span><span>기도·참여</span><span>산사 체험</span><span>가상 사찰</span></nav><span class="m-burger"></span></div>
+    <div class="hero">
+      <img src="../images/autumn.jpg" alt="">
+      <div class="vt"><h4>본디 무엇이냐</h4><p>본래의 명목을 찾는다</p><span class="seal">眞性</span></div>
+    </div>
+    <div class="m-quick"><span><i></i>오시는 길</span><span><i></i>법회 일정</span><span><i></i>기도 접수</span><span><i></i>소원 연등</span><span><i></i>템플스테이</span><span><i></i>가상 사찰</span></div>
+    <div class="m-boards">
+      <div class="bd"><h3>공지</h3><img src="../images/valley.jpg" alt=""><ul><li>동지 팥죽 봉사자 모집<time>12.05</time></li><li>겨울철 산길 결빙 안내<time>12.01</time></li></ul></div>
+      <div class="bd"><h3>법회 · 행사</h3><img src="../images/lanterns.jpg" alt=""><ul><li>12.22 동지 기도<time>대웅전</time></li><li>12.31 제야의 종<time>범종각</time></li></ul></div>
+      <div class="bd"><h3>사진</h3><img src="../images/dasil.jpg" alt=""><ul><li>다실 운수실<time>10.20</time></li><li>가을, 단풍 든 석탑<time>11.02</time></li></ul></div>
+    </div>
+  </div>
+  <div class="fit"><div><b>좋은 점</b>가장 품격 있고 독창적. 절의 이야기와 잘 어울림</div><div><b>아쉬운 점</b>정보가 적어 보일 수 있어 안내 문구를 크게 둘 필요</div><div><b>어울리는 곳</b>브랜드·이야기 중심, 홍보 첫인상</div></div>
+</section>
+
+<p class="end">※ 시안 비교용 모형입니다. 버튼과 메뉴는 눌러도 움직이지 않습니다. 고른 시안은 홈 화면뿐 아니라 모든 메뉴 페이지에 같은 스타일로 적용합니다.</p>
+
+</body>
+</html>
