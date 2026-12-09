@@ -138,6 +138,111 @@
     if ('ResizeObserver' in window) new ResizeObserver(setHdr).observe(top);
   }
 
+  // ── 사진 크게 보기: 본문 사진을 누르면 큰 화면으로, 좌우 버튼·키보드·손가락 밀기로 넘김 ──
+  // 링크 안의 사진(누르면 다른 페이지로 가는 카드)과 머리글·배너·팝업의 사진은 제외
+  {
+    const SKIP = 'a, header, .util, .mega, .slider, .popup, .side-quick, footer, dialog';
+    const imgs = [...document.querySelectorAll('img')].filter(im => !im.closest(SKIP) && im.alt !== '');
+    const list = [];   // 같은 사진은 한 번만: [{ src, cap }]
+    imgs.forEach(im => {
+      const src = im.currentSrc || im.src;
+      let i = list.findIndex(x => x.src === src);
+      if (i < 0) {
+        const fc = im.closest('figure')?.querySelector('figcaption');
+        list.push({ src, cap: (fc ? fc.textContent : im.alt).trim() });
+        i = list.length - 1;
+      }
+      im.classList.add('zoomable');
+      im.tabIndex = 0;
+      im.setAttribute('role', 'button');
+      im.setAttribute('aria-label', `${im.alt} - 크게 보기`);
+      im.addEventListener('click', e => { e.stopPropagation(); openViewer(i, im); });
+      im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(i, im); } });
+    });
+
+    let box, pic, cap, count, cur = 0, back = null;
+    function build() {
+      box = document.createElement('div');
+      box.className = 'viewer';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', '사진 크게 보기');
+      box.innerHTML = `
+        <button type="button" class="vw-close" aria-label="닫기">✕</button>
+        <button type="button" class="vw-prev" aria-label="이전 사진"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <figure class="vw-fig"><img alt=""><figcaption><span class="vw-cap"></span><span class="vw-count"></span></figcaption></figure>
+        <button type="button" class="vw-next" aria-label="다음 사진"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>`;
+      document.body.appendChild(box);
+      pic = box.querySelector('img');
+      cap = box.querySelector('.vw-cap');
+      count = box.querySelector('.vw-count');
+      box.querySelector('.vw-close').addEventListener('click', closeViewer);
+      box.querySelector('.vw-prev').addEventListener('click', () => go(cur - 1));
+      box.querySelector('.vw-next').addEventListener('click', () => go(cur + 1));
+      box.addEventListener('click', e => { if (e.target === box) closeViewer(); }); // 바깥 어두운 곳 누르면 닫힘
+      box.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeViewer();
+        else if (e.key === 'ArrowLeft') go(cur - 1);
+        else if (e.key === 'ArrowRight') go(cur + 1);
+        else if (e.key === 'Tab') { // 창 안에서만 이동
+          const f = [...box.querySelectorAll('button')].filter(b => !b.hidden);
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      let x0 = null; // 휴대폰: 손가락으로 밀어 넘기기
+      box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+    }
+    function go(n) {
+      cur = (n + list.length) % list.length;
+      pic.classList.remove('in');
+      pic.src = list[cur].src;
+      pic.alt = list[cur].cap;
+      cap.textContent = list[cur].cap;
+      count.textContent = `${cur + 1} / ${list.length}`;
+      void pic.offsetWidth;
+      pic.classList.add('in');
+    }
+    function openViewer(i, from) {
+      if (!box) build();
+      back = from;
+      const one = list.length < 2;
+      box.querySelector('.vw-prev').hidden = one;
+      box.querySelector('.vw-next').hidden = one;
+      go(i);
+      box.classList.add('open');
+      document.documentElement.classList.add('no-scroll');
+      box.querySelector('.vw-close').focus();
+    }
+    function closeViewer() {
+      box.classList.remove('open');
+      document.documentElement.classList.remove('no-scroll');
+      if (back) back.focus();
+    }
+  }
+
+  // ── 팝업창: data-dialog="창 id" 를 가진 버튼을 누르면 그 <dialog>를 띄움 (예: 템플스테이 프로그램) ──
+  document.querySelectorAll('[data-dialog]').forEach(btn => {
+    const dlg = document.getElementById(btn.dataset.dialog);
+    if (!dlg) return;
+    btn.addEventListener('click', e => { e.stopPropagation(); dlg.showModal(); document.documentElement.classList.add('no-scroll'); });
+    // 카드 아무 곳이나 눌러도 열림
+    const card = btn.closest('.prog');
+    if (card) card.addEventListener('click', e => { if (!e.target.closest('a, button')) btn.click(); });
+  });
+  document.querySelectorAll('dialog.dlg').forEach(dlg => {
+    dlg.addEventListener('close', () => document.documentElement.classList.remove('no-scroll'));
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // 바깥 누르면 닫힘
+    dlg.querySelectorAll('.dlg-close, a[href^="#"]').forEach(b => b.addEventListener('click', () => dlg.close()));
+  });
+
   // ── 하단 정보 ──
   const foot = document.querySelector('footer.foot');
   if (foot) {

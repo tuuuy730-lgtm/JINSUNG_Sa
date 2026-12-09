@@ -36,10 +36,84 @@
     <h2>템플스테이 프로그램</h2>
     <p class="sub">처음이라도 괜찮습니다. 스님과 봉사자들이 하나하나 안내해 드립니다.</p>
     <div class="year cols3">
-      <div class="hl"><span class="mo">1박 2일 · 주말</span><h3>체험형 "본디 무엇이냐"</h3><p>예불, 발우공양, 108배, 숲길 걷기 명상, 스님과의 차담까지 진성사의 하루를 온전히 경험합니다.</p></div>
-      <div><span class="mo">1박 2일 이상 · 매일</span><h3>휴식형 "쉼"</h3><p>정해진 일정 없이 예불과 공양 시간만 지키며 자유롭게 쉽니다. 혼자 오신 분께 추천합니다.</p></div>
-      <div><span class="mo">2시간 · 토·일 오후</span><h3>당일 체험</h3><p>사찰 안내, 다도, 연꽃 등 만들기 중 하나를 골라 짧게 체험합니다. 가족 단위로 좋습니다.</p></div>
+      <div class="hl prog"><span class="mo">1박 2일 · 주말</span><h3>체험형 "본디 무엇이냐"</h3><p>예불, 발우공양, 108배, 숲길 걷기 명상, 스님과의 차담까지 진성사의 하루를 온전히 경험합니다.</p><button type="button" class="prog-open" data-dialog="dlg-exp">자세히 보기</button></div>
+      <div class="prog"><span class="mo">1박 2일 이상 · 매일</span><h3>휴식형 "쉼"</h3><p>정해진 일정 없이 예불과 공양 시간만 지키며 자유롭게 쉽니다. 혼자 오신 분께 추천합니다.</p><button type="button" class="prog-open" data-dialog="dlg-rest">자세히 보기</button></div>
+      <div class="prog"><span class="mo">2시간 · 토·일 오후</span><h3>당일 체험</h3><p>사찰 안내, 다도, 연꽃 등 만들기 중 하나를 골라 짧게 체험합니다. 가족 단위로 좋습니다.</p><button type="button" class="prog-open" data-dialog="dlg-day">자세히 보기</button></div>
     </div>
+
+    <!-- 프로그램 팝업창 (카드를 누르면 열림) -->
+    <dialog class="dlg" id="dlg-exp" aria-labelledby="dlg-exp-t">
+      <div class="dlg-in">
+        <button type="button" class="dlg-close" aria-label="닫기">✕</button>
+        <span class="mo">1박 2일 · 주말</span>
+        <h2 id="dlg-exp-t">체험형 "본디 무엇이냐"</h2>
+        <p class="lead">새벽 예불부터 스님과의 차담까지, 진성사의 하루를 그대로 살아 보는 프로그램입니다. 산사가 처음인 분도 봉사자가 하나하나 안내해 드립니다.</p>
+        <dl>
+          <dt>일정</dt><dd>매주 토요일 오후 2시 ~ 일요일 오전 11시</dd>
+          <dt>인원</dt><dd>회당 20명</dd>
+          <dt>참가비</dt><dd>성인 7만 원 · 청소년 5만 원 (숙박, 공양 3회 포함)</dd>
+          <dt>숙소</dt><dd>요사채 온돌방 2~4인 1실 · 남녀 구분</dd>
+        </dl>
+        <h3>함께하는 것</h3>
+        <ul>
+          <li>사찰 예절 배우기와 경내 안내</li>
+          <li>각운샘까지 숲길 걷기 명상</li>
+          <li>저녁·새벽 예불, 108배와 염주 꿰기</li>
+          <li>발우공양 (전통 아침 식사)</li>
+          <li>다실 운수실에서 스님과의 차담</li>
+        </ul>
+        <div class="dlg-btns"><a class="fill" href="#guide">신청 방법 보기</a><a href="#plan">시간표 보기</a></div>
+      </div>
+    </dialog>
+
+    <dialog class="dlg" id="dlg-rest" aria-labelledby="dlg-rest-t">
+      <div class="dlg-in">
+        <button type="button" class="dlg-close" aria-label="닫기">✕</button>
+        <span class="mo">1박 2일 이상 · 매일</span>
+        <h2 id="dlg-rest-t">휴식형 "쉼"</h2>
+        <p class="lead">정해진 일정 없이 산사의 고요함 속에서 쉬어 가는 프로그램입니다. 예불과 공양 시간만 지키면 나머지는 자유롭게 보내시면 됩니다.</p>
+        <dl>
+          <dt>입실·퇴실</dt><dd>입실 오후 2시 ~ 5시 · 퇴실 다음 날 오전 11시 (최대 3박)</dd>
+          <dt>인원</dt><dd>하루 8명</dd>
+          <dt>참가비</dt><dd>1박 5만 원 (숙박, 공양 포함)</dd>
+          <dt>추천</dt><dd>혼자 조용히 쉬고 싶은 분, 마음을 정리하고 싶은 분</dd>
+        </dl>
+        <h3>지켜 주실 것</h3>
+        <ul>
+          <li>공양 시간 (아침 6:30 · 점심 11:30 · 저녁 17:30)</li>
+          <li>저녁 9시 소등, 경내에서는 조용히</li>
+        </ul>
+        <h3>자유롭게 할 수 있는 것</h3>
+        <ul>
+          <li>숲길과 각운샘 산책, 산신각 올라 능선 보기</li>
+          <li>다실 운수실에서 차 마시기와 책 읽기</li>
+          <li>원하면 새벽·저녁 예불 함께하기</li>
+        </ul>
+        <div class="dlg-btns"><a class="fill" href="#guide">신청 방법 보기</a></div>
+      </div>
+    </dialog>
+
+    <dialog class="dlg" id="dlg-day" aria-labelledby="dlg-day-t">
+      <div class="dlg-in">
+        <button type="button" class="dlg-close" aria-label="닫기">✕</button>
+        <span class="mo">2시간 · 토·일 오후</span>
+        <h2 id="dlg-day-t">당일 체험</h2>
+        <p class="lead">숙박 없이 2시간 동안 산사를 가볍게 경험합니다. 아래 셋 중 하나를 골라 신청하세요. 가족과 함께 오시기 좋습니다.</p>
+        <dl>
+          <dt>시간</dt><dd>토·일요일 오후 2시 ~ 4시</dd>
+          <dt>인원</dt><dd>회당 15명 · 가족 단위 환영</dd>
+          <dt>참가비</dt><dd>1인 1만 원 (초등학생 이하 무료)</dd>
+        </dl>
+        <h3>고를 수 있는 체험</h3>
+        <ul>
+          <li><b>사찰 안내</b> · 해설 봉사자와 각운샘부터 대웅전까지 함께 걷기</li>
+          <li><b>다도</b> · 다실 운수실에서 차 우리는 법 배우기</li>
+          <li><b>연꽃 등 만들기</b> · 직접 만든 연등을 가져가기</li>
+        </ul>
+        <div class="dlg-btns"><a class="fill" href="#guide">신청 방법 보기</a></div>
+      </div>
+    </dialog>
+    <p class="note">프로그램 내용과 참가비는 시안용 가상 정보입니다. 카드를 누르면 자세한 안내가 열립니다.</p>
     <div class="info">
       <div><h3>인원</h3><p>체험형 회당 20명<br>휴식형 하루 8명</p></div>
       <div><h3>숙소</h3><p>요사채 온돌방 (2~4인 1실)<br>남녀 숙소 구분, 공용 샤워실</p></div>

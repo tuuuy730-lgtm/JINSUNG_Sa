@@ -281,3 +281,71 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .vrband .more { color: #E2CC9A; }
 a.card { display: block; transition: transform .2s, box-shadow .2s; }
 a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30, 33, 36, .1); }
+
+/* ── 사진 크게 보기 (누르면 큰 화면, 좌우로 넘김) ── */
+.no-scroll, .no-scroll body { overflow: hidden; }
+img.zoomable { cursor: zoom-in; }
+img.zoomable:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.viewer {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(6px, 2vw, 24px);
+  padding: clamp(56px, 7vh, 80px) clamp(8px, 2vw, 28px) clamp(16px, 3vh, 32px);
+  background: rgba(14, 15, 16, .94);
+}
+.viewer.open { display: grid; }
+.vw-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-height: 100%; }
+.vw-fig img { max-width: 100%; max-height: calc(100vh - 11rem); max-height: calc(100svh - 11rem); object-fit: contain; border-radius: 4px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); opacity: 0; transform: scale(.98); }
+.vw-fig img.in { opacity: 1; transform: none; transition: opacity .35s, transform .35s; }
+.vw-fig figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; color: #F2EDE3; font-size: 1.1875rem; line-height: 1.6; text-align: center; max-width: 52em; }
+.vw-count { color: #D9C79F; font-weight: 600; white-space: nowrap; }
+.vw-prev, .vw-next, .vw-close {
+  display: grid; place-items: center; border: 1.5px solid rgba(255, 255, 255, .55); border-radius: 50%;
+  background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; padding: 0; transition: background .2s;
+}
+.vw-prev, .vw-next { width: clamp(48px, 5vw, 64px); height: clamp(48px, 5vw, 64px); }
+.vw-prev svg, .vw-next svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vw-close { position: absolute; top: 14px; right: 14px; width: 52px; height: 52px; font-size: 1.5rem; }
+.vw-prev:hover, .vw-next:hover, .vw-close:hover { background: rgba(255, 255, 255, .22); }
+.viewer button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 37.5em) {
+  /* 휴대폰: 좌우 버튼을 사진 아래 양옆에 */
+  .viewer { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; padding-bottom: 20px; }
+  .vw-fig { grid-column: 1 / -1; grid-row: 1; }
+  .vw-prev { grid-row: 2; justify-self: start; }
+  .vw-next { grid-row: 2; justify-self: end; }
+  .vw-fig img { max-height: calc(100svh - 14rem); }
+}
+
+/* ── 팝업창 (프로그램 자세히 보기) ── */
+dialog.dlg {
+  width: min(680px, calc(100vw - 24px)); max-height: calc(100svh - 24px);
+  padding: 0; border: 0; border-top: 5px solid var(--acc); border-radius: 6px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+}
+dialog.dlg::backdrop { background: rgba(14, 15, 16, .7); }
+dialog.dlg[open] { animation: dlg-in .25s ease-out; }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.dlg-in { position: relative; padding: clamp(24px, 4vw, 40px); }
+.dlg-close { position: absolute; top: 12px; right: 12px; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); font-size: 1.375rem; cursor: pointer; }
+.dlg-close:hover { border-color: var(--acc); color: var(--acc); }
+.dlg .mo { display: block; color: var(--acc); font-weight: 700; font-size: 1.0625rem; margin-bottom: 4px; }
+.dlg h2 { margin: 0 56px 10px 0; }
+.dlg .lead { margin: 0 0 20px; }
+.dlg dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 18px; margin: 0 0 20px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); }
+.dlg dt { color: var(--acc); font-weight: 700; }
+.dlg dd { margin: 0; }
+.dlg h3 { font-size: 1.25rem; margin: 0 0 8px; }
+.dlg ul { margin: 0 0 20px; padding-left: 1.2em; }
+.dlg li { margin: 2px 0; }
+.dlg-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dlg-btns a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 1.25rem; border: 1.5px solid var(--acc); color: var(--acc); }
+.dlg-btns a.fill { background: var(--acc); color: #fff; }
+.dlg-btns a:hover { filter: brightness(1.1); }
+@media (max-width: 37.5em) { .dlg dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .dlg dd { margin-bottom: 8px; } }
+
+/* 프로그램 카드: 눌러서 팝업 열기 */
+.prog { cursor: pointer; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
+.prog:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30, 33, 36, .12); }
+.prog-open { align-self: flex-start; margin-top: 14px; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--acc); border-radius: 999px; background: none; color: var(--acc); font: inherit; font-weight: 600; cursor: pointer; }
+.prog-open::after { content: " +"; }
+.prog:hover .prog-open { background: var(--acc); color: #fff; }

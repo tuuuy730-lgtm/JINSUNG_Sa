@@ -59,10 +59,10 @@
 .blist a:hover { color: var(--acc); }
 .blist time { flex: none; font-size: 1rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .photo4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.photo4 a { position: relative; overflow: hidden; border-radius: 4px; }
+.photo4 figure { margin: 0; position: relative; overflow: hidden; border-radius: 4px; }
 .photo4 img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s; }
-.photo4 a:hover img { transform: scale(1.06); }
-.photo4 span { position: absolute; left: 8px; bottom: 6px; font-size: 1rem; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.photo4 figure:hover img { transform: scale(1.06); }
+.photo4 figcaption { position: absolute; pointer-events: none; left: 8px; bottom: 6px; font-size: 1rem; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 
 /* ── 제목 줄: 제목 왼쪽, 더 보기 오른쪽 ── */
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
