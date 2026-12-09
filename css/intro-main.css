@@ -66,6 +66,8 @@ body::before {
 .splash-in small { font: 400 clamp(1rem, 1.2vw, 1.125rem)/1 "Noto Serif KR", serif; letter-spacing: .5em; margin-right: -.5em; color: #D6B36A; }
 .splash.lift { opacity: 0; visibility: hidden; }
 .splash.lift .splash-in { transform: scale(1.04); transition-duration: var(--lift, 1.4s); }
+/* PC(마우스를 쓰는 기기)에서는 먹빛 화면을 쓰지 않음: 모바일·태블릿에서만 보임 */
+@media (hover: hover) and (pointer: fine) { .splash { display: none; } }
 
 /* 화면 효과: 천천히 흐르는 산안개 + 가장자리를 살짝 어둡게 (영상 느낌) */
 .fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -147,7 +149,8 @@ body::before {
 
 /* ── 휴대폰처럼 세로로 긴 화면: 그림은 위에 가로로 꽉 차게, 아래에 큰 버튼 ── */
 /* 휴대폰: 위 절반은 움직이는 사진, 아래 절반은 제목과 큰 버튼 (딱 5 : 5) */
-@media (max-aspect-ratio: 5/4) {
+/* 터치 기기(휴대폰·태블릿)는 화면 비율로, PC(마우스)는 창이 아주 좁을 때(600px 이하)만 이 배치를 씀 */
+@media (max-aspect-ratio: 5/4) and (pointer: coarse), (max-aspect-ratio: 5/4) and (max-width: 37.5em) {
   body { display: block; overflow: auto; }
   body::before { filter: blur(28px) brightness(.4); }
   .scene { width: 100vw; height: 50vh; height: 50svh; aspect-ratio: auto; box-shadow: none; }
