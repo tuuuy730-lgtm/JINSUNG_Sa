@@ -19,7 +19,7 @@ html, body { height: 100%; margin: 0; }
 body {
   background: var(--ink);
   color: var(--paper);
-  font: 16px/1.5 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font: 18px/1.5 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   overflow: hidden;
 }
 
@@ -80,7 +80,7 @@ h1 { margin: 0; font-size: 0; line-height: 0; }
 .mount {
   margin: 0 0 14px;
   font-family: "Nanum Myeongjo", "Noto Serif KR", serif;
-  font-size: clamp(14px, 1.5vw, 18px);
+  font-size: clamp(16px, 1.5vw, 20px);
   letter-spacing: .4em;
   padding-left: .4em;
   color: var(--gold);
@@ -140,19 +140,18 @@ h1 { margin: 0; font-size: 0; line-height: 0; }
   color: #fff;
   text-decoration: none;
   font-weight: 600;
-  font-size: 16px;
-  box-shadow: 0 6px 18px rgba(0,0,0,.28);
-  border: 1px solid rgba(255,255,255,.18);
-  transition: transform .2s, filter .2s;
+  font-size: 18px;
+  /* 투명한 유리 느낌: 뒤 사진이 비쳐 보이고 흰 테두리만 또렷하게 */
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  text-shadow: 0 1px 6px rgba(0,0,0,.45);
+  transition: transform .2s, background .2s, border-color .2s;
 }
-.menu a:hover { transform: translateY(-3px); filter: brightness(1.15); }
+.menu a:hover { transform: translateY(-3px); background: rgba(255,255,255,.18); border-color: #fff; }
 .menu a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.menu svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.b1 { background: var(--c1); }
-.b2 { background: var(--c2); }
-.b3 { background: var(--c3); }
-.b4 { background: var(--c4); }
-.b5 { background: var(--c5); }
+.menu svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 4px rgba(0,0,0,.45)); }
 
 /* ── 장면 이름, 진행 점, 멈춤 ── */
 .bar {
@@ -160,7 +159,7 @@ h1 { margin: 0; font-size: 0; line-height: 0; }
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 13px;
+  font-size: 15px;
   opacity: .85;
 }
 .cap { margin: 0; min-width: 9em; text-align: right; transition: opacity .6s; }
@@ -173,10 +172,10 @@ h1 { margin: 0; font-size: 0; line-height: 0; }
   border-radius: 50%;
   background: none;
   color: #fff;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
-.copy { position: relative; margin: 8px 0 0; font-size: 12px; opacity: .6; }
+.copy { position: relative; margin: 8px 0 0; font-size: 14px; opacity: .6; }
 
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -197,7 +196,7 @@ h1 { margin: 0; font-size: 0; line-height: 0; }
     min-height: 78px;
     padding: 10px 4px;
     border-radius: 16px;
-    font-size: 13px;
+    font-size: 15px;
     text-align: center;
   }
   .menu a:nth-child(4) { grid-column: 2 / span 2; }
