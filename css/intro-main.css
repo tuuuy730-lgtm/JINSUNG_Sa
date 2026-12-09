@@ -119,15 +119,26 @@ body::before {
 .more { display: none; }
 
 /* ── 휴대폰처럼 세로로 긴 화면: 그림은 위에 가로로 꽉 차게, 아래에 큰 버튼 ── */
+/* 휴대폰: 위 절반은 움직이는 사진, 아래 절반은 제목과 큰 버튼 (딱 5 : 5) */
 @media (max-aspect-ratio: 5/4) {
   body { display: block; overflow: auto; }
   body::before { filter: blur(28px) brightness(.4); }
-  .scene { width: 100vw; box-shadow: none; }
-  .bar { gap: 8px; padding: 4px 8px; }
+  .scene { width: 100vw; height: 50vh; height: 50svh; aspect-ratio: auto; box-shadow: none; }
+  /* 그림 속 작은 메뉴·제목은 휴대폰에서 읽기 어려워 숨기고(아래 절반에 같은 내용), 로고만 읽을 수 있는 크기로 */
+  .ov .t:not(.logo) { display: none; }
+  .logo { left: 16px; top: 14px; height: auto; }
+  .logo img { width: 40px; }
+  .logo .nm { margin-left: 8px; }
+  .logo b { font-size: 1.375rem; }
+  .logo small { margin-top: 5px; font-size: .625rem; }
+  .bar { right: 12px; bottom: 12px; gap: 8px; padding: 6px 10px; }
   .cap { display: none; }
   .dots i { width: 10px; }
-  .pause { width: 28px; height: 28px; }
-  .more { display: grid; gap: 12px; padding: 28px 20px 36px; }
+  .pause { width: 32px; height: 32px; }
+  .more {
+    display: flex; flex-direction: column; justify-content: center; gap: 12px;
+    min-height: 50vh; min-height: 50svh; padding: 20px 20px;
+  }
   .more p { margin: 0 0 6px; text-align: center; }
   .more p b { display: block; font-family: "Noto Serif KR", serif; font-size: 1.75rem; font-weight: 500; color: #fff; }
   .more a {
