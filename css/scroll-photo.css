@@ -1,0 +1,101 @@
+/* 진성사 페이지: 사진은 제자리에 있고 글만 위로 올라가는 화면 (theme.css 다음에 불러온다)
+   1) 첫 사진이 화면 전체를 채우고 멈춰 있음
+   2) 사진 윗부분은 헤더·메뉴 뒤에 숨어 있다가, 스크롤하면 헤더가 올라가며 드러남
+   3) 그 아래 글이 사진 위로 덮으며 올라옴
+   4) 이름의 뜻은 다른 사진을 아주 옅게 깐 띠(.veil) 위에 */
+
+/* ── 1) 헤더는 이 페이지에서만 붙어 있지 않고 스크롤과 함께 올라감 (사진 위에 얹혀 있음) ── */
+.util, .top { position: relative; z-index: 30; }
+
+/* ── 2) 첫 사진: 페이지 맨 위부터 시작해 헤더·메뉴 뒤에 윗부분이 숨어 있음.
+   스크롤하면 헤더가 올라가며 숨어 있던 사진 윗부분이 드러나고, 사진은 화면에 멈춰 있음
+   --head: 알림 띠+헤더 높이, --off: 화면에 아직 남은 헤더 높이 (js가 넣어 줌) */
+.phero.full {
+  --off: 0px; --t: 1;
+  margin-top: calc(-1 * var(--head, 0px));
+  position: sticky; top: 0; z-index: 0;
+  height: 100vh; height: 100svh;
+}
+.phero.full::after { background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(25, 15, 8, .5), rgba(25, 15, 8, 0) 75%), linear-gradient(to top, rgba(25, 15, 8, .55), rgba(25, 15, 8, .2) 45%, rgba(25, 15, 8, .3)); }
+/* 글은 헤더 아래로 보이는 사진 영역의 한가운데 */
+.phero.full .phero-txt, .scroll-cue { opacity: var(--t, 1); }
+.phero.full .phero-txt { top: calc(50% + var(--off) / 2); bottom: auto; transform: translate(-50%, -50%); }
+.phero.full .phero-txt h1 { font-size: clamp(2.25rem, 5.5vw, 4.5rem); letter-spacing: .12em; }
+
+/* 아래로 내려 보라는 표시 (보이는 영역 아래쪽) */
+.scroll-cue {
+  position: absolute; left: 50%; bottom: clamp(20px, 4vh, 40px); z-index: 1; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-size: .8125rem; letter-spacing: .3em; margin-right: -.3em; color: rgba(255, 255, 255, .9);
+}
+.scroll-cue::after { content: ""; width: 1px; height: 44px; background: linear-gradient(rgba(255, 255, 255, .9), rgba(255, 255, 255, 0)); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ── 3) 사진 뒤의 내용은 사진 위로 덮으며 올라옴 ──
+   (화면에 떠 있는 버튼·팝업은 건드리지 않도록 구역만 골라서) */
+.phero.full ~ .sec, .phero.full ~ .foot { position: relative; z-index: 1; }
+.phero.full ~ .sec { background: var(--paper); }
+.phero.full ~ .sec:nth-of-type(even) { background: var(--soft); }
+
+/* ── 4) 이름의 뜻: 첫 사진과 다른 사진(대웅전)을 흰빛으로 아주 옅게 덮은 띠 ──
+   사진을 바꾸려면 아래 url(...)의 파일 이름만 바꾸면 됨 */
+.phero.full ~ .sec.veil {
+  background:
+    linear-gradient(rgba(248, 241, 236, .86), rgba(248, 241, 236, .86)),
+    url(../images/daeungjeon.jpg) center 40% / cover no-repeat;
+}
+/* 띠 위의 두 글자 풀이: 흰 상자 없이 사진 위에 바로, 가운데 정렬 */
+.veil .meaning { max-width: 900px; margin: 0 auto; gap: clamp(24px, 5vw, 72px); }
+.veil .mean-card { background: none; border: 0; padding: 0; text-align: center; }
+.veil .mean-card dl { grid-template-columns: auto auto; justify-content: center; text-align: left; }
+/* 옅은 사진 위 글자: 가장 진한 밤색으로 명도 대비를 높여 또렷하게 */
+.veil .wrap > .sub, .veil .mean-card dt, .veil .mean-card dd, .veil .note { color: var(--ink); font-weight: 500; }
+.veil .mean-card dt { font-weight: 800; }
+.veil .mean-card .note { word-break: keep-all; line-height: 1.8; margin-bottom: 0; }   /* 마지막 글 아래 덧붙는 여백 없앰 (위아래 여백을 똑같이) */
+.veil .mean-card .big { color: #1F4A2E; }   /* 本覺山·眞性寺 한자: 진한 녹색 */
+.veil .mean-card .read { color: #6B4A1E; font-weight: 600; }   /* 한자 밑 한글 읽기(본·각·산): 더 진한 금갈색 */
+.veil.band { padding-top: clamp(22px, 3.15vw, 45px); padding-bottom: clamp(22px, 3.15vw, 45px); }   /* 위아래 여백: 같은 너비 */
+/* ── 5) .center: 이름의 뜻·창건 설화의 제목과 글을 가운데 정렬, 한 줄로 세로로 나열 ── */
+.center .wrap > h2, .center .wrap > .sub { text-align: center; margin-left: auto; margin-right: auto; }
+.center .wrap > h2 { margin-bottom: 18px; }   /* 제목과 아래 문장 사이 (예전의 1.5배) */
+.center .wrap > h2::before { margin-left: auto; margin-right: auto; }
+.center .sub, .center .sign small { color: #5A4638; }
+.center .letter {
+  max-width: 46em; margin: 0 auto; background: none; border: 0; box-shadow: none; padding: 0;
+  text-align: center; word-break: keep-all;
+  font-size: 1.125rem; line-height: 1.95; color: #4A3A30;
+}
+.center .wrap > .sub { margin-bottom: clamp(36px, 4.5vw, 60px); }   /* 안내 문장과 본문 사이 (예전의 1.5배) */
+.center .sign { text-align: center; margin-top: 48px !important; }   /* 서명과 윗 문장 사이 (예전의 2배) */
+/* 가운데 정렬 글 안의 인용구: 왼쪽 줄 없이 가운데, 조금 크게 */
+.center .quote { border-left: 0; padding-left: 0; margin: 28px 0; font-family: var(--serif); font-size: clamp(1.375rem, 2vw, 1.75rem); color: var(--ink); }
+
+/* ── 6) 주지스님 사진 자리 (사진이 준비되면 .slot-empty를 img로 바꿈) ── */
+.photo-slot img, .photo-slot .slot-empty { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.photo-slot .slot-empty {
+  display: grid; place-items: center;
+  background: rgba(37, 21, 11, .05); border: 1px dashed rgba(37, 21, 11, .3);
+  color: var(--muted); font-size: 1rem; letter-spacing: .1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue::after { animation: none; }
+}
+
+/* ── 7) 이름의 뜻: 스크롤하면 첫째 줄부터 한 줄씩 차례로 떠오름 (about.html 아래쪽 js가 .ln을 붙임) ── */
+.ln { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; transition-delay: var(--d, 0s); }
+.ln.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .ln { opacity: 1; transform: none; transition: none; } }
+
+/* ── 8) 첫 사진 위 글자: 왼쪽 위에서 오른쪽 아래로, 부드러운 빛이 쓸고 지나가듯 이어서 나타남 ──
+   글자를 하나씩 나누지 않고 글 묶음 전체에 비스듬한 가림막(mask)을 씌우고,
+   보이는 경계(--wipe)를 0% → 125%로 고르게 밀어 내므로 끊김 없이 이어짐 (경계 앞 25%는 서서히 흐려지는 부분) */
+@property --wipe { syntax: "<percentage>"; inherits: false; initial-value: 125%; }
+.phero.full .phero-txt {
+  --wipe: 125%;
+  -webkit-mask-image: linear-gradient(115deg, #000 calc(var(--wipe) - 25%), transparent var(--wipe));
+  mask-image: linear-gradient(115deg, #000 calc(var(--wipe) - 25%), transparent var(--wipe));
+  animation: txt-wipe 2.6s cubic-bezier(.4, .1, .3, 1) .4s both;
+}
+@keyframes txt-wipe { from { --wipe: 0%; } to { --wipe: 125%; } }
+@media (prefers-reduced-motion: reduce) { .phero.full .phero-txt { animation: none; -webkit-mask-image: none; mask-image: none; } }

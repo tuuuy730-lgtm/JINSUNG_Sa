@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="진성사 가는 길 지도: 아랫마을 버스 종점과 주차장에서 각운계곡 숲길을 따라 각운샘과 일주문을 지나 진성사에 이릅니다. 뒤쪽은 본각산 정상(812m)입니다.">
+  <rect width="760" height="420" fill="#F1EEE7"/>
+  <!-- 산 (숲): 높을수록 진한 초록, 등고선 -->
+  <path d="M170 0 L760 0 L760 300 C700 312 640 300 600 318 C560 336 520 300 470 296 C420 292 390 318 340 300 C300 286 270 250 236 236 C200 220 176 170 168 120 C162 70 170 30 170 0Z" fill="#D5E6C3"/>
+  <path d="M250 0 L760 0 L760 250 C700 262 650 246 610 262 C570 278 530 250 490 244 C450 238 420 254 390 240 C350 222 320 190 300 150 C282 110 262 60 250 0Z" fill="#C6DDB0"/>
+  <path d="M360 0 L760 0 L760 190 C716 200 680 188 650 196 C612 206 580 186 548 178 C512 168 480 170 456 150 C426 124 400 80 386 40 C378 20 368 8 360 0Z" fill="#B7D39E"/>
+  <path d="M470 0 L740 0 C744 40 724 92 700 118 C676 144 640 150 610 140 C580 130 556 112 530 90 C506 70 486 40 470 0Z" fill="#A8C98C"/>
+  <path d="M548 22 C580 8 640 6 676 26 C700 40 700 72 680 92 C656 114 620 116 592 102 C566 88 540 70 534 50 C530 36 536 28 548 22Z" fill="#99BF7C"/>
+  <g fill="none" stroke="#8FB074" stroke-width="1" opacity=".55">
+    <path d="M520 60 C560 34 650 30 700 56"/><path d="M470 110 C540 130 640 140 730 110"/><path d="M410 170 C500 214 640 224 760 196"/>
+  </g>
+  <!-- 저수지·계곡 -->
+  <path d="M38 318 C60 290 120 286 150 302 C178 318 170 352 136 362 C100 372 52 364 40 344 C34 334 34 326 38 318Z" fill="#A9CBEA"/>
+  <path d="M150 312 C190 300 218 292 250 282 C290 270 318 262 352 250 C384 238 404 222 424 206 C446 188 470 176 500 160 C530 144 556 122 580 100" fill="none" stroke="#A9CBEA" stroke-width="5" stroke-linecap="round"/>
+  <!-- 마을 길과 도로 -->
+  <path d="M0 384 C120 378 220 382 330 372 C440 362 560 372 760 360" fill="none" stroke="#fff" stroke-width="14"/>
+  <path d="M0 384 C120 378 220 382 330 372 C440 362 560 372 760 360" fill="none" stroke="#F6D98A" stroke-width="9"/>
+  <path d="M206 380 C214 356 236 336 262 322 C286 310 304 300 318 284" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M90 382 L96 412 M300 374 L306 420 M470 366 C474 384 470 400 476 420" fill="none" stroke="#fff" stroke-width="6"/>
+  <!-- 아랫마을 집들 -->
+  <g fill="#E2DCD0" stroke="#D3CBBC">
+    <rect x="112" y="394" width="22" height="14"/><rect x="142" y="392" width="16" height="16"/><rect x="232" y="392" width="20" height="14"/><rect x="258" y="394" width="14" height="12"/>
+    <rect x="168" y="346" width="18" height="14"/><rect x="190" y="352" width="14" height="12"/><rect x="236" y="352" width="16" height="12"/><rect x="520" y="378" width="20" height="14"/><rect x="546" y="380" width="16" height="12"/>
+  </g>
+  <!-- 주차장 -->
+  <rect x="300" y="264" width="46" height="26" rx="3" fill="#DCE3EA" stroke="#B9C4CF"/>
+  <!-- 등산로 (점선): 주차장 → 각운샘 → 일주문 → 진성사 -->
+  <path d="M342 268 C360 250 368 236 384 226 C400 216 404 206 412 196 C420 186 432 184 440 176 C448 168 454 160 462 152 C470 144 476 138 486 132" fill="none" stroke="#8A5A2B" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- 절집 -->
+  <g fill="#C9B8A0" stroke="#A8957B">
+    <rect x="478" y="112" width="26" height="12"/><rect x="510" y="118" width="16" height="10"/><rect x="470" y="130" width="14" height="9"/><rect x="498" y="132" width="18" height="9"/>
+  </g>
+  <!-- 표시 -->
+  <g font-family="Noto Sans KR, sans-serif" font-size="12" fill="#5C5348">
+    <text x="612" y="58" font-size="13" fill="#3F5A2E">▲ 본각산</text><text x="628" y="74" font-size="11" fill="#3F5A2E">812m</text>
+    <text x="560" y="230" fill="#4D6A3A">각운계곡</text>
+    <text x="80" y="340" fill="#4A7BA6">본각저수지</text>
+    <text x="168" y="338" fill="#5C5348">아랫마을</text>
+    <text x="590" y="352" font-size="11" fill="#8A7A50">군도 1012</text>
+    <circle cx="214" cy="378" r="7" fill="#3A78C2"/><text x="210.5" y="382" font-size="9" fill="#fff">B</text>
+    <text x="180" y="372" font-size="11">본각산 입구(종점)</text>
+    <rect x="304" y="268" width="14" height="14" rx="2" fill="#3A78C2"/><text x="307.5" y="279.5" font-size="11" fill="#fff" font-weight="700">P</text>
+    <text x="322" y="304">주차장</text>
+    <circle cx="410" cy="198" r="4" fill="#4A7BA6"/><text x="356" y="196">각운샘</text>
+    <text x="446" y="190" font-size="11">일주문</text>
+    <text x="378" y="250" font-size="11" fill="#8A5A2B">숲길 약 35분</text>
+  </g>
+  <!-- 진성사 핀 -->
+  <g transform="translate(492 100)">
+    <path d="M0 0 C-11 -1 -16 -12 -16 -18 C-16 -28 -8 -36 0 -36 C8 -36 16 -28 16 -18 C16 -12 11 -1 0 0Z" transform="translate(0 6)" fill="#D8342B"/>
+    <circle cy="-12" r="5" fill="#8E1B14"/>
+  </g>
+  <text x="514" y="84" font-family="Noto Serif KR, serif" font-size="15" font-weight="700" fill="#25150B">진성사</text>
+  <!-- 방위표·축척 -->
+  <g transform="translate(668 404)" font-family="sans-serif" font-size="10" fill="#7A7066"><path d="M0 -18 L5 -4 L0 -7 L-5 -4Z" fill="#7A7066"/><text x="-3" y="-21">N</text></g>
+  <g transform="translate(88 24)" font-family="sans-serif" font-size="10" fill="#7A7066"><path d="M0 0 H60 M0 -4 V4 M60 -4 V4" stroke="#7A7066"/><text x="20" y="-6">500m</text></g>
+</svg>
