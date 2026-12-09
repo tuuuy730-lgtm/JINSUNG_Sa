@@ -69,6 +69,13 @@
   }
 
   pauseBtn.addEventListener('click', () => (timer ? stop() : play()));
+
+  // 화면 아무 곳이나 누르면 바로 다음 사진으로 (버튼·링크를 누른 경우는 제외)
+  document.querySelector('.intro').addEventListener('click', e => {
+    if (e.target.closest('a, button')) return;
+    show(now + 1);
+    if (timer) { clearInterval(timer); play(); } // 넘긴 뒤부터 다시 시간을 셈
+  });
   show(0);
   play();
 }
