@@ -1,6 +1,7 @@
-/* 진성사 홈 화면
+/* 진성사 공통 스타일 (홈 화면 + 모든 메뉴 페이지가 함께 사용)
    색: 먹 · 한지 · 심홍 · 석록 · 금니 (시안 A 기준, 인트로 버튼 색과 맞춤)
-   글꼴: 제목 나눔명조, 붓글씨 장식 나눔손글씨 붓, 본문 Pretendard */
+   글꼴: 제목 나눔명조, 로고·첫 화면 궁서체, 본문 Pretendard
+   메뉴 페이지 전용 스타일은 sub.css */
 
 :root {
   --ink: #1E2124;
@@ -206,3 +207,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .totop.show { opacity: 1; visibility: visible; transform: none; }
 .totop:hover { background: #962F25; }
 .totop svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── 공통 추가: 헤더 높이 고정, 지금 페이지 표시, 하단 메뉴, 더 보기 링크 ── */
+.top { height: 64px; padding-top: 0; padding-bottom: 0; }
+.nav a[aria-current="page"] { color: var(--acc); }
+@media (min-width: 961px) {
+  .nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--acc); padding-bottom: 4px; }
+}
+.foot-menu { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; }
+.foot-menu a:hover { color: var(--paper); }
+.foot-info { line-height: 1.9; }
+.more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 10px; font-weight: 600; color: var(--acc); }
+.more::after { content: "→"; transition: transform .2s; }
+.more:hover::after { transform: translateX(4px); }
+.vrband .more { color: #E2CC9A; }
+a.card { display: block; transition: transform .2s, box-shadow .2s; }
+a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30, 33, 36, .1); }

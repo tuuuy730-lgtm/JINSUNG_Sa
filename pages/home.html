@@ -12,24 +12,8 @@
 </head>
 <body>
 
-<!-- ── 상단 메뉴 ── -->
-<header class="top">
-  <a class="logo" href="../index.html" title="처음 화면으로">
-    <strong>진성사</strong><small>本覺山 眞性寺</small>
-  </a>
-  <nav class="nav" id="nav" aria-label="주 메뉴">
-    <a href="#about">진성사</a>
-    <a href="#tour">둘러보기</a>
-    <a href="#info">법회·행사</a>
-    <a href="#news">진성사 소식</a>
-    <a href="#pray">기도·참여</a>
-    <a href="#stay">산사 체험</a>
-    <a class="vr" href="#vr">가상 사찰</a>
-  </nav>
-  <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
-    <span></span><span></span><span></span>
-  </button>
-</header>
+<!-- 상단 메뉴: js/common.js가 채움 -->
+<header class="top"></header>
 
 <!-- ── 첫 화면 ── -->
 <section class="hero">
@@ -43,12 +27,12 @@
 
 <!-- ── 바로가기 ── -->
 <nav class="quick" aria-label="바로가기">
-  <a href="#route"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>오시는 길</a>
-  <a href="#info"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>법회 일정</a>
-  <a href="#pray"><svg viewBox="0 0 24 24"><path d="M10 3c1 2-1 3 0 5M14 4c1 2-1 3 0 5"/><path d="M5 13h14l-2 8H7z"/><path d="M12 9v4"/></svg>기도 접수</a>
-  <a href="#pray"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M6 12c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5z"/><path d="M10 17h4l-1 3h-2z"/></svg>소원 연등</a>
-  <a href="#stay"><svg viewBox="0 0 24 24"><path d="M2 10 Q12 2 22 10"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>템플스테이</a>
-  <a href="#vr"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>가상 사찰</a>
+  <a href="about.html#way"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>오시는 길</a>
+  <a href="events.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>법회 일정</a>
+  <a href="pray.html#prayer"><svg viewBox="0 0 24 24"><path d="M10 3c1 2-1 3 0 5M14 4c1 2-1 3 0 5"/><path d="M5 13h14l-2 8H7z"/><path d="M12 9v4"/></svg>기도 접수</a>
+  <a href="pray.html#lantern"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M6 12c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5z"/><path d="M10 17h4l-1 3h-2z"/></svg>소원 연등</a>
+  <a href="stay.html"><svg viewBox="0 0 24 24"><path d="M2 10 Q12 2 22 10"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>템플스테이</a>
+  <a href="vr.html"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>가상 사찰</a>
 </nav>
 
 <!-- ── 진성사 이야기 ── -->
@@ -61,6 +45,7 @@
       <p>고려 초, 각운(覺雲) 스님이 짙은 안개 속에서 길을 잃었습니다. 어디선가 들려오는 풍경 소리를 따라 산을 오르던 스님은 산 중턱 샘물에 비친 제 얼굴을 보고 스스로 물었습니다.</p>
       <p class="quote">“이 얼굴이 본디 무엇이냐.”</p>
       <p>스님은 그 자리에 풀집을 짓고 평생 이 물음을 붙들고 수행했습니다. 그 풀집이 오늘의 진성사가 되었고, 스님이 물을 길어 마시던 샘은 지금도 '각운샘'이라 불리며 산을 오르는 이들의 목을 축여 줍니다.</p>
+      <a class="more" href="about.html">진성사 이야기 더 보기</a>
     </div>
   </div>
 </section>
@@ -112,6 +97,7 @@
         </ul>
       </div>
     </article>
+    <a class="more" href="tour.html">전각 8곳 모두 보기</a>
   </div>
 </section>
 
@@ -136,6 +122,7 @@
         <li><span class="d">12.22</span><span>동지 기도와 팥죽 나눔<small>종일 · 앞마당</small></span></li>
         <li><span class="d">12.31</span><span>제야의 종 타종<small>밤 11시 30분 · 범종각</small></span></li>
       </ul>
+      <a class="more" href="events.html">전체 일정 보기</a>
     </div>
   </div>
 </section>
@@ -145,10 +132,11 @@
   <div class="wrap">
     <h2>진성사 소식</h2>
     <ul class="news">
-      <li><span class="tag">공지</span><a href="#news">동지 팥죽 나눔 봉사자를 모십니다</a><time>2026.12.05</time></li>
-      <li><span class="tag">공지</span><a href="#news">겨울철 산길 결빙 구간 안내</a><time>2026.12.01</time></li>
-      <li><span class="tag">소식</span><a href="#news">대웅전 단청 보수 불사를 마쳤습니다</a><time>2026.11.20</time></li>
+      <li><span class="tag">공지</span><a href="news.html">동지 팥죽 나눔 봉사자를 모십니다</a><time>2026.12.05</time></li>
+      <li><span class="tag">공지</span><a href="news.html">겨울철 산길 결빙 구간 안내</a><time>2026.12.01</time></li>
+      <li><span class="tag">소식</span><a href="news.html">대웅전 단청 보수 불사를 마쳤습니다</a><time>2026.11.20</time></li>
     </ul>
+    <a class="more" href="news.html">소식 더 보기</a>
   </div>
 </section>
 
@@ -157,9 +145,9 @@
   <div class="wrap">
     <h2>기도·참여</h2>
     <div class="cards">
-      <div class="card"><h3>기도 접수</h3><p>가족의 건강과 평안을 비는 기도를 올려 드립니다. 초하루·보름 기도, 100일 기도를 접수할 수 있습니다.</p></div>
-      <div class="card"><h3>소원 연등</h3><p>연등에 소원을 적어 대웅전 앞마당에 밝혀 드립니다. 가상 사찰 안에서도 내 연등을 찾아볼 수 있게 됩니다.</p></div>
-      <div class="card" id="stay"><h3>산사 체험 · 템플스테이</h3><p>새벽 예불, 숲길 명상, 발우공양을 함께하는 1박 2일 산사 체험입니다. 주말마다 운영합니다.</p></div>
+      <a class="card" href="pray.html#prayer"><h3>기도 접수</h3><p>가족의 건강과 평안을 비는 기도를 올려 드립니다. 초하루·보름 기도, 100일 기도를 접수할 수 있습니다.</p></a>
+      <a class="card" href="pray.html#lantern"><h3>소원 연등</h3><p>연등에 소원을 적어 대웅전 앞마당에 밝혀 드립니다. 가상 사찰 안에서도 내 연등을 찾아볼 수 있게 됩니다.</p></a>
+      <a class="card" href="stay.html"><h3>산사 체험 · 템플스테이</h3><p>새벽 예불, 숲길 명상, 발우공양을 함께하는 1박 2일 산사 체험입니다. 주말마다 운영합니다.</p></a>
     </div>
   </div>
 </section>
@@ -171,7 +159,7 @@
     <div>
       <h2>산을 오르지 않아도<br>진성사에 닿는 길</h2>
       <p>휴대폰 화면을 밀어 일주문부터 대웅전까지 걸어 보세요. 법당에서 삼배를 올리고, 앞마당에 소원 연등을 달 수 있습니다.</p>
-      <span class="btn">3D 가상 사찰 (준비 중)</span>
+      <a class="more" href="vr.html">가상 사찰 미리 보기</a>
     </div>
   </div>
 </section>
@@ -188,21 +176,13 @@
       <div><i></i><b>대웅전</b><span>10분</span></div>
     </div>
     <p class="note">주차장에서 대웅전까지 걸어서 약 35분 걸립니다. 편한 신발을 신고 오세요.</p>
+    <a class="more" href="about.html#way">자세한 오시는 길</a>
   </div>
 </section>
 
-<footer class="band foot">
-  <div class="wrap foot-grid">
-    <div><strong>본각산 진성사</strong><br>本覺山 眞性寺</div>
-    <div>이 사이트의 사찰, 이야기, 일정은 모두 가상으로 만든 시안입니다.<br>© 진성사</div>
-  </div>
-</footer>
+<!-- 하단 정보와 맨 위로 버튼: js/common.js가 채움 -->
+<footer class="band foot"></footer>
 
-<!-- 맨 위로 가기 버튼 -->
-<a class="totop" id="totop" href="#" aria-label="맨 위로">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</a>
-
-<script src="../js/home.js"></script>
+<script src="../js/common.js"></script>
 </body>
 </html>
