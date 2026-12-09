@@ -107,6 +107,7 @@
     start();
   } else {
     try { sessionStorage.setItem('jinseongsa-intro-seen', '1'); } catch (e) {}
+    scene.classList.add('pre'); // 왼쪽 아래 글씨는 먹빛 화면이 걷힐 때 사진과 함께 서서히 나타남
     splash.style.setProperty('--logo-in', LOGO_IN + 'ms');
     splash.style.setProperty('--lift', LIFT + 'ms');
     requestAnimationFrame(() => splash.classList.add('show'));
@@ -116,6 +117,7 @@
       lifted = true;
       start();                          // 사진이 먹빛 화면 뒤에서 먼저 나타나기 시작
       splash.classList.add('lift');     // 먹빛 화면이 천천히 걷힘
+      setTimeout(() => scene.classList.remove('pre'), 30); // 글씨도 사진과 같이 2초에 걸쳐
       setTimeout(() => splash.remove(), LIFT + 100);
     };
     const t = setTimeout(lift, LOGO_IN + LOGO_HOLD);

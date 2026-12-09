@@ -95,6 +95,14 @@ body::before {
 .ov { position: absolute; inset: 0; }
 .ov .t:not(.btns) { text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
 .ov .t { transition: opacity 1.2s ease; }
+/* 처음 들어올 때: 먹빛 화면이 걷히는 동안 왼쪽 아래 글씨도 사진처럼 2초에 걸쳐 서서히 (위에서부터 차례로) */
+.ov .eyebrow, .ov .title, .ov .lead, .ov .btns { transition: opacity 2s ease-in-out, transform 2s ease-out; }
+.ov .title { transition-delay: .2s; }
+.ov .lead  { transition-delay: .4s; }
+.ov .btns  { transition-delay: .6s; }
+.scene.pre .ov .eyebrow, .scene.pre .ov .title, .scene.pre .ov .lead, .scene.pre .ov .btns {
+  opacity: 0; transform: translateY(calc(14 * var(--u)));
+}
 .ov a { color: inherit; text-decoration: none; }
 .ov a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
