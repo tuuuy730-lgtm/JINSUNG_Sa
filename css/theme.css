@@ -1,0 +1,213 @@
+/* 진성사 디자인 테마 「북촌 한옥」 (v1.28)
+   참고: 설화수 북촌 플래그십 페이지의 분위기 (따뜻한 베이지 · 짙은 밤색 글씨 · 주홍 포인트 ·
+         넓은 사진 · 넉넉한 여백 · 각진 모서리 · 가운데 정렬 로고 · 스크롤하면 떠오르는 내용)
+   구성(메뉴, 내용, 순서)과 글자 크기는 그대로. 색과 모양만 바꿈
+   모든 페이지에서 type.css 다음, 맨 마지막에 불러옴 → 이 파일 한 줄만 빼면 이전 디자인으로 돌아감 */
+
+:root {
+  --paper: #FBF8F4;  /* 상아색 바탕 */
+  --soft: #F3EBE5;   /* 베이지 띠 */
+  --ink: #25150B;    /* 짙은 밤색 글씨 (상아 바탕과 명도 대비 약 17:1) */
+  --muted: #5E4E43;  /* 보조 설명 (베이지 바탕과 약 7:1) */
+  --acc: #A84E24;    /* 주홍(단청 주홍): 포인트 · 흰 글씨와 약 5.5:1 */
+  --sup: #6B5442;    /* 갈색 토프: 아이콘 · 표시 */
+  --gold: #A5856E;   /* 밝은 토프: 장식 선 (작은 글자에는 쓰지 않음) */
+  --line: rgba(37, 21, 11, .12);
+}
+
+/* ── 공통: 각진 모서리, 넉넉한 여백 ── */
+.band { padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp(64px, 9vw, 128px); }
+.thumb, .photo4 figure, .spot figure, .split > figure, .gallery img, .sub-pic, .vr-grid img,
+.vw-fig img, dialog.dlg, .lantern-yard, .day { border-radius: 0; }
+.spot figure, .split > figure { box-shadow: none; }
+
+/* 구역 제목 위 짧은 주홍 선 */
+.band > .wrap h2:not(.bh h2):not(.cap h2)::before,
+.box > h2::before {
+  content: ""; display: block; width: 28px; height: 2px; margin-bottom: 18px; background: var(--acc);
+}
+.dlg h2::before, .foot h2::before { content: none !important; }
+
+/* ── 맨 위 알림 띠: 밝은 베이지, 얇은 글씨 ── */
+.util { background: var(--soft); color: var(--ink); border-bottom: 1px solid var(--line); }
+.ticker svg { stroke: var(--acc); }
+.tk-list a:hover { color: var(--acc); }
+.util-links a:hover { color: var(--acc); }
+.util-links .u-stay, .util-links .u-pray, .util-links .u-vr { background: none; padding: 0 14px; font-weight: 600; position: relative; }
+.util-links .u-stay { color: var(--sup); }
+.util-links .u-pray { color: var(--acc); }
+.util-links .u-vr { color: var(--ink); }
+.util-links .u-stay::before, .util-links .u-pray::before, .util-links .u-vr::before {
+  content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid var(--line);
+}
+.util-links .u-stay:hover, .util-links .u-pray:hover, .util-links .u-vr:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ── 상단 메뉴: 넓은 PC에서는 로고를 가운데, 메뉴를 그 아래 한 줄로 ── */
+.top { background: rgba(251, 248, 244, .97); border-bottom: 1px solid var(--line); }
+.logo small { color: var(--sup); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--acc); }
+.nav .vr { color: var(--acc); font-weight: 600; }
+.burger { border-radius: 0; border-color: rgba(37, 21, 11, .3); }
+@media (min-width: 67.5625em) {
+  .top { flex-direction: column; justify-content: center; gap: 0; padding-top: 14px; }
+  .top .logo { --logo: 2.125rem; }
+  .nav { gap: clamp(22px, 3vw, 48px); }
+  .mi { min-height: 58px; }
+  .nav > .mi > a { color: var(--ink); }
+  .nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--acc); }
+  .mega { background: var(--paper); border-bottom: 2px solid var(--acc); box-shadow: 0 18px 34px rgba(37, 21, 11, .12); }
+  .sub-intro { background: var(--soft); }
+  .sub-intro::after { background: var(--acc); }
+  .sub-list b { color: var(--ink); }
+  .sub-list a::before { color: var(--acc); }
+  .sub-list a:hover { color: var(--acc); }
+}
+
+/* ── 버튼과 링크: 각진 테두리, 밑줄 글씨 ── */
+.more { color: var(--ink); }
+.more { border-bottom: 1px solid currentColor; min-height: 0; padding: 6px 0 4px; }
+.more:hover { color: var(--acc); }
+.btn, .prog-open, .dlg-btns a, .filters button, .pop-go { border-radius: 0; }
+.btn { border-color: currentColor; }
+.prog-open { border: 1px solid #59534E; color: var(--ink); }
+.prog:hover .prog-open { background: var(--sup); border-color: var(--sup); color: #fff; }
+.dlg-btns a { border: 1px solid #59534E; color: var(--ink); }
+.dlg-btns a.fill { background: var(--acc); border-color: var(--acc); color: #fff; }
+.filters button { border-color: #59534E; background: transparent; color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--sup); border-color: var(--sup); color: #fff; }
+.tag { border-radius: 0; }
+
+/* ── 카드: 흰 칸 대신 얇은 선과 여백 ── */
+.card { background: transparent; border: 0; border-top: 1px solid var(--ink); padding: 26px 4px 8px; }
+.card:nth-child(2), .card:nth-child(3) { border-top-color: var(--ink); }
+.card h3 { font-weight: 600; }
+a.card:hover { transform: none; box-shadow: none; }
+a.card:hover h3 { color: var(--acc); }
+a.card::after { content: "자세히 보기 →"; display: inline-block; margin-top: 16px; font-weight: 600; border-bottom: 1px solid currentColor; }
+
+/* ── 홈: 첫 줄 배너를 화면 가득, 일정은 베이지 칸 ── */
+.mtop { padding: 0; background: var(--soft); }
+.mtop-grid { max-width: none; box-shadow: none; grid-template-columns: minmax(0, 1fr) 24rem; }
+.slider { min-height: clamp(420px, 44vw, 640px); }
+.slide { justify-content: center; text-align: center; }
+.slide::after { background: linear-gradient(to top, rgba(25, 15, 8, .72) 0%, rgba(25, 15, 8, .25) 55%, rgba(25, 15, 8, .05) 100%); }
+.cap { max-width: min(760px, 100%); padding: 48px clamp(22px, 4vw, 52px) 92px; }
+.cap .k { color: #F1D9BF; letter-spacing: .3em; }
+.cap h2 { font-weight: 500; letter-spacing: .04em; }
+.cap em { border: 1px solid #fff; border-radius: 0; padding: 10px 34px; }
+.sl-ctrl { left: 50%; transform: translateX(-50%); bottom: 26px; }
+.sl-ctrl button { border-radius: 0; background: transparent; }
+.sl-dots button { height: 2px; width: 18px; border-radius: 0; }
+.sl-dots button[aria-selected="true"] { width: 36px; }
+.mcal { background: var(--soft); color: var(--ink); padding: clamp(28px, 3vw, 44px) clamp(24px, 2.6vw, 36px); }
+.mcal-head { border-bottom: 1px solid var(--ink); }
+.mcal-head span { color: var(--acc); font-weight: 600; letter-spacing: .3em; }
+.mcal-head strong { font-weight: 600; }
+.mcal li { border-bottom: 1px solid var(--line); }
+.mcal li b { color: var(--sup); }
+.mcal li.hl, .mcal li.hl b { color: var(--acc); font-weight: 700; }
+.mcal-yebul { color: var(--muted); opacity: 1; }
+.mcal-more { color: var(--ink); opacity: 1; border-bottom: 1px solid currentColor; }
+.mcal-more:hover { color: var(--acc); text-decoration: none; }
+@media (max-width: 56.25em) { .mtop-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* 바로가기 */
+.quick { background: var(--paper); }
+.quick a { padding: 26px 6px; }
+.quick a:hover { background: var(--soft); color: var(--acc); }
+.quick svg, .quick a:last-child svg { stroke: var(--acc); stroke-width: 1.3; }
+
+/* 게시판 세 칸 */
+.bh { border-bottom: 1px solid var(--ink); }
+.bh h2 { font-weight: 600; }
+.bh a { border-radius: 0; border-color: rgba(37, 21, 11, .3); }
+
+/* 진성사 이야기 · 경내 */
+.brush { color: var(--ink); }
+.quote { color: var(--acc); border-left-color: var(--acc); font-weight: 600; }
+.sp { background: transparent; border: 0; }
+.sp:hover { transform: none; box-shadow: none; }
+.sp figure { overflow: hidden; }
+.sp img { transition: transform .8s ease; }
+.sp:hover img { transform: scale(1.05); }
+.sp:hover .crop-pagoda { transform: scale(1.75); }
+.sp .no, .sp h3, .sp p { margin-left: 0; margin-right: 0; }
+.sp .no, .no { border: 0; border-radius: 0; padding: 0; color: var(--acc); letter-spacing: .2em; }
+.sp:hover h3 { color: var(--acc); }
+
+/* 가상 사찰 띠: 짙은 밤색 */
+.vrband { background: #2B1D13; color: var(--soft); }
+.vrband .more { color: #F1D9BF; }
+.vr-grid img { filter: saturate(.9) brightness(.9); }
+
+/* 참배 안내 · 오시는 길 */
+.box { border-top: 0; padding-top: 0; }
+.route::before { border-top-color: var(--gold); }
+.route i { border-color: var(--sup); }
+.route div:last-child i { background: var(--acc); border-color: var(--acc); }
+
+/* 오른쪽 빠른 메뉴: 밤색 계열 한 가지 톤 */
+@media (min-width: 75em) {
+  .side-quick, .side-quick > a:first-of-type, .sq5 { border-radius: 0; }
+  .sq1 { background: #6B5442; } .sq2 { background: #A84E24; } .sq3 { background: #84695A; }
+  .sq4 { background: #4A372A; } .sq5 { background: #25150B; }
+  .sq-toggle { border-radius: 0; background: var(--ink); }
+}
+
+/* 알림 팝업 */
+.popup { background: var(--paper); border-top: 2px solid var(--acc); }
+@media (min-width: 37.5625em) { .popup { top: calc(var(--hdr, 64px) + 64px); } }
+.pop-body { background: var(--paper); }
+.pop-body dl { background: var(--soft); border: 0; }
+.pop-go { background: var(--acc); }
+.pop-go:hover { background: #8E3F1B; }
+.pop-foot { background: var(--ink); }
+
+/* ── 메뉴 페이지: 큰 사진 위 글씨는 가운데, 탭도 가운데 ── */
+.phero { height: clamp(300px, 52svh, 520px); }
+.phero::after { background: linear-gradient(to top, rgba(25, 15, 8, .7), rgba(25, 15, 8, .2) 60%, rgba(25, 15, 8, .1)); }
+.phero-txt { text-align: center; left: 50%; right: auto; width: min(900px, calc(100% - 32px)); transform: translateX(-50%); }
+.phero-txt .crumb { color: #F1D9BF; letter-spacing: .4em; }
+.phero-txt h1 { font-weight: 500; letter-spacing: .04em; }
+.phero-txt p:last-child { margin-left: auto; margin-right: auto; }
+.tabs { background: var(--paper); }
+.tabs a:first-child { margin-left: auto; }
+.tabs a:last-child { margin-right: auto; }
+.tabs a.on { color: var(--ink); border-bottom-color: var(--acc); }
+.tabs a:hover { color: var(--acc); }
+
+/* 흰 칸들은 테두리만 남기고 각지게 */
+.letter, .mean-card, .climb li, .info > div, .hall, .year > div, .steps li, .plan, .manners > div, .feature, .month, .notice, .tbl {
+  border-radius: 0;
+}
+.info > div { border-top: 1px solid var(--ink); }
+.year > div.hl { border-top: 2px solid var(--acc); }
+.notice { border-left: 2px solid var(--acc); }
+.timeline { border-left-color: var(--gold); }
+.timeline .yr, .ev-list .d { color: var(--acc); }
+.hall .ph { background: linear-gradient(160deg, #8A7360, #6B5442 60%, #3E2E22); }
+.climb li::before { background: var(--acc); border-radius: 0; }
+.manners .ic { background: var(--soft); color: var(--acc); border-radius: 0; }
+.treasure, .posts, .ev-list { border-top-width: 1px; }
+.day { background: var(--soft); }
+.day i { border-radius: 0; }
+.tbl thead th { background: #3E2E22; }
+.month-head button, .dlg-close, .bh a { border-radius: 0; }
+
+/* 팝업창 */
+dialog.dlg { border-top: 2px solid var(--acc); }
+.dlg dl { background: var(--soft); border: 0; }
+
+/* ── 하단: 밝은 베이지 ── */
+.foot { background: var(--soft); color: var(--muted); border-top: 1px solid var(--line); }
+.foot strong { color: var(--ink); }
+.foot-menu a:hover { color: var(--acc); }
+
+/* 맨 위로 버튼 */
+.totop { background: var(--ink); border-radius: 0; }
+.totop:hover { background: var(--acc); }
+
+/* ── 스크롤하면 내용이 아래에서 부드럽게 떠오름 (js/common.js가 .rv를 붙임) ── */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }

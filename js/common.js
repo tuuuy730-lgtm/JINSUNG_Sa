@@ -280,6 +280,19 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  // ── 스크롤하면 구역 내용이 아래에서 부드럽게 떠오름 (theme.css의 .rv) ──
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rvs = document.querySelectorAll('section.band > .wrap > *');
+    const rvObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        rvObserver.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    rvs.forEach(el => { el.classList.add('rv'); rvObserver.observe(el); });
+  }
+
   // ── 페이지 안 탭: 지금 보고 있는 구역의 탭에 밑줄 ──
   const tabs = [...document.querySelectorAll('.tabs a[href^="#"]')];
   if (tabs.length && 'IntersectionObserver' in window) {
