@@ -223,3 +223,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .vrband .more { color: #E2CC9A; }
 a.card { display: block; transition: transform .2s, box-shadow .2s; }
 a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30, 33, 36, .1); }
+
+/* ── 본문 글꼴: 헤더를 뺀 모든 글씨는 함초롬바탕 ──
+   함초롬바탕이 설치된 기기(한컴오피스가 깔린 PC 등)는 함초롬바탕으로,
+   없는 기기(대부분의 휴대폰)는 비슷한 무료 웹폰트 고운바탕으로 보입니다. */
+body > :not(.top),
+body > :not(.top) *:not(.brush) {
+  font-family: "함초롬바탕", "HCR Batang", "HCRBatang", "Gowun Batang", serif !important;
+}
