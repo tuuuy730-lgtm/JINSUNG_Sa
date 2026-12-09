@@ -33,14 +33,13 @@
 .ticker svg { stroke: var(--acc); }
 .tk-list a:hover { color: var(--acc); }
 .util-links a:hover { color: var(--acc); }
-.util-links .u-stay, .util-links .u-pray, .util-links .u-vr { background: none; padding: 0 14px; font-weight: 600; position: relative; }
-.util-links .u-stay { color: var(--sup); }
-.util-links .u-pray { color: var(--acc); }
+.util-links .u-pray, .util-links .u-vr { background: none; padding: 0 14px; font-weight: 600; position: relative; }
+.util-links .u-pray { color: #84360F; } /* 기도 접수: 주홍보다 조금 더 진한 색 */
 .util-links .u-vr { color: var(--ink); }
-.util-links .u-stay::before, .util-links .u-pray::before, .util-links .u-vr::before {
+.util-links .u-pray::before, .util-links .u-vr::before {
   content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid var(--line);
 }
-.util-links .u-stay:hover, .util-links .u-pray:hover, .util-links .u-vr:hover { text-decoration: underline; text-underline-offset: 4px; }
+.util-links .u-pray:hover, .util-links .u-vr:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── 상단 메뉴: 넓은 PC에서는 로고를 가운데, 메뉴를 그 아래 한 줄로 ── */
 .top { background: rgba(251, 248, 244, .97); border-bottom: 1px solid var(--line); }
@@ -49,7 +48,7 @@
 .nav .vr { color: var(--acc); font-weight: 600; }
 .burger { border-radius: 0; border-color: rgba(37, 21, 11, .3); }
 @media (min-width: 67.5625em) {
-  .top { flex-direction: column; justify-content: center; gap: 0; padding-top: 14px; }
+  .top { flex-direction: column; justify-content: center; gap: 10px; padding-top: 14px; } /* gap: 진성사 제목과 아래 메뉴 사이 간격(예전의 1.5배) */
   .top .logo { --logo: 2.125rem; }
   .nav { gap: clamp(22px, 3vw, 48px); }
   .mi { min-height: 58px; }
