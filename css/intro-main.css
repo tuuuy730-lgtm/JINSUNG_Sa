@@ -33,20 +33,39 @@ body::before {
 }
 
 /* ── 사진 장면 ── */
-/* 동영상처럼: 장면마다 카메라가 다르게 움직임(다가가기·옆으로 훑기·올려다보기·물러나기)
-   다음 사진은 앞 사진이 아직 움직이는 동안 천천히 겹쳐 나타나 움직임이 끊기지 않음 */
-.slide { position: absolute; inset: 0; opacity: 0; transition: opacity var(--fade, 2.2s) ease-in-out; overflow: hidden; }
+/* 느린 카메라 확대: 사진마다 보여 주고 싶은 곳(--o)을 향해 천천히 다가감
+   다음 사진은 2초(--fade)에 걸쳐 부드럽게 겹쳐 나타나고, 앞 사진은 사라질 때까지 계속 확대되어 끊김이 없음 */
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity var(--fade, 2s) ease-in-out; overflow: hidden; }
 .slide.on { opacity: 1; }
 .slide img {
   width: 100%; height: 100%; object-fit: cover;
-  transform: translate3d(var(--x0, 0%), var(--y0, 0%), 0) scale(var(--s0, 1.05));
+  transform-origin: var(--o, 50% 50%);
+  transform: scale(1);
   will-change: transform; backface-visibility: hidden;
 }
-.slide.run img { animation: cam var(--dur, 10s) linear forwards; }
-@keyframes cam {
-  from { transform: translate3d(var(--x0, 0%), var(--y0, 0%), 0) scale(var(--s0, 1.05)); }
-  to   { transform: translate3d(var(--x1, 0%), var(--y1, 0%), 0) scale(var(--s1, 1.15)); }
+.slide.run img { animation: zoom var(--dur, 7s) cubic-bezier(.33, 0, .67, 1) forwards; }
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(var(--zoom, 1.12)); } }
+
+/* ── 처음 들어올 때: 먹빛 화면에 로고가 서서히 ── */
+.splash {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #1B1E1F 0%, #0D0F10 70%);
+  cursor: pointer;
+  transition: opacity var(--lift, 1.4s) ease-in-out, visibility var(--lift, 1.4s);
 }
+.splash-in {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: #EEE6D4; text-align: center;
+  opacity: 0; transform: scale(.96); filter: blur(6px);
+  transition: opacity var(--logo-in, 2.2s) ease-out, transform var(--logo-in, 2.2s) ease-out, filter var(--logo-in, 2.2s) ease-out;
+}
+.splash.show .splash-in { opacity: 1; transform: none; filter: none; }
+.splash-in img { width: clamp(84px, 9vw, 120px); height: auto; }
+.splash-in b { font: 500 clamp(2rem, 3.2vw, 2.75rem)/1.2 "Noto Serif KR", serif; letter-spacing: .3em; margin-right: -.3em; }
+.splash-in small { font: 400 clamp(1rem, 1.2vw, 1.125rem)/1 "Noto Serif KR", serif; letter-spacing: .5em; margin-right: -.5em; color: #D6B36A; }
+.splash.lift { opacity: 0; visibility: hidden; }
+.splash.lift .splash-in { transform: scale(1.04); transition-duration: var(--lift, 1.4s); }
 
 /* 화면 효과: 천천히 흐르는 산안개 + 가장자리를 살짝 어둡게 (영상 느낌) */
 .fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }

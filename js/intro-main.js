@@ -1,41 +1,47 @@
-// 진성사 인트로: 통도사 인트로 영상처럼, 사진마다 카메라가 천천히 움직이다가
-// 움직임이 끝나기 전에 다음 사진이 겹쳐 나타나 또 움직임 (사진으로 만든 동영상 효과)
+// 진성사 인트로
+//  1) 처음 들어오면 먹빛 화면에 진성사 로고가 서서히 나타났다가, 화면이 걷히며 사진이 시작됨
+//     (같은 창에서 다시 들어올 때는 바로 사진부터. 화면을 누르면 바로 넘어감)
+//  2) 사진마다 카메라가 천천히 다가가는 확대 효과
+//  3) 사진은 2초에 걸쳐 부드럽게 겹쳐 바뀜
 //
 // 사진 추가하는 법: 아래 SCENES에 한 줄 추가
 //   src  : 사진 파일 경로
 //   name : 화면 아래 오른쪽에 보이는 장면 이름
-//   from : 시작 [확대 배율, 가로 이동, 세로 이동]
-//   to   : 끝   [확대 배율, 가로 이동, 세로 이동]
-//          (이동 값은 확대로 늘어난 여유보다 작게: 배율 1.15면 ±7% 안쪽)
+//   o    : 카메라가 다가갈 곳 (가로% 세로%) - 사진에서 가장 보여 주고 싶은 부분
 {
   const SCENES = [
-    // 시안 이미지: 그림 속 글씨가 거의 제자리에 있도록 아주 살짝만 다가감
-    { src: 'images/intro-clean.jpg', name: '본각산 진성사',     from: [1.04, '0%', '0%'],   to: [1.16, '-3%', '1%'] },  // 숲에서 대웅전 쪽으로 다가감 (시안 이미지에서 글씨를 지운 사진)
-    { src: 'images/hero.jpg',       name: '본각산 진성사 전경', from: [1.06, '0%', '1%'],   to: [1.22, '-3%', '-2%'] }, // 하늘에서 절로 다가감
-    { src: 'images/iljumun.jpg',    name: '일주문 가는 숲길',   from: [1.02, '0%', '0%'],   to: [1.24, '0%', '2%'] },   // 숲길을 걸어 문으로
-    { src: 'images/valley.jpg',     name: '각운샘 계곡',        from: [1.16, '5%', '0%'],   to: [1.16, '-5%', '-1%'] }, // 계곡을 옆으로 훑음
-    { src: 'images/daeungjeon.jpg', name: '대웅전과 삼층 석탑', from: [1.16, '0%', '5%'],   to: [1.12, '0%', '-3%'] },  // 아래에서 위로 올려다봄
-    { src: 'images/autumn.jpg',     name: '가을, 단풍 든 석탑', from: [1.26, '-3%', '2%'],  to: [1.04, '0%', '0%'] },   // 가까이에서 물러남
-    { src: 'images/lanterns.jpg',   name: '연등 밝힌 밤',       from: [1.12, '-5%', '0%'],  to: [1.18, '4%', '-1%'] },  // 연등을 따라 옆으로
-    { src: 'images/dasil.jpg',      name: '다실 운수실',        from: [1.04, '0%', '0%'],   to: [1.20, '3%', '1%'] },   // 다실 안으로 들어감
+    { src: 'images/intro-clean.jpg', name: '본각산 진성사',      o: '62% 52%' }, // 대웅전
+    { src: 'images/hero.jpg',        name: '본각산 진성사 전경', o: '55% 45%' },
+    { src: 'images/iljumun.jpg',     name: '일주문 가는 숲길',   o: '50% 48%' },
+    { src: 'images/valley.jpg',      name: '각운샘 계곡',        o: '55% 55%' },
+    { src: 'images/daeungjeon.jpg',  name: '대웅전과 삼층 석탑', o: '50% 45%' },
+    { src: 'images/autumn.jpg',      name: '가을, 단풍 든 석탑', o: '62% 50%' },
+    { src: 'images/lanterns.jpg',    name: '연등 밝힌 밤',       o: '50% 40%' },
+    { src: 'images/dasil.jpg',       name: '다실 운수실',        o: '55% 55%' },
   ];
-  const STAY = 3000;  // 한 장면이 보이는 시간 (밀리초)
-  const FADE = 1200;  // 두 장면이 겹쳐 바뀌는 시간
+  const STAY = 3000;   // 다음 사진으로 넘어가는 간격 (밀리초)
+  const FADE = 2000;   // 두 사진이 겹쳐 바뀌는 시간: 2초
+  const ZOOM = 1.12;   // 카메라가 다가가는 정도 (1 = 그대로, 1.12 = 12% 확대)
+  const LOGO_IN = 2200;   // 먹빛 화면에서 로고가 나타나는 시간
+  const LOGO_HOLD = 900;  // 로고가 다 나타난 뒤 머무는 시간
+  const LIFT = 1400;      // 먹빛 화면이 걷히는 시간
 
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scene = document.getElementById('scene');
   const stage = document.getElementById('stage');
   const dots = document.getElementById('dots');
   const cap = document.getElementById('cap');
   const pauseBtn = document.getElementById('pause');
+  const splash = document.getElementById('splash');
 
   const slides = SCENES.map((s, i) => {
     const el = document.createElement('div');
     el.className = 'slide';
-    // 움직임은 보이는 시간 + 앞뒤로 겹치는 시간 동안 끊김 없이 이어짐
+    // 확대는 사진이 나타나기 시작해서 완전히 사라질 때까지 끊김 없이 이어짐
     el.style.setProperty('--dur', (STAY + FADE * 2) + 'ms');
     el.style.setProperty('--fade', FADE + 'ms');
-    [['--s0', s.from[0]], ['--x0', s.from[1]], ['--y0', s.from[2]],
-     ['--s1', s.to[0]], ['--x1', s.to[1]], ['--y1', s.to[2]]].forEach(([k, v]) => el.style.setProperty(k, v));
+    el.style.setProperty('--zoom', ZOOM);
+    el.style.setProperty('--o', s.o);
     // 첫 장 다음부터는 필요할 때 불러옴 (처음 화면이 빨리 뜨도록)
     el.innerHTML = `<img src="${s.src}" alt=""${i ? ' loading="lazy"' : ''}>`;
     stage.appendChild(el);
@@ -52,7 +58,7 @@
     now = (n + slides.length) % slides.length;
     const el = slides[now];
     el.classList.remove('run');
-    void el.offsetWidth; // 확대 움직임을 처음부터 다시
+    void el.offsetWidth; // 확대를 처음부터 다시
     el.classList.add('run', 'on');
     if (prev && prev !== el) prev.classList.remove('on');
     dotEls.forEach((d, i) => d.classList.toggle('on', i === now));
@@ -85,7 +91,34 @@
     if (timer) play(); // 넘긴 뒤부터 다시 시간을 셈
   });
 
-  show(0);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
-  else stop();
+  let started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    show(0);
+    if (reduce) stop(); else play();
+  }
+
+  // ── 먹빛 화면 → 로고가 서서히 → 화면이 걷히며 사진 시작 ──
+  let seen = false;
+  try { seen = sessionStorage.getItem('jinseongsa-intro-seen') === '1'; } catch (e) {}
+  if (!splash || seen || reduce) {
+    if (splash) splash.remove();
+    start();
+  } else {
+    try { sessionStorage.setItem('jinseongsa-intro-seen', '1'); } catch (e) {}
+    splash.style.setProperty('--logo-in', LOGO_IN + 'ms');
+    splash.style.setProperty('--lift', LIFT + 'ms');
+    requestAnimationFrame(() => splash.classList.add('show'));
+    let lifted = false;
+    const lift = () => {
+      if (lifted) return;
+      lifted = true;
+      start();                          // 사진이 먹빛 화면 뒤에서 먼저 나타나기 시작
+      splash.classList.add('lift');     // 먹빛 화면이 천천히 걷힘
+      setTimeout(() => splash.remove(), LIFT + 100);
+    };
+    const t = setTimeout(lift, LOGO_IN + LOGO_HOLD);
+    splash.addEventListener('click', () => { clearTimeout(t); lift(); }); // 누르면 바로 넘어감
+  }
 }
