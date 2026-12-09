@@ -52,8 +52,11 @@ h2 { font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 14px; }
 
 /* ── 맨 위 알림 띠: 돌아가는 알림 + 바로가기 ── */
 .util { background: var(--ink); color: rgba(242, 237, 227, .85); font-size: 15px; }
-.util-in { max-width: 1180px; margin: 0 auto; height: 38px; display: flex; align-items: stretch; justify-content: space-between; gap: 16px; padding: 0 max(5vw, 16px); box-sizing: content-box; }
-@media (min-width: 1300px) { .util-in { padding: 0; } }
+/* 헤더와 같은 너비·여백 (알림은 로고 아래 줄에서, 바로가기는 메뉴 '진성사' 글씨와 같은 위치에서 시작) */
+.util-in { height: 40px; display: flex; align-items: stretch; justify-content: space-between; gap: 16px; padding: 0 max(5vw, 16px); }
+.util-in.aligned { justify-content: flex-start; }
+.util-in.aligned .ticker { flex: none; }
+.util-in.aligned .util-links a:first-child { padding-left: 0; }
 .ticker { flex: 1; display: flex; align-items: center; gap: 10px; overflow: hidden; }
 .ticker svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #E2CC9A; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .tk-list { position: relative; flex: 1; height: 100%; }

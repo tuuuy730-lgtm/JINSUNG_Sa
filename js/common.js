@@ -112,6 +112,23 @@
       if (mi) { mi.classList.add('shut'); a.blur(); }
     });
     nav.querySelectorAll('.mi').forEach(mi => mi.addEventListener('mouseleave', () => mi.classList.remove('shut')));
+
+    // 알림 띠의 '처음 화면'이 아래 메뉴 '진성사' 글씨와 같은 위치에서 시작하도록 맞춤 (PC)
+    const utilIn = document.querySelector('.util-in');
+    if (utilIn) {
+      const ticker = utilIn.querySelector('.ticker');
+      const align = () => {
+        if (innerWidth <= 960) { utilIn.classList.remove('aligned'); ticker.style.width = ''; return; }
+        const start = nav.querySelector('.mi > a').getBoundingClientRect().left;
+        const gap = parseFloat(getComputedStyle(utilIn).columnGap) || 0;
+        ticker.style.width = Math.max(0, start - ticker.getBoundingClientRect().left - gap) + 'px';
+        utilIn.classList.add('aligned');
+      };
+      align();
+      addEventListener('resize', align);
+      addEventListener('load', align);
+      if (document.fonts) document.fonts.ready.then(align);
+    }
   }
 
   // ── 하단 정보 ──
