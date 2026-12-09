@@ -7,7 +7,7 @@
 //   from : 시작 [확대 배율, 가로 이동, 세로 이동]
 //   to   : 끝   [확대 배율, 가로 이동, 세로 이동]
 //          (이동 값은 확대로 늘어난 여유보다 작게: 배율 1.15면 ±7% 안쪽)
-//   main : 시안 이미지(글씨가 이미 그려진 사진)일 때만 true → 이 장이 보일 때는 글씨 층을 감춤
+//   main : 시안 이미지(맨 위 메뉴가 이미 그려진 사진)일 때만 true → 이 장이 보일 때는 맨 위 메뉴 글씨만 감춤
 {
   const SCENES = [
     // 시안 이미지: 그림 속 글씨가 거의 제자리에 있도록 아주 살짝만 다가감
@@ -20,8 +20,8 @@
     { src: 'images/lanterns.jpg',   name: '연등 밝힌 밤',       from: [1.12, '-5%', '0%'],  to: [1.18, '4%', '-1%'] },  // 연등을 따라 옆으로
     { src: 'images/dasil.jpg',      name: '다실 운수실',        from: [1.04, '0%', '0%'],   to: [1.20, '3%', '1%'] },   // 다실 안으로 들어감
   ];
-  const STAY = 7000;  // 한 장면이 보이는 시간 (밀리초)
-  const FADE = 2200;  // 두 장면이 겹쳐 바뀌는 시간
+  const STAY = 4700;  // 한 장면이 보이는 시간 (밀리초) - 처음 7초에서 약 3분의 2로 줄임
+  const FADE = 1500;  // 두 장면이 겹쳐 바뀌는 시간
 
   const scene = document.getElementById('scene');
   const stage = document.getElementById('stage');

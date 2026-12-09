@@ -62,19 +62,20 @@ body::before {
 .fx::after { top: 40%; opacity: .12; animation-duration: 66s; animation-direction: alternate-reverse; }
 @keyframes mist { from { transform: translateX(-12%); } to { transform: translateX(18%); } }
 .fx i { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 60%, rgba(0, 0, 0, .38) 100%); }
-/* 글씨가 잘 보이게 왼쪽과 위쪽을 살짝 어둡게 (시안 이미지는 이미 어둡게 되어 있어 제외) */
-.slide:not(.main)::after {
+/* 글씨가 잘 보이게 왼쪽·위쪽·아래쪽을 살짝 어둡게 */
+.slide::after {
   content: ""; position: absolute; inset: 0;
   background:
     linear-gradient(90deg, rgba(8, 14, 9, .78) 0%, rgba(8, 14, 9, .5) 32%, rgba(8, 14, 9, .08) 62%, transparent 80%),
-    linear-gradient(rgba(8, 14, 9, .55), transparent 18%);
+    linear-gradient(rgba(8, 14, 9, .55), transparent 18%),
+    linear-gradient(to top, rgba(8, 14, 9, .6), transparent 50%);
 }
 
 /* ── 글씨 층 (시안 이미지와 같은 자리) ── */
 .scene > * { --u: calc(100cqw / 1672); }
 .ov { position: absolute; inset: 0; }
 .ov .t:not(.btns) { text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
-.scene.is-main .ov .t { opacity: 0; }   /* 시안 이미지가 보일 때: 글씨는 감추고, 누르는 자리는 그대로 */
+.scene.is-main .ov .hd { opacity: 0; }   /* 시안 이미지가 보일 때: 그림에 그려진 맨 위 메뉴와 겹치는 글씨만 감추고, 누르는 자리는 그대로 */
 .ov .t { transition: opacity 1.2s ease; }
 .ov a { color: inherit; text-decoration: none; }
 .ov a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -95,11 +96,11 @@ body::before {
 .join-top { position: absolute; left: calc(1432 * var(--u)); top: calc(28 * var(--u)); width: calc(113 * var(--u)); height: calc(41 * var(--u)); display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold) !important; font: 500 calc(15 * var(--u))/1 "Noto Serif KR", serif; }
 .join-top:hover { background: rgba(214, 179, 106, .15); }
 
-.eyebrow { position: absolute; left: calc(142 * var(--u)); top: calc(357.5 * var(--u)); margin: 0; display: flex; align-items: center; color: var(--gold); font: 400 calc(14 * var(--u))/1 "Noto Serif KR", serif; letter-spacing: .47em; white-space: nowrap; }
+.eyebrow { position: absolute; left: calc(142 * var(--u)); top: calc(507.5 * var(--u)); margin: 0; display: flex; align-items: center; color: var(--gold); font: 400 calc(14 * var(--u))/1 "Noto Serif KR", serif; letter-spacing: .47em; white-space: nowrap; }
 .eyebrow::after { content: ""; width: calc(150 * var(--u)); height: 1px; margin-left: calc(10 * var(--u)); background: var(--gold); opacity: .8; }
-.title { position: absolute; left: calc(135 * var(--u)); top: calc(392.7 * var(--u)); margin: 0; font: 400 calc(78 * var(--u))/1.2 "Noto Serif KR", serif; letter-spacing: -.01em; white-space: nowrap; color: #F4EFE3; }
-.lead { position: absolute; left: calc(142 * var(--u)); top: calc(514.8 * var(--u)); margin: 0; font: 400 calc(18.6 * var(--u))/1.667 "Noto Serif KR", serif; white-space: nowrap; }
-.btns { position: absolute; left: calc(141 * var(--u)); top: calc(623 * var(--u)); display: flex; gap: calc(16 * var(--u)); }
+.title { position: absolute; left: calc(135 * var(--u)); top: calc(542.7 * var(--u)); margin: 0; font: 400 calc(78 * var(--u))/1.2 "Noto Serif KR", serif; letter-spacing: -.01em; white-space: nowrap; color: #F4EFE3; }
+.lead { position: absolute; left: calc(142 * var(--u)); top: calc(664.8 * var(--u)); margin: 0; font: 400 calc(18.6 * var(--u))/1.667 "Noto Serif KR", serif; white-space: nowrap; }
+.btns { position: absolute; left: calc(141 * var(--u)); top: calc(773 * var(--u)); display: flex; gap: calc(16 * var(--u)); }
 .btns a { display: grid; place-items: center; height: calc(45 * var(--u)); font: 500 calc(15 * var(--u))/1 "Noto Serif KR", serif; transition: background .2s; }
 .btns .b-about { width: calc(177 * var(--u)); border: 1px solid rgba(241, 235, 221, .85); }
 .btns .b-about:hover { background: rgba(241, 235, 221, .12); }
