@@ -76,7 +76,7 @@
   if (top) {
     top.innerHTML = `
       <a class="logo" href="home.html" title="홈으로">
-        <img class="logo-mark" src="../images/mark-symbol.png" alt=""><span class="logo-txt"><strong>진성사</strong><small>本覺山 眞性寺</small></span>
+        <img class="logo-mark" src="../images/mark-symbol.png" alt=""><span class="logo-txt"><img class="logo-name" src="../images/title-jinseongsa-ink.png" alt="진성사"><small>本覺山 眞性寺</small></span>
       </a>
       <nav class="nav" id="nav" aria-label="주 메뉴">
         ${MENU.map(([href, name, subs]) => {
@@ -240,20 +240,19 @@
   const foot = document.querySelector('footer.foot');
   if (foot) {
     foot.innerHTML = `
-      <div class="wrap foot-grid">
-        <div>
-          <strong>본각산 진성사</strong><br>本覺山 眞性寺
-          <nav class="foot-menu" aria-label="하단 메뉴">
-            <a href="home.html">홈</a>
-            ${MENU.map(([href, name]) => `<a href="${href}">${name}</a>`).join('')}
-            <a href="../index.html">처음 화면</a>
-          </nav>
-        </div>
-        <div class="foot-info">
-          주소: 경상남도 (가상) 본각산길 108 · 종무소 055-000-0000<br>
-          산문 개방 06:00–18:00 · 종무소 09:00–17:00<br>
-          이 사이트의 사찰, 이야기, 일정, 연락처는 모두 가상으로 만든 시안입니다.<br>
-          © 본각산 진성사
+      <div class="wrap">
+        <!-- 왼쪽 로고 묶음(빈 공간의 가운데), 오른쪽 안내 정보 (하단 메뉴 줄은 헤더 메뉴와 같아서 뺌) -->
+        <div class="foot-grid">
+          <p class="foot-brand"><img src="../images/mark-cream.png" alt=""><span class="fb-txt"><span class="fb-han">本覺山</span><strong>진성사</strong><span>JINSUNGSA</span></span></p>
+          <div class="foot-info">
+            <dl>
+              <div><dt>주소</dt><dd>경상남도 (가상) 본각산길 108</dd></div>
+              <div><dt>종무소 전화</dt><dd>055-000-0000</dd></div>
+              <div><dt>산문 개방</dt><dd>06:00–18:00</dd></div>
+              <div><dt>종무소 운영</dt><dd>09:00–17:00</dd></div>
+            </dl>
+            <p class="foot-note">이 사이트의 사찰, 이야기, 일정, 연락처는 모두 가상으로 만든 시안입니다.<br>Copyright ⓒ Jinsungsa Temple. All rights reserved.</p>
+          </div>
         </div>
       </div>`;
   }

@@ -31,17 +31,17 @@
 }
 .dlg h2::after, .foot h2::after { content: none !important; }
 .band.vrband > .wrap h2:not(.bh h2):not(.cap h2)::after { background-image: url(../images/title-line-gold.png); }   /* 어두운 갈색 바탕(가상 사찰)에서는 밝은 금색 문양 */
-/* ── 맨 위 알림 띠: 연한 살구색 바탕, 짙은 갈색 글씨 ── */
-.util { background: #E0A996; color: #3A2218; border-bottom: 0; }
-.util a { color: #3A2218; }
-.ticker svg { stroke: #6E3A24; }
-.tk-list a:hover { color: #000; }
-.util-links a:hover { color: #000; }
+/* ── 맨 위 알림 띠: 짙은 솔잎 녹색 바탕(단청 뇌록을 어둡게, 밤색·상아색과 어울리게 채도를 낮춤), 상아색 글씨, 기도 접수는 금색 ── */
+.util { background: #2F4A3A; color: rgba(243, 235, 229, .88); border-bottom: 0; }
+.util a { color: rgba(243, 235, 229, .88); }
+.ticker svg { stroke: #E2CC9A; }
+.tk-list a:hover { color: #fff; }
+.util-links a:hover { color: #fff; }
 .util-links .u-pray, .util-links .u-vr { background: none; padding: 0 14px; font-weight: 600; position: relative; }
-.util-links .u-pray { color: #7A2E16; } /* 기도 접수: 살구색 바탕에서 눈에 띄는 짙은 주홍 갈색 */
-.util-links .u-vr { color: #3A2218; }
+.util-links .u-pray { color: #E2CC9A; } /* 기도 접수: 녹색 바탕에서 눈에 띄는 금색 */
+.util-links .u-vr { color: #F3EBE5; }
 .util-links .u-pray::before, .util-links .u-vr::before {
-  content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid rgba(58, 34, 24, .35);
+  content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid rgba(243, 235, 229, .25);
 }
 .util-links .u-pray:hover, .util-links .u-vr:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -80,10 +80,10 @@
 /* 넓은 PC(약 1500px 이상): 메뉴를 줄의 좌우 정중앙에, 로고는 왼쪽 끝, 오른쪽 칸에 검색 칸
    (좌우 여백을 같게 하고 왼쪽 칸 · 메뉴 · 오른쪽 칸 중 양쪽 칸을 같은 너비로)
    이보다 좁으면 정중앙에 둘 때 메뉴가 로고와 겹치므로 위의 '로고 옆 남은 칸 가운데' 배치를 그대로 씀 */
-@media (min-width: 93.75em) {
+@media (min-width: 100em) {
   /* 셋째 칸 = 홈 첫 화면의 일정 칸(24rem)과 같은 폭 → 메뉴 끝(불사)이 사진 오른쪽 끝과 맞음 */
   .top { grid-template-columns: max-content minmax(0, 1fr) calc(24rem - max(5vw, 16px) / 1.5); column-gap: 0; }
-  .top .nav { grid-column: 2; justify-self: end; gap: clamp(16px, 13.3vw - 180px, 48px); }   /* 메뉴 사이 간격 (메뉴 8개 기준) */
+  .top .nav { grid-column: 2; justify-self: end; gap: clamp(16px, 14.2vw - 205px, 48px); }   /* 메뉴 사이 간격: 붓글씨 로고와 겹치지 않을 만큼 (메뉴 8개 기준) */
   .top .hsearch { grid-column: 3; justify-self: end; }   /* 검색 칸: 오른쪽 끝 */
 }
 
@@ -148,6 +148,7 @@ a.card::after { content: "자세히 보기 →"; display: inline-block; margin-t
 
 /* 진성사 이야기 · 경내 */
 .brush { color: var(--ink); }
+.brush img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; }   /* 붓글씨 그림 「본디 무엇이냐.」(짙은 밤색, images/title-bondi-ink.png) */
 .quote { color: var(--acc); border-left-color: var(--acc); font-weight: 600; }
 .sp { background: transparent; border: 0; }
 .sp:hover { transform: none; box-shadow: none; }
@@ -222,13 +223,32 @@ a.card::after { content: "자세히 보기 →"; display: inline-block; margin-t
 dialog.dlg { border-top: 2px solid var(--acc); }
 .dlg dl { background: var(--soft); border: 0; }
 
-/* ── 하단: 밝은 베이지 ── */
-.foot { background: var(--soft); color: var(--muted); border-top: 1px solid var(--line); }
-.foot strong { color: var(--ink); }
-.foot-menu a:hover { color: var(--acc); }
+/* ── 하단: 맨 위 알림 띠와 같은 짙은 솔잎 녹색, 상아색 글씨 ──
+   왼쪽 로고 묶음, 오른쪽 안내 정보 (하단 메뉴 줄은 뺌) */
+.foot { background: #2F4A3A; color: rgba(243, 235, 229, .82); border-top: 0; }
+.band.foot { padding-top: clamp(32px, 4.5vw, 64px); padding-bottom: clamp(32px, 4.5vw, 64px); }   /* 하단 위아래 여백: 다른 구역(.band)의 절반 */
+/* 로고 묶음은 오른쪽 안내 두 줄과 높이 가운데를 맞춤, 시안 안내 문구는 안내 아래 */
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: 14px 0; }   /* 로고 묶음을 왼쪽 끝과 안내 정보 사이 빈 공간의 가운데로 (왼쪽에서 50% 이동) */
+.foot-info { display: contents; }
+.foot-info dl { grid-column: 4; grid-row: 1; }
+.foot-note { grid-column: 4; grid-row: 2; }
+.foot-brand { grid-column: 2; grid-row: 1; margin: 0; display: flex; align-items: center; gap: 14px; }
+.foot-brand img { height: 84px; width: auto; }
+.fb-txt { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.foot-brand strong { color: #F3EBE5; font-family: var(--serif); font-size: 2.25rem; font-weight: 600; line-height: 1.1; letter-spacing: .04em; }
+.fb-txt > span:last-child { color: rgba(243, 235, 229, .8); font-family: var(--serif); font-size: .8125rem; letter-spacing: .28em; margin-right: -.28em; }
+.foot-info { line-height: 1.7; }
+.foot-info dl { margin: 0; display: grid; grid-template-columns: repeat(2, auto); gap: 4px 40px; }   /* 한 줄에 두 가지씩: 주소·종무소 전화 / 산문 개방·종무소 운영 */
+.fb-han { color: #E2CC9A; font-family: var(--serif); font-size: .9375rem; letter-spacing: .3em; margin-right: -.3em; line-height: 1; }   /* 진성사 위 작은 한자: 안내 항목 이름과 같은 금색 */
+.foot-info dl > div { display: grid; grid-template-columns: 6em auto; gap: 12px; }
+.foot-info dt { color: #E2CC9A; font-weight: 600; }
+.foot-info dd { margin: 0; color: #F3EBE5; }
+.foot-note { margin: 0; font-size: .9375rem; color: rgba(243, 235, 229, .6); }
+@media (max-width: 37.5em) { .foot-info dl { grid-template-columns: auto; } .foot-grid { grid-template-columns: auto; justify-content: start; gap: 18px 0; } .foot-brand, .foot-info dl, .foot-note { grid-column: 1; grid-row: auto; } }
 
 /* 맨 위로 버튼 */
-.totop { background: var(--ink); border-radius: 0; }
+.totop { background: var(--ink); width: 62px; height: 62px; border-radius: 50%; }   /* 맨 위로 버튼: 예전(52px)의 1.2배, 동그라미 */
+.totop svg { width: 29px; height: 29px; }
 .totop:hover { background: var(--acc); }
 
 /* ── 스크롤하면 내용이 아래에서 부드럽게 떠오름 (js/common.js가 .rv를 붙임) ── */
@@ -254,8 +274,8 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .hsearch input + button { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); }
 .hsearch button:hover { background: #9C5F3B; }
 .hsearch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-@media (min-width: 93.75em) { .hsearch input { display: block; } }   /* 넓은 PC에서만 검색 칸이 보임 */
-@media (max-width: 93.6875em) { .hsearch input + button { position: static; transform: none; } }
+@media (min-width: 100em) { .hsearch input { display: block; } }   /* 넓은 PC에서만 검색 칸이 보임 */
+@media (max-width: 99.9375em) { .hsearch input + button { position: static; transform: none; } }
 @media (max-width: 67.5em) { .hsearch { margin-left: auto; margin-right: 10px; } }
 @media (max-width: 37.5em) { .hsearch button { width: 38px; height: 38px; } .hsearch { margin-right: 8px; } }
 
@@ -281,3 +301,19 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .popup { cursor: move; touch-action: none; }
 .popup a, .popup button, .popup label, .popup input { cursor: pointer; }
 .popup.dragging { user-select: none; box-shadow: 0 28px 64px rgba(20, 22, 24, .38); }
+
+/* ── 로고 이름: 붓글씨 '진성사' 그림(images/title-jinseongsa-ink.png, 예전 글자와 같은 짙은 밤색) ── */
+.logo-txt { align-items: center; }
+.logo-name { display: block; height: calc(var(--logo) * 1.2); width: auto; }
+
+/* ── 오른쪽 빠른 메뉴: 직사각형, 왼쪽 모서리만 살짝 둥글게 (pages/home.html .sq-body) ── */
+@media (min-width: 75em) {
+  .side-quick { box-shadow: none; border-radius: 0; }
+  .sq-body {
+    display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 12px 0 0 12px;                           /* 왼쪽 위·아래 모서리만 살짝 둥글게 */
+    box-shadow: -6px 8px 24px rgba(30, 33, 36, .18);
+  }
+  .side-quick .sq-body a { border-radius: 0; }
+  .sq-toggle { border-radius: 8px 0 0 8px; }               /* 접기 단추도 같은 느낌으로 살짝 둥글게 */
+}

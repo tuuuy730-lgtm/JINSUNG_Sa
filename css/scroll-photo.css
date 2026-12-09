@@ -106,8 +106,22 @@
 /* 제목 밑 연꽃 타이틀 라인은 theme.css 공통 규칙을 따름 */
 #greet .greet-head h2 { width: fit-content; margin-left: auto; margin-right: auto; }
 #greet .greet-head .sub { margin: 0 auto; }
-#greet .greet-body { align-items: stretch; }   /* 두 칸 높이를 맞춤 */
-#greet .letter { max-width: none; margin: 0; }
+/* 사진과 인사말 사이 틈 없이 붙이고(각 칸 너비는 그대로), 두 칸을 가운데로 모음 */
+#greet .greet-body { align-items: stretch; column-gap: 0; max-width: calc(100% - clamp(24px, 4vw, 56px)); margin: 0 auto; }
+/* 인사말: 위·아래·좌·우 여백을 똑같이, 글은 칸 높이 가운데에 */
+#greet .letter { max-width: none; margin: 0; padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; justify-content: center; }
+#greet .letter > :first-child { margin-top: 0; }
+#greet .letter > :last-child { margin-bottom: 0 !important; }
 #greet .photo-slot { margin: 0; min-height: 0; }
 #greet .photo-slot img { height: 100%; aspect-ratio: auto; object-position: 50% 20%; }   /* 인사말 높이에 맞춰 채우고 얼굴이 보이게 위쪽 기준 */
-@media (max-width: 47.5em) { #greet .photo-slot img { height: auto; aspect-ratio: 4 / 5; } }
+@media (max-width: 47.5em) { #greet .photo-slot img { height: auto; aspect-ratio: 4 / 5; } #greet .greet-body { max-width: none; } }
+
+/* ── 8) 인사말 제목: 붓글씨 '본래의 명목을 찾는다.'(진한 회색, images/title-myeongmok-gray.png), 아래 가는 선으로 본문과 구분 ── */
+#greet .letter-title { margin: 0 0 clamp(22px, 2.6vw, 32px); padding-bottom: clamp(16px, 2vw, 24px); border-bottom: 1px solid #D9D4CE; }
+#greet .letter-title::before, #greet .letter-title::after { content: none; }
+#greet .letter-title img { display: block; width: min(100%, 360px); height: auto; }
+
+/* ── 9) 인사말 흰 칸: 제목부터 서명까지 모두 가운데 정렬 ── */
+#greet .letter { text-align: center; }
+#greet .letter-title img { margin: 0 auto; }
+#greet .letter .sign { text-align: center; color: #140A04; font-weight: 700; }   /* 서명: 본문보다 더 짙은 먹색, 한 단계 굵게 (아래 괄호 줄은 그대로) */
