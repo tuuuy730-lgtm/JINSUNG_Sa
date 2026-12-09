@@ -49,7 +49,10 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.375rem); margin-bottom: 14px; }
 .logo-mark { align-self: center; height: calc(var(--logo) * 1.5); width: auto; margin-right: -2px; }
 /* 헤더 로고와 첫 화면 글씨: 궁서체 (윈도우 기본 글꼴, 없는 기기에서는 Song Myung) */
 .logo strong, .logo small { font-family: "Gungsuh", "궁서", "GungSeo", "Song Myung", serif; }
+/* 글자 묶음은 헤더 높이의 딱 가운데, 작은 한자는 '진성사' 글자 아랫줄에 맞춤 */
+.logo-txt { align-self: center; display: flex; align-items: baseline; gap: 10px; }
 .logo strong { font-weight: 400; font-size: var(--logo); line-height: 1; }
+.logo small { line-height: 1; }
 .logo small { font-size: 1rem; color: var(--sup); letter-spacing: .2em; }
 .nav { display: flex; gap: clamp(14px, 2vw, 30px); font-weight: 500; font-size: 1.0625rem; }
 .nav a:hover { color: var(--acc); }
