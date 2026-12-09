@@ -1,0 +1,40 @@
+/* 진성사 타이포그래피 (모든 메뉴 페이지에서 맨 마지막에 불러옴 → 다른 CSS보다 우선)
+   글꼴 이름·색 변수(--serif, --sans, --ink, --muted)는 home.css :root에 있음 */
+
+/* ══════════ 타이포그래피 ══════════
+   주 이용자 60~80대: 크고 또렷하게, 그러나 현대적이고 단정하게
+   - 슬로건·제목: Noto Serif KR(본명조) / 메뉴·본문·버튼: Noto Sans KR(본고딕)
+   - 메인 슬로건 48px·600 / 페이지(구역) 제목 34px·700 / 상단 메뉴 20px·600
+   - 본문 20px·500, 줄 간격 1.8 / 버튼 22px·600 / 보조 설명 최소 16px
+   - 모든 크기는 rem → 브라우저 글자 확대에 함께 커지고, 칸은 글자에 맞춰 늘어남 */
+body { font: 500 1.25rem/1.8 var(--sans); color: var(--ink); letter-spacing: 0; }
+p, li, dd, dt, td, th, figcaption, summary, label { word-break: keep-all; overflow-wrap: break-word; }
+
+/* 제목 */
+h1, h2, h3, h4 { font-family: var(--serif); letter-spacing: 0; word-break: keep-all; overflow-wrap: break-word; }
+h2 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.125rem); font-weight: 700; line-height: 1.35; }
+h3 { font-weight: 700; line-height: 1.45; }
+
+/* 메인 슬로건: 홈 배너 제목, 각 페이지 큰 사진 위 문구 */
+.cap h2, .phero-txt h1 { font-family: var(--serif); font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem); font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+
+/* 상단 메뉴 */
+.nav > .mi > a { font-family: var(--sans); font-size: 1.25rem; font-weight: 600; }
+
+/* 버튼 */
+.more, .btn, .btn-off, .cap em, .pop-go, .filters button { font-family: var(--sans); font-size: 1.375rem; font-weight: 600; letter-spacing: 0; }
+
+/* 보조 설명 (16px 아래로 내려가지 않음) */
+.sub { font-size: 1.1875rem; line-height: 1.75; }
+.note, figcaption, time { font-size: max(1rem, 0.85em); line-height: 1.7; }
+.spot h3 small, .hall h3 small, .sp h3 small { font-size: max(1rem, 0.6em); }
+
+/* 휴대폰: 너무 작아지지 않게 본문 18px, 버튼 20px 이상 유지 */
+@media (max-width: 37.5em) {
+  body { font-size: 1.125rem; }
+  .more, .btn, .btn-off, .cap em, .pop-go, .filters button { font-size: 1.25rem; }
+}
+
+/* 로고·메뉴 이름은 줄이 바뀌지 않게 (글자를 키우면 좁은 화면에서는 ☰ 메뉴로 바뀜) */
+.logo, .nav > .mi > a { white-space: nowrap; }
+@media (max-width: 22em) { .logo small { display: none; } }

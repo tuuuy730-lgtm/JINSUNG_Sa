@@ -118,7 +118,7 @@
     if (utilIn) {
       const ticker = utilIn.querySelector('.ticker');
       const align = () => {
-        if (innerWidth <= 960) { utilIn.classList.remove('aligned'); ticker.style.width = ''; return; }
+        if (matchMedia('(max-width: 67.5em)').matches) { utilIn.classList.remove('aligned'); ticker.style.width = ''; return; }
         const start = nav.querySelector('.mi > a').getBoundingClientRect().left;
         const gap = parseFloat(getComputedStyle(utilIn).columnGap) || 0;
         ticker.style.width = Math.max(0, start - ticker.getBoundingClientRect().left - gap) + 'px';
@@ -129,6 +129,13 @@
       addEventListener('load', align);
       if (document.fonts) document.fonts.ready.then(align);
     }
+
+    // 헤더 실제 높이를 --hdr로 알려 줌: 글자를 크게 키워 헤더가 높아져도 아래 탭이 가려지지 않게
+    const setHdr = () => document.documentElement.style.setProperty('--hdr', top.offsetHeight + 'px');
+    setHdr();
+    addEventListener('resize', setHdr);
+    if (document.fonts) document.fonts.ready.then(setHdr);
+    if ('ResizeObserver' in window) new ResizeObserver(setHdr).observe(top);
   }
 
   // ── 하단 정보 ──
