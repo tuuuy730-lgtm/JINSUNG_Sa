@@ -6,32 +6,48 @@
 <title>본각산 진성사</title>
 <meta name="description" content="본각산 진성사(眞性寺) - 천년의 전통이 살아 숨 쉬는 수행도량, 본각산 진성사에서 마음의 평화를 만납니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&family=Noto+Sans+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="css/intro-main.css">
 <link rel="preload" as="image" href="images/intro-main.jpg">
 </head>
 <body>
 
 <main>
-  <h1 class="sr">본각산 진성사</h1>
+  <div class="scene is-main" id="scene">
+    <!-- 사진 장면: js/intro-main.js가 채움 -->
+    <div class="stage" id="stage" aria-hidden="true"></div>
 
-  <!-- 인트로 그림 (왼쪽 위 문양만 진성사 문양으로 바꾼 시안 이미지) -->
-  <div class="scene">
-    <img src="images/intro-main.jpg" alt="숲에 둘러싸인 본각산 진성사 대웅전과 석탑. 천년의 전통이 살아 숨 쉬는 수행도량, 본각산 진성사에서 마음의 평화를 만납니다.">
+    <!-- 글씨 층: 시안 이미지와 같은 자리 (.t = 시안 이미지가 보일 때 감추는 글씨) -->
+    <div class="ov">
+      <a class="logo t" href="pages/home.html" title="진성사 홈페이지">
+        <img src="images/mark-cream.png" alt="">
+        <span class="nm"><b>진성사</b><small>JINSUNGSA</small></span>
+      </a>
+      <span class="divider t" aria-hidden="true"></span>
+      <nav class="nav t" aria-label="진성사 메뉴">
+        <a href="pages/about.html">진성사 소개</a>
+        <a href="pages/events.html">수행과 교육</a>
+        <a href="pages/stay.html">템플라이프</a>
+        <a href="pages/pray.html">신행 안내</a>
+        <a href="pages/news.html">소식과 공지</a>
+      </nav>
+      <span class="lang t" aria-hidden="true">KR / EN</span>
+      <a class="join-top t" href="pages/pray.html#prayer">동참하기</a>
 
-    <!-- 그림 속 메뉴·버튼 위에 겹친 투명 링크 -->
-    <a class="hs h-logo" href="pages/home.html" aria-label="진성사 홈페이지"></a>
-    <nav aria-label="진성사 메뉴">
-      <a class="hs h-n1" href="pages/about.html" aria-label="진성사 소개"></a>
-      <a class="hs h-n2" href="pages/events.html" aria-label="수행과 교육 (법회·행사)"></a>
-      <a class="hs h-n3" href="pages/stay.html" aria-label="템플라이프 (산사 체험)"></a>
-      <a class="hs h-n4" href="pages/pray.html" aria-label="신행 안내 (기도·참여)"></a>
-      <a class="hs h-n5" href="pages/news.html" aria-label="소식과 공지"></a>
-    </nav>
-    <a class="hs h-join" href="pages/pray.html#prayer" aria-label="동참하기"></a>
-    <a class="hs h-title" href="pages/home.html" aria-label="본각산 진성사 홈페이지로"></a>
-    <a class="hs h-about" href="pages/about.html" aria-label="진성사 소개"></a>
-    <a class="hs h-pray" href="pages/pray.html#prayer" aria-label="동참하기"></a>
+      <p class="eyebrow t">BONGAKSAN JINSUNGSA</p>
+      <h1 class="title t"><a href="pages/home.html">본각산 진성사</a></h1>
+      <p class="lead t">천년의 전통이 살아 숨 쉬는 수행도량,<br>본각산 진성사에서 마음의 평화를 만납니다.</p>
+      <div class="btns t">
+        <a class="b-about" href="pages/about.html">진성사 소개 &nbsp;→</a>
+        <a class="b-join" href="pages/pray.html#prayer">동참하기</a>
+      </div>
+    </div>
+
+    <div class="bar">
+      <p class="cap" id="cap">본각산 진성사</p>
+      <div class="dots" id="dots"></div>
+      <button type="button" class="pause" id="pause" aria-label="장면 멈춤">❚❚</button>
+    </div>
   </div>
 
   <!-- 휴대폰에서만 보이는 큰 버튼 (그림 속 글씨가 작아지므로) -->
@@ -43,5 +59,6 @@
   </nav>
 </main>
 
+<script src="js/intro-main.js"></script>
 </body>
 </html>

@@ -1,56 +1,109 @@
-/* 진성사 인트로 (v1.29): 저장한 시안 이미지를 그대로 보여 주고, 그림 속 메뉴·버튼을 누를 수 있게 함
-   이미지 크기 1672 × 941. 누르는 칸(.hs)의 위치는 이미지 기준 % → 화면 크기가 바뀌어도 글씨 위에 그대로 붙어 있음 */
+/* 진성사 인트로 (v1.30)
+   - 시안 이미지(1672 × 941)와 같은 비율의 틀(.scene) 안에서 사진이 일정 시간마다 바뀜 (천천히 확대되며 겹쳐 바뀜)
+   - 로고·메뉴·제목·버튼은 진짜 글씨로, 시안 이미지와 똑같은 자리에 놓음
+     (단위 --u = 틀 너비 ÷ 1672 → 이미지 픽셀 값을 그대로 쓰면 화면 크기에 맞춰 함께 커지고 작아짐)
+   - 첫 장(시안 이미지)에는 글씨가 이미 그려져 있으므로 그 장이 보일 때는 글씨 층을 감춤 */
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  background: #0E1710; color: #EEE6D4;
+  --gold: #D6B36A;
+  --cream: #F1EBDD;
+  background: #0E1710; color: var(--cream);
   font: 500 1.125rem/1.6 "Noto Sans KR", "Malgun Gothic", sans-serif;
   display: grid; place-items: center; min-height: 100vh; min-height: 100svh;
   overflow: hidden;
 }
-/* 화면 비율이 그림과 다를 때 남는 곳은 같은 사진을 흐리게 깔아 채움 */
 body::before {
   content: ""; position: fixed; inset: -40px; z-index: -1;
   background: url("../images/intro-main.jpg") center / cover no-repeat;
-  filter: blur(28px) brightness(.55);
+  filter: blur(28px) brightness(.5);
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* 그림: 화면 안에 잘리지 않고 가장 크게 */
+/* ── 그림 틀: 화면 안에 잘리지 않고 가장 크게 ── */
 .scene {
-  position: relative;
+  position: relative; overflow: hidden; cursor: pointer;
   width: min(100vw, calc(100vh * 1672 / 941));
   width: min(100vw, calc(100svh * 1672 / 941));
   aspect-ratio: 1672 / 941;
+  container-type: inline-size;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  background: #0E1710;
 }
-.scene > img { display: block; width: 100%; height: 100%; }
 
-/* 그림 속 글씨 위에 겹친 투명 버튼 */
-.hs { position: absolute; display: block; border-radius: 2px; transition: background .2s, box-shadow .2s; }
-.hs:hover { background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 1px rgba(214, 179, 106, .7); }
-.hs:focus-visible { outline: 3px solid #D6B36A; outline-offset: 2px; }
-/* 위치: left/top/width/height = 이미지 픽셀 ÷ 1672(가로), 941(세로) */
-.h-logo  { left: 7.4%;  top: 1.9%;  width: 10.2%; height: 6.8%; }
-.h-n1    { left: 28.6%; top: 2.8%;  width: 6.4%;  height: 4.7%; }
-.h-n2    { left: 37.2%; top: 2.8%;  width: 6.6%;  height: 4.7%; }
-.h-n3    { left: 46.3%; top: 2.8%;  width: 6.0%;  height: 4.7%; }
-.h-n4    { left: 54.7%; top: 2.8%;  width: 5.4%;  height: 4.7%; }
-.h-n5    { left: 62.6%; top: 2.8%;  width: 6.6%;  height: 4.7%; }
-.h-join  { left: 85.6%; top: 2.9%;  width: 6.9%;  height: 4.5%; }
-.h-title { left: 7.9%;  top: 41.6%; width: 29.0%; height: 10.4%; }
-.h-about { left: 8.4%;  top: 66.2%; width: 10.7%; height: 4.9%; }
-.h-pray  { left: 20.0%; top: 66.2%; width: 8.5%;  height: 4.9%; }
+/* ── 사진 장면 ── */
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+.slide.on { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; transform-origin: var(--o, 50% 50%); }
+.slide.run img { animation: kb var(--dur, 9s) ease-out forwards; }
+@keyframes kb { from { transform: scale(var(--s0, 1.02)); } to { transform: scale(var(--s1, 1.12)); } }
+/* 글씨가 잘 보이게 왼쪽과 위쪽을 살짝 어둡게 (시안 이미지는 이미 어둡게 되어 있어 제외) */
+.slide:not(.main)::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 14, 9, .78) 0%, rgba(8, 14, 9, .5) 32%, rgba(8, 14, 9, .08) 62%, transparent 80%),
+    linear-gradient(rgba(8, 14, 9, .55), transparent 18%);
+}
+.slide.main img { animation: none; }
 
-/* 아래 안내 (넓은 화면에서는 숨김) */
+/* ── 글씨 층 (시안 이미지와 같은 자리) ── */
+.scene > * { --u: calc(100cqw / 1672); }
+.ov { position: absolute; inset: 0; }
+.ov .t:not(.btns) { text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
+.scene.is-main .ov .t { opacity: 0; }   /* 시안 이미지가 보일 때: 글씨는 감추고, 누르는 자리는 그대로 */
+.ov .t { transition: opacity 1.2s ease; }
+.ov a { color: inherit; text-decoration: none; }
+.ov a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.logo { position: absolute; left: calc(128 * var(--u)); top: calc(18 * var(--u)); display: flex; align-items: center; height: calc(62 * var(--u)); }
+.logo img { width: calc(58 * var(--u)); height: auto; }
+.logo .nm { margin-left: calc(9 * var(--u)); display: flex; flex-direction: column; align-items: center; }
+.logo b { font: 500 calc(29.5 * var(--u))/1 "Noto Serif KR", serif; letter-spacing: .02em; }
+.logo small { margin-top: calc(9 * var(--u)); font: 400 calc(9.5 * var(--u))/1 "Noto Serif KR", serif; letter-spacing: .42em; margin-right: -.42em; }
+.divider { position: absolute; left: calc(302 * var(--u)); top: calc(30 * var(--u)); width: 1px; height: calc(42 * var(--u)); background: rgba(241, 235, 221, .45); }
+
+.nav { position: absolute; inset: 0 auto auto 0; }
+.nav a { position: absolute; top: calc(30.5 * var(--u)); display: block; padding: calc(6 * var(--u)) calc(17 * var(--u)); font: 500 calc(17.6 * var(--u))/1.2 "Noto Serif KR", serif; white-space: nowrap; }
+.nav a:nth-child(1) { left: calc(468 * var(--u)); } .nav a:nth-child(2) { left: calc(614 * var(--u)); } .nav a:nth-child(3) { left: calc(762 * var(--u)); }
+.nav a:nth-child(4) { left: calc(905 * var(--u)); } .nav a:nth-child(5) { left: calc(1034 * var(--u)); }
+.nav a:hover { color: var(--gold); }
+.lang { position: absolute; left: calc(1325 * var(--u)); top: calc(39 * var(--u)); font: 400 calc(15 * var(--u))/1.2 "Noto Serif KR", serif; letter-spacing: .04em; word-spacing: .3em; white-space: nowrap; }
+.join-top { position: absolute; left: calc(1432 * var(--u)); top: calc(28 * var(--u)); width: calc(113 * var(--u)); height: calc(41 * var(--u)); display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold) !important; font: 500 calc(15 * var(--u))/1 "Noto Serif KR", serif; }
+.join-top:hover { background: rgba(214, 179, 106, .15); }
+
+.eyebrow { position: absolute; left: calc(142 * var(--u)); top: calc(357.5 * var(--u)); margin: 0; display: flex; align-items: center; color: var(--gold); font: 400 calc(14 * var(--u))/1 "Noto Serif KR", serif; letter-spacing: .47em; white-space: nowrap; }
+.eyebrow::after { content: ""; width: calc(150 * var(--u)); height: 1px; margin-left: calc(10 * var(--u)); background: var(--gold); opacity: .8; }
+.title { position: absolute; left: calc(135 * var(--u)); top: calc(392.7 * var(--u)); margin: 0; font: 400 calc(78 * var(--u))/1.2 "Noto Serif KR", serif; letter-spacing: -.01em; white-space: nowrap; color: #F4EFE3; }
+.lead { position: absolute; left: calc(142 * var(--u)); top: calc(514.8 * var(--u)); margin: 0; font: 400 calc(18.6 * var(--u))/1.667 "Noto Serif KR", serif; white-space: nowrap; }
+.btns { position: absolute; left: calc(141 * var(--u)); top: calc(623 * var(--u)); display: flex; gap: calc(16 * var(--u)); }
+.btns a { display: grid; place-items: center; height: calc(45 * var(--u)); font: 500 calc(15 * var(--u))/1 "Noto Serif KR", serif; transition: background .2s; }
+.btns .b-about { width: calc(177 * var(--u)); border: 1px solid rgba(241, 235, 221, .85); }
+.btns .b-about:hover { background: rgba(241, 235, 221, .12); }
+.btns .b-join { width: calc(142 * var(--u)); background: var(--gold); color: #1E1A12; }
+.btns .b-join:hover { background: #E3C27C; }
+
+/* ── 아래 오른쪽: 장면 이름 · 점 · 멈춤 ── */
+.bar { position: absolute; right: calc(40 * var(--u)); bottom: calc(26 * var(--u)); display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: rgba(8, 14, 9, .55); backdrop-filter: blur(4px); color: var(--cream); font-size: clamp(.8125rem, 1cqw, 1rem); }
+.cap { margin: 0; transition: opacity .6s; white-space: nowrap; }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 18px; height: 3px; background: rgba(255, 255, 255, .35); }
+.dots i.on { background: var(--gold); }
+.pause { width: 34px; height: 34px; border: 1px solid rgba(241, 235, 221, .6); background: none; color: var(--cream); font-size: .8125rem; cursor: pointer; }
+.pause:hover { background: rgba(255, 255, 255, .12); }
+
+/* 아래 큰 버튼 (넓은 화면에서는 숨김) */
 .more { display: none; }
 
-/* 휴대폰처럼 세로로 긴 화면: 그림은 위에 가로로 꽉 차게, 그 아래 큰 버튼 */
+/* ── 휴대폰처럼 세로로 긴 화면: 그림은 위에 가로로 꽉 차게, 아래에 큰 버튼 ── */
 @media (max-aspect-ratio: 5/4) {
   body { display: block; overflow: auto; }
   body::before { filter: blur(28px) brightness(.4); }
   .scene { width: 100vw; box-shadow: none; }
+  .bar { gap: 8px; padding: 4px 8px; }
+  .cap { display: none; }
+  .dots i { width: 10px; }
+  .pause { width: 28px; height: 28px; }
   .more { display: grid; gap: 12px; padding: 28px 20px 36px; }
   .more p { margin: 0 0 6px; text-align: center; }
   .more p b { display: block; font-family: "Noto Serif KR", serif; font-size: 1.75rem; font-weight: 500; color: #fff; }
@@ -59,4 +112,9 @@ body::before {
     border: 1px solid rgba(238, 230, 212, .7); color: #fff; text-decoration: none; font-size: 1.25rem; font-weight: 600;
   }
   .more a.gold { background: #D6B36A; border-color: #D6B36A; color: #1E1A12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.run img { animation: none; }
+  .slide, .ov, .ov .t { transition: none; }
 }
