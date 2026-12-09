@@ -66,8 +66,6 @@ body::before {
 .splash-in small { font: 400 clamp(1rem, 1.2vw, 1.125rem)/1 "Noto Serif KR", serif; letter-spacing: .5em; margin-right: -.5em; color: #D6B36A; }
 .splash.lift { opacity: 0; visibility: hidden; }
 .splash.lift .splash-in { transform: scale(1.04); transition-duration: var(--lift, 1.4s); }
-/* PC(가로로 넓은 화면)에서는 먹빛 화면을 쓰지 않음: 모바일 화면에서만 보임 */
-@media not all and (max-aspect-ratio: 5/4) { .splash { display: none; } }
 
 /* 화면 효과: 천천히 흐르는 산안개 + 가장자리를 살짝 어둡게 (영상 느낌) */
 .fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }

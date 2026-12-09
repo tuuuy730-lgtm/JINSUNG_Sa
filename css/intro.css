@@ -1,0 +1,230 @@
+/* 진성사 인트로 화면
+   - 화면 전체 사진이 천천히 확대·이동하며 장면이 바뀐다 (영상 느낌)
+   - 가운데 사찰 이름, 아래 바로가기 버튼 5개 (버튼마다 깊은 색 하나씩) */
+
+:root {
+  --ink: #1E2124;
+  --paper: #F2EDE3;
+  --gold: #C9A96A;
+  /* 버튼 색: 단청 색을 깊고 차분하게 */
+  --c1: #7E2A22; /* 심홍 */
+  --c2: #2F4A6B; /* 쪽빛 */
+  --c3: #9A6B2F; /* 황토 */
+  --c4: #2E5A55; /* 석록 */
+  --c5: #5E2A3E; /* 자주 */
+  /* 글꼴: 문구 Noto Serif KR(본명조), 버튼·안내 Noto Sans KR(본고딕) */
+  --serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 1.125rem/1.6 var(--sans);
+  overflow: hidden;
+}
+
+.intro {
+  position: relative;
+  cursor: pointer; /* 누르면 다음 사진으로 넘어감 */
+  height: 100svh;
+  min-height: 560px;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  justify-items: center;
+  padding: 0 16px max(14px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+/* ── 배경 장면 ── */
+.stage { position: absolute; inset: 0; }
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+  will-change: transform, opacity;
+}
+.slide.on { opacity: 1; }
+.slide.run { animation: kb var(--dur, 9s) ease-out forwards; }
+@keyframes kb {
+  from { transform: scale(var(--s0)) translate(var(--x0), var(--y0)); }
+  to   { transform: scale(var(--s1)) translate(var(--x1), var(--y1)); }
+}
+
+/* 글씨가 잘 보이도록 위·아래를 살짝 어둡게 */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 46%, rgba(20,22,24,.42), transparent 70%),
+    linear-gradient(to bottom, rgba(20,22,24,.35), transparent 25%, transparent 55%, rgba(20,22,24,.75));
+}
+
+/* ── 가운데 이름 ── */
+.center {
+  position: relative;
+  align-self: center;
+  text-align: center;
+  color: #fff;
+  /* --W: 글씨 묶음 전체 너비. 이미지 조각들의 크기가 모두 이 값에 맞춰 함께 커지고 작아진다 */
+  --W: min(720px, 92vw);
+  /* 흰 글씨 뒤의 연한 그림자 */
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,.4));
+  animation: fade 2.4s ease-out both;
+}
+.center img { display: inline-block; vertical-align: middle; }
+h1 { margin: 0; font-size: 0; line-height: 0; }
+.t-name  { width: calc(var(--W) * .72); }
+/* 진성사 위의 노란 본각산 글씨 */
+.mount {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  letter-spacing: .4em;
+  padding-left: .4em;
+  color: var(--gold);
+}
+.t-line  { display: block; width: calc(var(--W) * .68); margin: calc(var(--W) * .012) auto calc(var(--W) * .03); }
+.words {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--W) * .01) calc(var(--W) * .03);
+}
+.s1 { display: inline-flex; align-items: center; white-space: nowrap; }
+
+.t-myeong { height: calc(var(--W) * .063); }
+/* 따옴표 하나 짜리 ‘ ’ : 붓으로 찍은 모양 (index.html의 #qmark) */
+.s1 { --h: calc(var(--W) * .066); }
+.t-bondi { height: var(--h); }
+.q {
+  height: calc(var(--h) * .4);
+  width: calc(var(--h) * .4 * 20 / 36);
+  align-self: flex-start;
+  margin: calc(var(--h) * .02) calc(var(--h) * .07) 0;
+  flex: none;
+}
+.q.open { transform: rotate(180deg); }
+
+/* 휴대폰: 두 문장을 두 줄로 나누고 글씨를 더 크게 */
+@media (max-width: 37.5em) {
+  .center { --W: 100vw; }
+  .t-name { width: 72vw; }
+  .t-line { width: 68vw; margin: 6px auto 14px; }
+  .words { flex-direction: column; gap: 10px; }
+  .s1 { --h: 8.4vw; }
+  .t-myeong { height: 8vw; }
+}
+
+/* ── 진성사 마크: 왼쪽 위 ── */
+.mark {
+  position: absolute; z-index: 2;
+  top: clamp(16px, 3vw, 36px); left: clamp(16px, 3vw, 40px);
+  width: clamp(42px, 4.5vw, 70px);
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,.45));
+  animation: fade 1.6s .2s ease-out both;
+  transition: transform .3s;
+}
+.mark img { width: 100%; height: auto; }
+.mark:hover { transform: scale(1.04); }
+.mark:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+
+/* ── 바로가기 버튼 ── */
+.menu {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 1180px;
+  margin-bottom: 22px;
+  animation: rise 1.6s .4s ease-out both;
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.375rem; /* 버튼 22px */
+  /* 투명한 유리 느낌: 뒤 사진이 비쳐 보이고 흰 테두리만 또렷하게 */
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  text-shadow: 0 1px 6px rgba(0,0,0,.45);
+  transition: transform .2s, background .2s, border-color .2s;
+}
+.menu a:hover { transform: translateY(-3px); background: rgba(255,255,255,.18); border-color: #fff; }
+.menu a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.menu svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 4px rgba(0,0,0,.45)); }
+
+/* ── 장면 이름, 진행 점, 멈춤 ── */
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+  opacity: .85;
+}
+.cap { margin: 0; min-width: 9em; text-align: right; transition: opacity .6s; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 22px; height: 3px; background: rgba(255,255,255,.35); border-radius: 2px; }
+.dots i.on { background: var(--gold); }
+.pause {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.copy { position: relative; margin: 8px 0 0; font-size: 1rem; opacity: .6; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 두 문장을 순서대로: 진성사가 나타난 뒤 ‘본디 무엇이냐.’ → 1초 뒤 본래의 명목을 찾는다. */
+.words .s1    { animation: line-in 1.2s 1.6s ease-out both; }
+.words .t-myeong { animation: line-in 1.2s 2.6s ease-out both; }
+@keyframes line-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ── 휴대폰 ── */
+@media (max-width: 37.5em) {
+  .menu { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .menu a {
+    grid-column: span 2;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 78px;
+    padding: 10px 4px;
+    border-radius: 16px;
+    font-size: 1.125rem; /* 휴대폰 버튼 18px */
+    line-height: 1.3;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .menu a:nth-child(4) { grid-column: 2 / span 2; }
+  .menu svg { width: 24px; height: 24px; }
+  .cap { min-width: 0; }
+}
+
+/* 움직임을 줄이고 싶은 사용자: 확대·이동 없이 장면만 천천히 바뀜 */
+@media (prefers-reduced-motion: reduce) {
+  .slide.run { animation: none; transform: scale(1.05); }
+  .center, .menu, .words .s1, .words .t-myeong { animation: none; }
+}
