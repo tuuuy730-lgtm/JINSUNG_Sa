@@ -51,7 +51,7 @@
       const evs = EVENTS[key] || [];
       const sun = new Date(y, m, d).getDay() === 0;
       html += `<div class="day${sun ? ' sun' : ''}${key === todayKey ? ' today' : ''}"><span class="n">${d}</span>${
-        evs.map(e => `<i class="${e[2] ? 'big' : ''}" title="${esc(e[0])}">${esc(e[0])}</i>`).join('')}</div>`;
+        evs.map(e => `<i class="${e[2] ? 'big' : ''}" title="${esc(e[0])} · ${esc(e[1])}"><b>${esc(e[0])}</b><small>${esc(e[1])}</small></i>`).join('')}</div>`;
       evs.forEach(e => items.push([`${m + 1}.${pad(d)}`, e]));
     }
     grid.innerHTML = html;

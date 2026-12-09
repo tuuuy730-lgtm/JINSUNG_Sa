@@ -75,10 +75,10 @@ h2 { font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 14px; }
 }
 
 /* ── 펼침 메뉴: PC에서 메뉴 이름에 마우스를 올리면 헤더 아래로 넓은 판이 펼쳐짐 ── */
-.sub { display: none; }
+.mega { display: none; }
 @media (min-width: 961px) {
   .mi { height: 64px; display: flex; align-items: center; }
-  .sub {
+  .mega {
     display: block;
     position: absolute; left: 0; right: 0; top: 100%;
     background: #FBF8F2; border-top: 1px solid var(--line); border-bottom: 3px solid var(--acc);
@@ -87,8 +87,8 @@ h2 { font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 14px; }
     transform: translateY(-6px);
     transition: opacity .2s, transform .2s, visibility .2s;
   }
-  .mi:hover .sub, .mi:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
-  .mi.shut .sub { opacity: 0; visibility: hidden; }
+  .mi:hover .mega, .mi:focus-within .mega { opacity: 1; visibility: visible; transform: none; }
+  .mi.shut .mega { opacity: 0; visibility: hidden; }
   .sub-in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 260px minmax(0, 1fr) 300px; min-height: 250px; }
   .sub-intro { padding: 34px 28px; border-right: 1px solid var(--line); text-align: center; background: var(--paper); }
   .sub-intro strong { display: block; font-family: "Gungsuh", "궁서", "GungSeo", "Song Myung", serif; font-weight: 400; font-size: 32px; color: var(--ink); margin-bottom: 12px; }

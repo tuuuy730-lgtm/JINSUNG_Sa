@@ -81,7 +81,7 @@
           return `
           <div class="mi">
             <a href="${href}"${href === 'vr.html' ? ' class="vr"' : ''}${href === here ? ' aria-current="page"' : ''}>${name}</a>
-            <div class="sub">
+            <div class="mega">
               <div class="sub-in">
                 <div class="sub-intro"><strong>${name}</strong><p>${desc}</p></div>
                 <div class="sub-list"><b>${title}</b>${subs.map(([id, label]) => `<a href="${href}#${id}">${label}</a>`).join('')}</div>
