@@ -37,4 +37,4 @@ h3 { font-weight: 700; line-height: 1.45; }
 
 /* 로고·메뉴 이름은 줄이 바뀌지 않게 (글자를 키우면 좁은 화면에서는 ☰ 메뉴로 바뀜) */
 .logo, .nav > .mi > a { white-space: nowrap; }
-@media (max-width: 24em) { .logo small { display: none; } }
+@media (max-width: 27.5em) { .logo small { display: none; } }   /* 좁은 휴대폰(440px 이하): 한자 이름은 숨겨 검색·메뉴 단추 자리를 만듦 */

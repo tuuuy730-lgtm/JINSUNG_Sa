@@ -21,23 +21,27 @@
 .vw-fig img, dialog.dlg, .lantern-yard, .day { border-radius: 0; }
 .spot figure, .split > figure { box-shadow: none; }
 
-/* 구역 제목 위 짧은 주홍 선 */
-.band > .wrap h2:not(.bh h2):not(.cap h2)::before,
-.box > h2::before {
-  content: ""; display: block; width: 28px; height: 2px; margin-bottom: 18px; background: var(--acc);
+/* 구역 제목 바로 밑 연꽃 타이틀 라인(주홍, images/title-line-acc.png): 제목 글자 폭에 맞춤 */
+.band > .wrap h2:not(.bh h2):not(.cap h2),
+.box > h2 { width: fit-content; max-width: 100%; }
+.band > .wrap h2:not(.bh h2):not(.cap h2)::after,
+.box > h2::after {
+  content: ""; display: block; width: 100%; min-width: 160px; aspect-ratio: 1033 / 69; margin-top: 10px;
+  background: url(../images/title-line-acc.png) center / contain no-repeat;
 }
-.dlg h2::before, .foot h2::before { content: none !important; }
-
-/* ── 맨 위 알림 띠: 밝은 베이지, 얇은 글씨 ── */
-.util { background: var(--soft); color: var(--ink); border-bottom: 1px solid var(--line); }
-.ticker svg { stroke: var(--acc); }
-.tk-list a:hover { color: var(--acc); }
-.util-links a:hover { color: var(--acc); }
+.dlg h2::after, .foot h2::after { content: none !important; }
+.band.vrband > .wrap h2:not(.bh h2):not(.cap h2)::after { background-image: url(../images/title-line-gold.png); }   /* 어두운 갈색 바탕(가상 사찰)에서는 밝은 금색 문양 */
+/* ── 맨 위 알림 띠: 연한 살구색 바탕, 짙은 갈색 글씨 ── */
+.util { background: #E0A996; color: #3A2218; border-bottom: 0; }
+.util a { color: #3A2218; }
+.ticker svg { stroke: #6E3A24; }
+.tk-list a:hover { color: #000; }
+.util-links a:hover { color: #000; }
 .util-links .u-pray, .util-links .u-vr { background: none; padding: 0 14px; font-weight: 600; position: relative; }
-.util-links .u-pray { color: #84360F; } /* 기도 접수: 주홍보다 조금 더 진한 색 */
-.util-links .u-vr { color: var(--ink); }
+.util-links .u-pray { color: #7A2E16; } /* 기도 접수: 살구색 바탕에서 눈에 띄는 짙은 주홍 갈색 */
+.util-links .u-vr { color: #3A2218; }
 .util-links .u-pray::before, .util-links .u-vr::before {
-  content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid var(--line);
+  content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid rgba(58, 34, 24, .35);
 }
 .util-links .u-pray:hover, .util-links .u-vr:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -48,11 +52,18 @@
 .nav .vr { color: var(--acc); font-weight: 600; }
 .burger { border-radius: 0; border-color: rgba(37, 21, 11, .3); }
 @media (min-width: 67.5625em) {
-  .top { flex-direction: column; justify-content: center; gap: 10px; padding-top: 14px; } /* gap: 진성사 제목과 아래 메뉴 사이 간격(예전의 1.5배) */
+  /* 진성사 로고는 메뉴 줄 맨 왼쪽(로고 너비만큼), 메뉴는 가운데 칸의 가운데, 오른쪽 끝에 검색 단추 */
+  .top { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: center; gap: 20px; padding-top: 0; }
+  .top .nav { justify-self: center; }
+  .top { padding-left: calc(max(5vw, 16px) / 1.5); padding-right: calc(max(5vw, 16px) / 1.5); }   /* 로고·메뉴 줄 전체를 왼쪽으로 (좌우 여백을 예전의 1/1.5로) */
+  .top .logo { justify-self: start; }
   .top .logo { --logo: 2.125rem; }
-  .nav { gap: clamp(22px, 3vw, 48px); }
-  .mi { min-height: 58px; }
-  .nav > .mi > a { color: var(--ink); }
+  .nav { gap: clamp(10px, 4.4vw - 38px, 40px); }   /* 메뉴 사이 간격: 화면이 좁으면 줄여서 로고·검색 단추와 겹치지 않게 */
+  .mi { min-height: 82px; }   /* 메뉴 줄 높이: 위아래 여백을 넓혀 예전(58px)의 약 1.4배 → 줄 전체 약 63px → 83px (약 1.3배). 메뉴 칸 자체를 키워 펼침 메뉴와 틈이 생기지 않게 */
+  .nav > .mi > a { color: var(--ink); transition: transform .25s ease, color .25s ease; }
+  /* 마우스를 올린(키보드로 고른) 메뉴: 글자가 위로 살짝 떠오르고 붉은 갈색으로 */
+  .nav > .mi:hover > a, .nav > .mi:focus-within > a { transform: translateY(-4px); color: var(--acc); }
+  @media (prefers-reduced-motion: reduce) { .nav > .mi > a { transition: color .25s ease; } .nav > .mi:hover > a, .nav > .mi:focus-within > a { transform: none; } }
   .nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--acc); }
   .mega { background: var(--paper); border-bottom: 2px solid var(--acc); box-shadow: 0 18px 34px rgba(37, 21, 11, .12); }
   .sub-intro { background: var(--soft); }
@@ -60,6 +71,20 @@
   .sub-list b { color: var(--ink); }
   .sub-list a::before { color: var(--acc); }
   .sub-list a:hover { color: var(--acc); }
+}
+/* 조금 좁은 PC(1080~1280px): 로고와 메뉴 글씨를 조금 줄여 한 줄에 들어가게 */
+@media (min-width: 67.5625em) and (max-width: 79.9375em) {
+  .top .logo { --logo: 1.75rem; }
+  .nav > .mi > a { font-size: 1.125rem; }
+}
+/* 넓은 PC(약 1500px 이상): 메뉴를 줄의 좌우 정중앙에, 로고는 왼쪽 끝, 오른쪽 칸에 검색 칸
+   (좌우 여백을 같게 하고 왼쪽 칸 · 메뉴 · 오른쪽 칸 중 양쪽 칸을 같은 너비로)
+   이보다 좁으면 정중앙에 둘 때 메뉴가 로고와 겹치므로 위의 '로고 옆 남은 칸 가운데' 배치를 그대로 씀 */
+@media (min-width: 93.75em) {
+  /* 셋째 칸 = 홈 첫 화면의 일정 칸(24rem)과 같은 폭 → 메뉴 끝(불사)이 사진 오른쪽 끝과 맞음 */
+  .top { grid-template-columns: max-content minmax(0, 1fr) calc(24rem - max(5vw, 16px) / 1.5); column-gap: 0; }
+  .top .nav { grid-column: 2; justify-self: end; gap: clamp(16px, 13.3vw - 180px, 48px); }   /* 메뉴 사이 간격 (메뉴 8개 기준) */
+  .top .hsearch { grid-column: 3; justify-self: end; }   /* 검색 칸: 오른쪽 끝 */
 }
 
 /* ── 버튼과 링크: 각진 테두리, 밑줄 글씨 ── */
@@ -210,3 +235,49 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+/* ── 헤더 검색 (js/common.js가 메뉴 뒤에 넣음) ──
+   넓은 PC: 둥근 검색 칸 + 오른쪽 둥근 검색 단추 / 그보다 좁은 화면: 둥근 검색 단추만 (누르면 검색 화면으로) */
+.hsearch { position: relative; display: flex; align-items: center; }
+.hsearch input {
+  display: none; width: clamp(200px, 16vw, 260px); height: 46px; padding: 0 56px 0 22px;
+  border: 1px solid #D8D1C7; border-radius: 999px; background: #fff;
+  font: inherit; font-size: .9375rem; color: var(--ink);
+}
+.hsearch input::placeholder { color: #8C8178; }
+.hsearch input:focus { outline: none; border-color: #B9774F; box-shadow: 0 0 0 3px rgba(185, 119, 79, .15); }
+.hsearch input::-webkit-search-cancel-button { display: none; }
+.hsearch button {
+  width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; padding: 0; cursor: pointer;
+  display: grid; place-items: center; background: #B9774F; color: #fff; transition: background .2s;
+}
+.hsearch input + button { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); }
+.hsearch button:hover { background: #9C5F3B; }
+.hsearch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+@media (min-width: 93.75em) { .hsearch input { display: block; } }   /* 넓은 PC에서만 검색 칸이 보임 */
+@media (max-width: 93.6875em) { .hsearch input + button { position: static; transform: none; } }
+@media (max-width: 67.5em) { .hsearch { margin-left: auto; margin-right: 10px; } }
+@media (max-width: 37.5em) { .hsearch button { width: 38px; height: 38px; } .hsearch { margin-right: 8px; } }
+
+/* ── 검색 결과 화면 (pages/search.html, js/search.js) ── */
+.sr-form { display: flex; max-width: 640px; margin: 0 auto 36px; position: relative; }
+.sr-form input { flex: 1; height: 54px; padding: 0 64px 0 26px; border: 1px solid #D8D1C7; border-radius: 999px; background: #fff; font: inherit; font-size: 1.0625rem; color: var(--ink); }
+.sr-form input:focus { outline: none; border-color: #B9774F; box-shadow: 0 0 0 3px rgba(185, 119, 79, .15); }
+.sr-form button { position: absolute; right: 4px; top: 4px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #B9774F; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.sr-form svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.sr-count { text-align: center; color: var(--muted); margin: 0 0 24px; }
+.sr-count b { color: var(--acc); }
+.sr-list { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; border-top: 1px solid var(--line); }
+.sr-list li { border-bottom: 1px solid var(--line); }
+.sr-list a { display: block; padding: 20px 8px; }
+.sr-list a:hover b { color: var(--acc); text-decoration: underline; text-underline-offset: 4px; }
+.sr-list small { display: inline-block; margin-right: 10px; padding: 2px 10px; font-size: .8125rem; color: var(--acc); border: 1px solid rgba(132, 54, 15, .35); }
+.sr-list b { font-family: var(--serif); font-size: 1.1875rem; color: var(--ink); }
+.sr-list p { margin: 8px 0 0; color: var(--muted); line-height: 1.75; word-break: keep-all; }
+.sr-list mark { background: rgba(185, 119, 79, .22); color: var(--ink); padding: 0 1px; }
+.sr-empty { text-align: center; color: var(--muted); padding: 24px 0; }
+
+/* ── 팝업 옮기기 (js/common.js): 빈 곳을 잡고 끌면 이동 ── */
+.popup { cursor: move; touch-action: none; }
+.popup a, .popup button, .popup label, .popup input { cursor: pointer; }
+.popup.dragging { user-select: none; box-shadow: 0 28px 64px rgba(20, 22, 24, .38); }

@@ -12,22 +12,26 @@
       ['month', '이달의 일정'], ['regular', '정기 법회'], ['yearly', '연중 행사'], ['yebul', '예불 안내']]],
     ['news.html',   '진성사 소식', [
       ['all', '전체 소식'], ['notice', '공지'], ['event', '행사'], ['news', '사찰 소식']]],
-    ['pray.html',   '기도·참여', [
-      ['prayer', '기도 안내'], ['apply', '접수 방법'], ['lantern', '소원 연등'], ['bulsa', '불사 안내']]],
     ['stay.html',   '산사 체험', [
       ['program', '템플스테이'], ['plan', '일정표'], ['guide', '신청·준비물'], ['meditate', '명상 안내'], ['manners', '사찰 예절']]],
     ['vr.html',     '가상 사찰', [
       ['intro', '소개'], ['do', '할 수 있는 것'], ['how', '조작 방법'], ['status', '준비 상황']]],
+    ['pray.html',   '기도·참여', [
+      ['prayer', '기도 안내'], ['apply', '접수 방법'], ['lantern', '소원 연등']]],
+    ['bulsa.html',  '불사', [
+      ['intro', '불사 안내'], ['giwa', '기와불사'], ['gwaneum', '금동관음불'], ['apply', '불사 접수']]],
   ];
+  window.JS_MENU = MENU;   // 검색 페이지(js/search.js)가 페이지 목록으로 씀
   // 펼침 메뉴 왼쪽 소개 글과 오른쪽 사진 (MENU와 같은 순서)
   const PANEL = {
     'about.html':  ['본래의 나를 찾는 절', '각운 스님의 물음에서 시작된<br>천 년의 이야기를 소개합니다', 'autumn.jpg'],
     'tour.html':   ['산길 따라 만나는 전각', '각운샘에서 산신각까지<br>오르는 순서대로 둘러봅니다', 'daeungjeon.jpg'],
     'events.html': ['함께 올리는 법회', '정기 법회와 연중 행사,<br>하루 세 번의 예불 시간', 'lanterns.jpg'],
     'news.html':   ['진성사의 오늘', '공지와 행사, 절 안팎의 소식을<br>여러분과 함께 나눕니다', 'valley.jpg'],
-    'pray.html':   ['마음을 모아 올리는 기도', '기도 접수와 소원 연등,<br>불사에 함께하는 방법', 'lanterns.jpg'],
     'stay.html':   ['하룻밤, 산사에 머물다', '템플스테이와 숲길 명상으로<br>나에게 묻는 시간', 'dasil.jpg'],
     'vr.html':     ['화면으로 오르는 진성사', '산에 오르기 어려운 분을 위한<br>3D 가상 사찰', 'iljumun.jpg'],
+    'pray.html':   ['마음을 모아 올리는 기도', '가족의 평안을 비는 기도와<br>소원을 담은 연등', 'lanterns.jpg'],
+    'bulsa.html':  ['천 년의 절을 함께 가꾸다', '기와 한 장, 관음보살 한 분에<br>정성을 보태는 불사 접수', 'daeungjeon.jpg'],
   };
   // 맨 위 알림 띠에 돌아가며 보이는 글
   const NOTICES = [
@@ -90,10 +94,16 @@
           </div>`;
         }).join('')}
       </nav>
+      <form class="hsearch" action="search.html" role="search">
+        <input type="search" name="q" placeholder="검색어를 입력하세요" aria-label="사이트 검색어" autocomplete="off">
+        <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
+      </form>
       <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>`;
 
+    const qNow = new URLSearchParams(location.search).get('q');
+    if (here === 'search.html' && qNow) top.querySelector('.hsearch input').value = qNow;   // 검색 결과 화면에서는 검색어를 그대로 보여 줌
     const burger = top.querySelector('#burger');
     const nav = top.querySelector('#nav');
     const setOpen = open => {
@@ -295,3 +305,38 @@
     byId.forEach((a, id) => { const sec = document.getElementById(id); if (sec) tabObserver.observe(sec); });
   }
 }
+
+/* ── 팝업 옮기기: class="popup" 인 창은 어느 페이지든 마우스(손가락)로 끌어 옮길 수 있음 ──
+   문서 전체에서 이벤트를 받으므로, 나중에 추가되는 팝업도 따로 설정할 필요 없음.
+   링크·버튼·체크박스 위에서 누르면 원래 동작(클릭)을 그대로 함 */
+(() => {
+  let drag = null;
+  document.addEventListener('pointerdown', e => {
+    const pop = e.target.closest('.popup');
+    if (!pop || e.button !== 0 || e.target.closest('a, button, input, label, select, textarea')) return;
+    const r = pop.getBoundingClientRect();
+    // 지금 보이는 자리 그대로 left/top 기준으로 바꿔 둠 (모바일의 가운데 정렬·아래 붙임 해제)
+    Object.assign(pop.style, { left: r.left + 'px', top: r.top + 'px', right: 'auto', bottom: 'auto', transform: 'none', margin: '0' });
+    drag = { pop, dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId };
+    try { pop.setPointerCapture(e.pointerId); } catch (_) {}
+    pop.classList.add('dragging');
+    e.preventDefault();
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { pop } = drag, w = pop.offsetWidth, h = pop.offsetHeight;
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    // 창 밖으로 완전히 나가지 않게 화면 안에 붙잡아 둠
+    const x = Math.min(Math.max(e.clientX - drag.dx, 0), Math.max(vw - w, 0));
+    const y = Math.min(Math.max(e.clientY - drag.dy, 0), Math.max(vh - Math.min(h, 60), 0));
+    pop.style.left = x + 'px';
+    pop.style.top = y + 'px';
+  });
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.pop.classList.remove('dragging');
+    drag = null;
+  };
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+})();

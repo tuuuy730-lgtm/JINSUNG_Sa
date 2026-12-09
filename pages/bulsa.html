@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>불사 | 본각산 진성사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/sub.css">
+<link rel="stylesheet" href="../css/type.css">
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/bulsa.css">
+</head>
+<body>
+<header class="top"></header>
+
+<div class="phero">
+  <img src="../images/daeungjeon.jpg" alt="대웅전 지붕과 삼층 석탑">
+  <div class="phero-txt">
+    <p class="crumb">불사</p>
+    <h1>천 년의 절을 함께 가꾸다</h1>
+    <p>기와 한 장, 관음보살 한 분에 정성을 보태는 불사</p>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="불사 안의 메뉴">
+  <a href="#intro">불사 안내</a>
+  <a href="#giwa">기와불사</a>
+  <a href="#gwaneum">금동관음불</a>
+  <a href="#apply">불사 접수</a>
+</nav>
+
+<!-- ── 불사 안내 ── -->
+<section class="band sec" id="intro">
+  <div class="wrap">
+    <h2>불사 안내</h2>
+    <p class="sub">불사는 절을 짓고 가꾸는 일에 정성을 보태는 것입니다. 작은 정성이 모여 천 년의 절이 이어집니다.</p>
+    <!-- 불사 목록: 새 불사를 더하려면 아래 .hall 하나를 복사하고, 같은 이름의 구역과 접수 칸(js/bulsa.js의 KINDS)을 함께 더하면 됨 -->
+    <div class="halls bulsa-list">
+      <a class="hall" href="#giwa">
+        <div class="ph"><div><svg viewBox="0 0 48 48"><path d="M6 30c6-4 12-6 18-6s12 2 18 6"/><path d="M6 36c6-4 12-6 18-6s12 2 18 6"/><path d="M6 24c6-4 12-6 18-6s12 2 18 6"/></svg></div></div>
+        <div class="t"><h3>기와불사 <small>瓦佛事</small></h3><p>기와 한 장에 이름과 발원을 적어 올리면, 전각 지붕을 새로 이을 때 실제로 올립니다.</p><span class="go">자세히 보기</span></div>
+      </a>
+      <a class="hall" href="#gwaneum">
+        <div class="ph"><div><svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="5"/><path d="M24 4v2"/><path d="M15 40c0-9 4-17 9-17s9 8 9 17"/><path d="M10 40h28"/><path d="M12 44h24"/><path d="M19 30c2 2 8 2 10 0"/></svg></div></div>
+        <div class="t"><h3>금동관음불 <small>金銅觀音佛</small></h3><p>관음전에 모실 금동 관세음보살좌상 조성에 함께합니다. 동참자 이름은 복장 발원문에 올립니다.</p><span class="go">자세히 보기</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── 기와불사 ── -->
+<section class="band sec" id="giwa">
+  <div class="wrap split">
+    <figure><img src="../images/daeungjeon.jpg" alt="기와를 새로 인 대웅전 지붕" loading="lazy"></figure>
+    <div class="prose">
+      <h2>기와불사</h2>
+      <p class="sub">기와 한 장에 이름과 발원을 적어 올립니다.</p>
+      <p>절의 지붕은 비와 눈을 막아 부처님과 대중을 지키는 일을 합니다. 기와불사는 지붕을 새로 일 때 쓰는 기와 한 장 한 장에 동참하신 분의 이름과 발원을 적어 올리는 불사입니다.</p>
+      <p>이름이 적힌 기와는 실제 전각 지붕에 올라가, 그 전각이 서 있는 동안 비바람을 막아 줍니다. 가족의 이름을 함께 적을 수도 있습니다.</p>
+      <ul class="facts">
+        <li><b>동참금</b>기와 1장 20,000원</li>
+        <li><b>쓰는 곳</b>2027년 관음전 지붕 보수</li>
+        <li><b>적는 글</b>동참자 이름과 발원 한 줄</li>
+        <li><b>회향</b>지붕 보수를 마친 뒤 회향 법회</li>
+      </ul>
+      <p style="margin-top:22px"><a class="btn bulsa-go" href="#apply" data-kind="giwa">기와불사 접수하기</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 금동관음불 ── -->
+<section class="band sec" id="gwaneum">
+  <div class="wrap split">
+    <div class="prose">
+      <h2>금동관음불</h2>
+      <p class="sub">관음전에 모실 금동 관세음보살좌상을 함께 조성합니다.</p>
+      <p>관세음보살은 세상의 소리를 살펴 괴로움에서 건져 주는 보살입니다. 진성사는 관음전 보수에 맞추어 새 금동 관세음보살좌상을 모시려 합니다.</p>
+      <p>불상을 모실 때는 불상 안에 경전과 발원문을 넣는 복장 의식을 합니다. 동참하신 분의 이름과 발원은 이 복장 발원문에 올라, 불상과 함께 오래도록 모셔집니다.</p>
+      <ul class="facts">
+        <li><b>동참금</b>1구좌 100,000원 (여러 구좌 가능)</li>
+        <li><b>모실 곳</b>관음전 (2027년 보수 후)</li>
+        <li><b>올리는 글</b>복장 발원문에 이름과 발원</li>
+        <li><b>점안</b>조성을 마친 뒤 점안 법회</li>
+      </ul>
+      <p style="margin-top:22px"><a class="btn bulsa-go" href="#apply" data-kind="gwaneum">금동관음불 접수하기</a></p>
+    </div>
+    <figure class="photo-slot"><div class="slot-empty">금동관음불 사진 자리</div></figure>
+  </div>
+</section>
+
+<!-- ── 불사 접수 (js/bulsa.js) ── -->
+<section class="band sec" id="apply">
+  <div class="wrap">
+    <h2>불사 접수</h2>
+    <p class="sub">접수해 주시면 종무소에서 확인 전화를 드리고, 동참금 보내실 곳을 안내해 드립니다. 이 사이트에서는 결제를 받지 않습니다.</p>
+
+    <form class="bform" id="bulsa-form" novalidate>
+      <fieldset class="bf-kind">
+        <legend>불사 선택 <em>*</em></legend>
+        <div class="kinds" id="bf-kinds"></div>
+      </fieldset>
+
+      <div class="bf-grid">
+        <label class="bf-field">
+          <span id="bf-qty-label">수량 <em>*</em></span>
+          <span class="qty"><input type="number" name="qty" id="bf-qty" min="1" max="99" value="1" inputmode="numeric" required><i id="bf-unit"></i></span>
+        </label>
+        <div class="bf-field bf-sum"><span>동참금 합계</span><strong id="bf-sum">0원</strong></div>
+
+        <label class="bf-field bf-wide">
+          <span>동참자 (축원 받을 분) <em>*</em></span>
+          <textarea name="names" rows="3" maxlength="300" required placeholder="한 줄에 한 분씩, 이름과 태어난 해를 적어 주세요.&#10;예) 김지현 1972&#10;    박서준 2008"></textarea>
+        </label>
+        <label class="bf-field bf-wide">
+          <span id="bf-wish-label">발원</span>
+          <input type="text" name="wish" maxlength="60" placeholder="예) 가족 모두 건강하고 평안하기를">
+        </label>
+
+        <label class="bf-field">
+          <span>신청인 이름 <em>*</em></span>
+          <input type="text" name="name" maxlength="20" autocomplete="name" required>
+        </label>
+        <label class="bf-field">
+          <span>연락처 <em>*</em></span>
+          <input type="tel" name="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required>
+        </label>
+        <label class="bf-field bf-wide">
+          <span>사는 곳 (시·군·구까지)</span>
+          <input type="text" name="area" maxlength="30" placeholder="예) 경상남도 창원시">
+        </label>
+      </div>
+
+      <label class="bf-agree"><input type="checkbox" name="agree" required> 접수와 확인 연락을 위해 이름과 연락처를 모으는 것에 동의합니다. <em>*</em></label>
+      <p class="bf-error" id="bf-error" role="alert"></p>
+      <button type="submit" class="btn bf-submit">불사 접수하기</button>
+    </form>
+
+    <div class="bf-done" id="bf-done" hidden tabindex="-1"></div>
+    <p class="note">동참금, 일정, 연락처는 시안용 가상 정보입니다. 시안이라 접수 내용은 실제 종무소로 보내지지 않습니다.</p>
+  </div>
+</section>
+
+<footer class="band foot"></footer>
+<script src="../js/common.js"></script>
+<script src="../js/bulsa.js"></script>
+</body>
+</html>

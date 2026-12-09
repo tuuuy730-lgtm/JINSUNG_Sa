@@ -58,7 +58,7 @@
 /* ── 5) .center: 이름의 뜻·창건 설화의 제목과 글을 가운데 정렬, 한 줄로 세로로 나열 ── */
 .center .wrap > h2, .center .wrap > .sub { text-align: center; margin-left: auto; margin-right: auto; }
 .center .wrap > h2 { margin-bottom: 18px; }   /* 제목과 아래 문장 사이 (예전의 1.5배) */
-.center .wrap > h2::before { margin-left: auto; margin-right: auto; }
+.center .wrap > h2::after { margin-left: auto; margin-right: auto; }   /* 가운데 제목의 연꽃 라인도 가운데 */
 .center .sub, .center .sign small { color: #5A4638; }
 .center .letter {
   max-width: 46em; margin: 0 auto; background: none; border: 0; box-shadow: none; padding: 0;
@@ -99,3 +99,15 @@
 }
 @keyframes txt-wipe { from { --wipe: 0%; } to { --wipe: 125%; } }
 @media (prefers-reduced-motion: reduce) { .phero.full .phero-txt { animation: none; -webkit-mask-image: none; mask-image: none; } }
+
+/* ── 7) 주지스님 인사말: 제목·인사 한 줄은 가운데 위, 사진과 인사말은 같은 너비·같은 높이 ── */
+#greet .greet-head { text-align: center; margin: 0 auto clamp(28px, 4vw, 48px); }
+#greet .greet-head h2 { margin-bottom: 14px; }
+/* 제목 밑 연꽃 타이틀 라인은 theme.css 공통 규칙을 따름 */
+#greet .greet-head h2 { width: fit-content; margin-left: auto; margin-right: auto; }
+#greet .greet-head .sub { margin: 0 auto; }
+#greet .greet-body { align-items: stretch; }   /* 두 칸 높이를 맞춤 */
+#greet .letter { max-width: none; margin: 0; }
+#greet .photo-slot { margin: 0; min-height: 0; }
+#greet .photo-slot img { height: 100%; aspect-ratio: auto; object-position: 50% 20%; }   /* 인사말 높이에 맞춰 채우고 얼굴이 보이게 위쪽 기준 */
+@media (max-width: 47.5em) { #greet .photo-slot img { height: auto; aspect-ratio: 4 / 5; } }
