@@ -69,6 +69,15 @@
     btns.forEach(x => x.setAttribute('aria-pressed', x === b));
     posts.forEach(p => { p.hidden = b.dataset.f !== 'all' && p.dataset.c !== b.dataset.f; });
   }));
+  // 상단 하위 목록에서 news.html#notice 처럼 들어오면 그 분류를 골라서 보여 줌
+  const pick = () => {
+    const b = [...btns].find(x => x.dataset.f === location.hash.slice(1));
+    if (!b) return;
+    b.click();
+    document.getElementById('list').scrollIntoView();
+  };
+  pick();
+  window.addEventListener('hashchange', pick);
 }
 </script>
 </body>

@@ -49,6 +49,28 @@ h2 { font-size: clamp(26px, 3.2vw, 36px); margin-bottom: 14px; }
 .nav { display: flex; gap: clamp(14px, 2vw, 30px); font-weight: 500; font-size: 15px; }
 .nav a:hover { color: var(--acc); }
 .nav .vr { color: var(--acc); font-weight: 700; }
+
+/* 하위 목록: PC에서 메뉴 이름에 마우스를 올리면 아래로 세로 목록이 펼쳐짐 */
+.mi { position: relative; }
+.sub { display: none; }
+@media (min-width: 961px) {
+  .mi { height: 64px; display: flex; align-items: center; }
+  .sub {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 50%;
+    min-width: 168px; padding: 8px 0;
+    background: var(--paper); border: 1px solid var(--line); border-top: 2px solid var(--acc);
+    box-shadow: 0 12px 28px rgba(30, 33, 36, .14);
+    opacity: 0; visibility: hidden;
+    transform: translate(-50%, 6px);
+    transition: opacity .18s, transform .18s, visibility .18s;
+  }
+  .mi:hover .sub, .mi:focus-within .sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .sub a { padding: 9px 20px; font-size: 14px; font-weight: 400; color: var(--ink); white-space: nowrap; text-align: center; }
+  .sub a:hover { background: rgba(122, 38, 30, .07); color: var(--acc); }
+  .mi:last-child .sub { left: auto; right: 0; transform: translateY(6px); }
+  .mi:last-child:hover .sub, .mi:last-child:focus-within .sub { transform: none; }
+}
 .burger { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; padding: 12px 11px; }
 .burger span { display: block; height: 2px; background: var(--ink); margin: 4px 0; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
