@@ -70,6 +70,17 @@ body::before {
     linear-gradient(rgba(8, 14, 9, .55), transparent 18%),
     linear-gradient(to top, rgba(8, 14, 9, .6), transparent 50%);
 }
+/* 첫 장(시안 이미지)은 맨 윗줄 메뉴가 그림에 그려져 있으므로, 맨 윗줄은 어둡게 하지 않고 원래 밝기 그대로 */
+.slide.main::after {
+  background:
+    linear-gradient(90deg, rgba(8, 14, 9, .5) 0%, rgba(8, 14, 9, .25) 32%, transparent 60%),
+    linear-gradient(to top, rgba(8, 14, 9, .6), transparent 50%);
+  -webkit-mask-image: linear-gradient(transparent 12%, #000 20%);
+  mask-image: linear-gradient(transparent 12%, #000 20%);
+}
+/* 영상 느낌의 가장자리 어둡게도 첫 장에서는 끔 (맨 윗줄 모서리가 어두워지지 않게) */
+.fx i { transition: opacity 1.2s ease; }
+.scene.is-main .fx i { opacity: 0; }
 
 /* ── 글씨 층 (시안 이미지와 같은 자리) ── */
 .scene > * { --u: calc(100cqw / 1672); }

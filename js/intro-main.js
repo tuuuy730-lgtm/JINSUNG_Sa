@@ -20,8 +20,8 @@
     { src: 'images/lanterns.jpg',   name: '연등 밝힌 밤',       from: [1.12, '-5%', '0%'],  to: [1.18, '4%', '-1%'] },  // 연등을 따라 옆으로
     { src: 'images/dasil.jpg',      name: '다실 운수실',        from: [1.04, '0%', '0%'],   to: [1.20, '3%', '1%'] },   // 다실 안으로 들어감
   ];
-  const STAY = 4700;  // 한 장면이 보이는 시간 (밀리초) - 처음 7초에서 약 3분의 2로 줄임
-  const FADE = 1500;  // 두 장면이 겹쳐 바뀌는 시간
+  const STAY = 3000;  // 한 장면이 보이는 시간 (밀리초)
+  const FADE = 1200;  // 두 장면이 겹쳐 바뀌는 시간
 
   const scene = document.getElementById('scene');
   const stage = document.getElementById('stage');
