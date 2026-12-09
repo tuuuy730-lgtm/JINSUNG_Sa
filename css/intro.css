@@ -179,6 +179,11 @@ h1 { margin: 0; font-size: 0; line-height: 0; }
 .copy { position: relative; margin: 8px 0 0; font-size: 12px; opacity: .6; }
 
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 두 문장을 순서대로: 진성사가 나타난 뒤 ‘본디 무엇이냐.’ → 1초 뒤 본래의 명목을 찾는다. */
+.words .s1    { animation: line-in 1.2s 1.6s ease-out both; }
+.words .t-myeong { animation: line-in 1.2s 2.6s ease-out both; }
+@keyframes line-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 /* ── 휴대폰 ── */
@@ -203,5 +208,5 @@ h1 { margin: 0; font-size: 0; line-height: 0; }
 /* 움직임을 줄이고 싶은 사용자: 확대·이동 없이 장면만 천천히 바뀜 */
 @media (prefers-reduced-motion: reduce) {
   .slide.run { animation: none; transform: scale(1.05); }
-  .center, .menu { animation: none; }
+  .center, .menu, .words .s1, .words .t-myeong { animation: none; }
 }
