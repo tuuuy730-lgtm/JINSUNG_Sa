@@ -7,11 +7,10 @@
 //   from : 시작 [확대 배율, 가로 이동, 세로 이동]
 //   to   : 끝   [확대 배율, 가로 이동, 세로 이동]
 //          (이동 값은 확대로 늘어난 여유보다 작게: 배율 1.15면 ±7% 안쪽)
-//   main : 시안 이미지(맨 위 메뉴가 이미 그려진 사진)일 때만 true → 이 장이 보일 때는 맨 위 메뉴 글씨만 감춤
 {
   const SCENES = [
     // 시안 이미지: 그림 속 글씨가 거의 제자리에 있도록 아주 살짝만 다가감
-    { src: 'images/intro-main.jpg', name: '본각산 진성사',      main: true, from: [1.00, '0%', '0%'],   to: [1.03, '1.2%', '0.5%'] },
+    { src: 'images/intro-clean.jpg', name: '본각산 진성사',     from: [1.04, '0%', '0%'],   to: [1.16, '-3%', '1%'] },  // 숲에서 대웅전 쪽으로 다가감 (시안 이미지에서 글씨를 지운 사진)
     { src: 'images/hero.jpg',       name: '본각산 진성사 전경', from: [1.06, '0%', '1%'],   to: [1.22, '-3%', '-2%'] }, // 하늘에서 절로 다가감
     { src: 'images/iljumun.jpg',    name: '일주문 가는 숲길',   from: [1.02, '0%', '0%'],   to: [1.24, '0%', '2%'] },   // 숲길을 걸어 문으로
     { src: 'images/valley.jpg',     name: '각운샘 계곡',        from: [1.16, '5%', '0%'],   to: [1.16, '-5%', '-1%'] }, // 계곡을 옆으로 훑음
@@ -31,7 +30,7 @@
 
   const slides = SCENES.map((s, i) => {
     const el = document.createElement('div');
-    el.className = 'slide' + (s.main ? ' main' : '');
+    el.className = 'slide';
     // 움직임은 보이는 시간 + 앞뒤로 겹치는 시간 동안 끊김 없이 이어짐
     el.style.setProperty('--dur', (STAY + FADE * 2) + 'ms');
     el.style.setProperty('--fade', FADE + 'ms');
@@ -56,7 +55,6 @@
     void el.offsetWidth; // 확대 움직임을 처음부터 다시
     el.classList.add('run', 'on');
     if (prev && prev !== el) prev.classList.remove('on');
-    scene.classList.toggle('is-main', !!SCENES[now].main);
     dotEls.forEach((d, i) => d.classList.toggle('on', i === now));
     cap.style.opacity = 0;
     setTimeout(() => { cap.textContent = SCENES[now].name; cap.style.opacity = 1; }, 400);
