@@ -44,10 +44,12 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.375rem); margin-bottom: 14px; }
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
 }
-.logo { display: flex; align-items: baseline; gap: 10px; }
+/* --logo: 로고 글자 크기. 문양은 이 크기에 비례(1.5배)해서 함께 커지고 작아짐 */
+.logo { --logo: 2rem; display: flex; align-items: baseline; gap: 10px; }
+.logo-mark { align-self: center; height: calc(var(--logo) * 1.5); width: auto; margin-right: -2px; }
 /* 헤더 로고와 첫 화면 글씨: 궁서체 (윈도우 기본 글꼴, 없는 기기에서는 Song Myung) */
 .logo strong, .logo small { font-family: "Gungsuh", "궁서", "GungSeo", "Song Myung", serif; }
-.logo strong { font-weight: 400; font-size: 2rem; line-height: 1; }
+.logo strong { font-weight: 400; font-size: var(--logo); line-height: 1; }
 .logo small { font-size: 1rem; color: var(--sup); letter-spacing: .2em; }
 .nav { display: flex; gap: clamp(14px, 2vw, 30px); font-weight: 500; font-size: 1.0625rem; }
 .nav a:hover { color: var(--acc); }

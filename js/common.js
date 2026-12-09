@@ -73,7 +73,7 @@
   if (top) {
     top.innerHTML = `
       <a class="logo" href="home.html" title="홈으로">
-        <strong>진성사</strong><small>本覺山 眞性寺</small>
+        <img class="logo-mark" src="../images/mark-symbol.png" alt=""><strong>진성사</strong><small>本覺山 眞性寺</small>
       </a>
       <nav class="nav" id="nav" aria-label="주 메뉴">
         ${MENU.map(([href, name, subs]) => {
