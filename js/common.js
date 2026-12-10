@@ -3,14 +3,14 @@
 {
   // [주소, 메뉴 이름, [마우스를 올리면 나오는 하위 목록: [#구역, 이름], ...]]
   const MENU = [
-    ['about.html',  '진성사', [
+    ['about.html',  '사찰 소개', [
       ['greet', '주지스님 인사말'], ['story', '창건 설화'], ['history', '역사'],
       ['name', '이름의 뜻'], ['layout', '가람 배치'], ['way', '찾아오시는 길']]],
     ['tour.html',   '둘러보기', [
       ['main', '주요 전각'], ['halls', '전각 안내'], ['treasure', '성보·문화유산'], ['gallery', '사진 모음']]],
     ['events.html', '법회·행사', [
       ['month', '이달의 일정'], ['regular', '정기 법회'], ['yearly', '연중 행사'], ['yebul', '예불 안내']]],
-    ['news.html',   '진성사 소식', [
+    ['news.html',   '사찰 소식', [
       ['all', '전체 소식'], ['notice', '공지'], ['event', '행사'], ['news', '사찰 소식']]],
     ['stay.html',   '산사 체험', [
       ['program', '템플스테이'], ['plan', '일정표'], ['guide', '신청·준비물'], ['meditate', '명상 안내'], ['manners', '사찰 예절']]],
