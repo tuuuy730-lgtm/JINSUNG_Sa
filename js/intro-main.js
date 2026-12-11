@@ -13,14 +13,14 @@
 //   stay : (없어도 됨) 이 사진을 보여 주는 시간(밀리초). 없으면 STAY(6초)
 {
   const SCENES = [
-    { src: 'images/intro-clean.jpg', name: '본각산 진성사',      o: '62% 52%' }, // 대웅전
     { src: 'images/사찰_전경_바다_항공.jpg',   name: '본각산 진성사 전경', o: '50% 50%', pan: ['50% 100%', '50% 30%'], stay: 8000 }, // 아래(사찰)에서 위(바다가 반쯤 보이는 곳)로 8초 동안 천천히 올라감
     { src: 'images/사찰_봄_벚꽃.jpg',       name: '벚꽃 핀 봄 진성사',  o: '55% 50%' },
     { src: 'images/valley.jpg',      name: '각운샘 계곡',        o: '55% 55%' },
     { src: 'images/일주문_가을.jpg',       name: '가을 일주문',        o: '50% 50%' },
-    { src: 'images/사찰_가을_암벽.jpg',       name: '가을, 단풍 든 진성사', o: '50% 50%' },
+    { src: 'images/사찰_겨울_법당문.jpg',     name: '눈 내린 겨울 법당',   o: '50% 50%' },
     { src: 'images/lanterns.jpg',    name: '연등 밝힌 밤',       o: '50% 40%' },
     { src: 'images/dasil.jpg',       name: '다실 운수실',        o: '55% 55%' },
+    { src: 'images/intro-clean.jpg', name: '본각산 진성사',      o: '62% 52%' }, // 대웅전
   ];
   const STAY = 6000;   // 사진 한 장이 4초 온전히 보인 뒤 2초 교차 = 6초 간격 (밀리초)
   const FADE = 2000;   // 두 사진이 겹쳐 바뀌는 시간: 2초

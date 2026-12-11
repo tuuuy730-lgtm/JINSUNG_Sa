@@ -98,21 +98,23 @@
     const WD = ['일', '월', '화', '수', '목', '금', '토'];
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const items = [];
-    // 6줄: 이번 달 남은 큰 행사(동지·제야의 종 등)는 꼭 넣고, 나머지는 가까운 기도부터 채움
-    const MAX = 6, all = [];
-    for (let i = 0; i < 70; i++) {
+    // 7줄: 이번 달에 바로 지난 일정 1개(맨 위) + 이번 달 남은 큰 행사(동지·제야의 종 등)는 꼭 넣고, 나머지는 가까운 기도부터 채움
+    const MAX = 7, all = [], past = [];
+    const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    for (let i = -31; i < 70; i++) {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-      S.on(d).filter(e => e[3] !== 'sunday').forEach(e => all.push([d, e]));
+      S.on(d).filter(e => e[3] !== 'sunday').forEach(e => (d < today0 ? past : all).push([d, e]));
     }
-    const must = all.filter(([d, e]) => e[2] && d.getMonth() === now.getMonth()).slice(0, MAX);
-    const rest = all.filter(x => !must.includes(x)).slice(0, MAX - must.length);
-    items.push(...[...must, ...rest].sort((a, b) => a[0] - b[0]));
+    const last = past.filter(([d]) => d.getMonth() === now.getMonth()).slice(-1);
+    const must = all.filter(([d, e]) => e[2] && d.getMonth() === now.getMonth()).slice(0, MAX - last.length);
+    const rest = all.filter(x => !must.includes(x)).slice(0, MAX - last.length - must.length);
+    items.push(...last, ...[...must, ...rest].sort((a, b) => a[0] - b[0]));
     const head = box.querySelector('.mcal-head span');
     if (head) head.textContent = `${now.getFullYear()}년 ${now.getMonth() + 1}월`;
     box.setAttribute('aria-label', `${now.getMonth() + 1}월 법회·행사`);
     let c = 0;
     box.querySelector('ul').innerHTML = items.map(([d, e]) => {
-      const cls = e[2] ? 'hl' : 'c' + (c++ % 4 + 1);
+      const cls = 'c' + (c++ % 4 + 1);   // 날짜 색: 노랑 → 청록 → 분홍 → 초록 순서로 되풀이
       return `<li class="${cls}" title="${esc(e[1])}"><b>${d.getMonth() + 1}월 ${S.pad(d.getDate())}일 (${WD[d.getDay()]})</b><span>${esc(e[0])}</span></li>`;
     }).join('');
   }

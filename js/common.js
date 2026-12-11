@@ -246,14 +246,18 @@
         <div class="f-top">
           <a class="f-logo" href="home.html"><img src="../images/mark-cream.png" alt=""><span><small>대한불교조계종</small><b><em>본각산</em> <img class="f-name" src="../images/logo-name-cream.png" alt="진성사"></b></span></a>
           <div class="f-info">
-            <p><b>대한불교조계종 본각산 진성사</b></p>
-            <p>주소 경상남도 (가상) 본각산길 108 <i>|</i> 종무소 055-000-0000</p>
-            <p>산문 개방 06:00–18:00 <i>|</i> 종무소 운영 09:00–17:00</p>
+            <p><b>대한불교조계종 진성사</b> <i>|</i> 주소 경상남도 (가상) 본각산길 108</p>
+            <p>전화 055-000-0000 <i>|</i> 팩스 055-000-0001 <i>|</i> 종무소 09:00–17:00 <i>|</i> 산문 개방 06:00–18:00</p>
           </div>
         </div>
         <div class="f-bot">
-          <nav class="f-links" aria-label="하단 바로가기"><a href="about.html#way">오시는 길</a><a href="events.html">법회·행사</a><a href="pray.html#prayer">기도 접수</a><a href="stay.html">템플스테이</a><a href="vr.html">가상 사찰</a></nav>
-          <p class="f-copy">이 사이트의 사찰, 이야기, 일정, 연락처는 모두 가상으로 만든 시안입니다. · Copyright ⓒ Jinsungsa Temple. All rights reserved.</p>
+          <nav class="f-links" aria-label="하단 바로가기"><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="about.html#way">오시는 길</a><a href="bulsa.html">불사 안내</a></nav>
+          <span class="f-sns">
+            <a href="#" aria-label="유튜브"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+            <a href="#" aria-label="카카오톡 채널"><svg viewBox="0 0 24 24"><path d="M12 4C6.5 4 2 7.5 2 11.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6 4.1-2.7c.7.1 1.4.2 2.2.2 5.5 0 10-3.5 10-7.8S17.5 4 12 4z"/></svg></a>
+            <a href="#" aria-label="인스타그램"><svg viewBox="0 0 24 24"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 2A2.5 2.5 0 0 0 5 7.5v9A2.5 2.5 0 0 0 7.5 19h9a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 16.5 5zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.6-3.4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
+          </span>
+          <p class="f-copy">Copyright © 2026 JINSEONGSA. All rights reserved. · 이 사이트는 가상으로 만든 시안입니다.</p>
         </div>
       </div>`;
   }
