@@ -51,3 +51,40 @@
     });
   }
 }
+
+// ── 진성사 소식 탭 (공지사항 · 사찰 소식 · 행사 소식): 누르면 목록과 '더보기' 단추가 바뀜, 좌우 화살표 키로도 이동 ──
+{
+  const bar = document.querySelector('.nt-bar');
+  if (bar) {
+    const tabs = [...bar.querySelectorAll('[role="tab"]')];
+    const more = document.getElementById('nt-more');
+    const pick = t => {
+      tabs.forEach(b => {
+        const on = b === t;
+        b.setAttribute('aria-selected', on);
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+      more.href = t.dataset.more;
+      more.textContent = t.dataset.label;
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        pick(n); n.focus();
+      });
+    });
+  }
+}
+
+// ── 사계 사진 줄: 화살표를 누르면 사진 한 장 너비만큼 옆으로 ──
+{
+  const row = document.getElementById('ssRow');
+  if (row) {
+    const step = () => (row.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 0));
+    document.querySelector('.ss-prev').addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
+    document.querySelector('.ss-next').addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+  }
+}

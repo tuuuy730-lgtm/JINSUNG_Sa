@@ -242,18 +242,18 @@
   if (foot) {
     foot.innerHTML = `
       <div class="wrap">
-        <!-- 왼쪽 로고 묶음(빈 공간의 가운데), 오른쪽 안내 정보 (하단 메뉴 줄은 헤더 메뉴와 같아서 뺌) -->
-        <div class="foot-grid">
-          <p class="foot-brand"><img src="../images/mark-cream.png" alt=""><span class="fb-txt"><span class="fb-han">本覺山</span><strong>진성사</strong><span>JINSUNGSA</span></span></p>
-          <div class="foot-info">
-            <dl>
-              <div><dt>주소</dt><dd>경상남도 (가상) 본각산길 108</dd></div>
-              <div><dt>종무소 전화</dt><dd>055-000-0000</dd></div>
-              <div><dt>산문 개방</dt><dd>06:00–18:00</dd></div>
-              <div><dt>종무소 운영</dt><dd>09:00–17:00</dd></div>
-            </dl>
-            <p class="foot-note">이 사이트의 사찰, 이야기, 일정, 연락처는 모두 가상으로 만든 시안입니다.<br>Copyright ⓒ Jinsungsa Temple. All rights reserved.</p>
+        <!-- 위: 왼쪽 로고, 가운데 사찰 안내 / 아래: 바로가기와 저작권 -->
+        <div class="f-top">
+          <a class="f-logo" href="home.html"><img src="../images/mark-cream.png" alt=""><span><small>대한불교조계종</small><b><em>본각산</em> 진성사</b></span></a>
+          <div class="f-info">
+            <p><b>대한불교조계종 본각산 진성사</b></p>
+            <p>주소 경상남도 (가상) 본각산길 108 <i>|</i> 종무소 055-000-0000</p>
+            <p>산문 개방 06:00–18:00 <i>|</i> 종무소 운영 09:00–17:00</p>
           </div>
+        </div>
+        <div class="f-bot">
+          <nav class="f-links" aria-label="하단 바로가기"><a href="about.html#way">오시는 길</a><a href="events.html">법회·행사</a><a href="pray.html#prayer">기도 접수</a><a href="stay.html">템플스테이</a><a href="vr.html">가상 사찰</a></nav>
+          <p class="f-copy">이 사이트의 사찰, 이야기, 일정, 연락처는 모두 가상으로 만든 시안입니다. · Copyright ⓒ Jinsungsa Temple. All rights reserved.</p>
         </div>
       </div>`;
   }
@@ -275,7 +275,7 @@
 
   // ── 스크롤하면 구역 내용이 아래에서 부드럽게 떠오름 (theme.css의 .rv) ──
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const rvs = document.querySelectorAll('section.band > .wrap > *');
+    const rvs = document.querySelectorAll('section.band > .wrap > *, section.hs > .wrap > *');
     const rvObserver = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (!en.isIntersecting) return;

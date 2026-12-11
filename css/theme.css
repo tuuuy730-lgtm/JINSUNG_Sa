@@ -1,3 +1,5 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-subset.css");
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Dodum&text=%EC%A7%84%EC%84%B1%EC%82%AC&display=swap");   /* 로고 「진성사」 세 글자만 받음 */
 /* 진성사 디자인 테마 「북촌 한옥」 (v1.28)
    참고: 설화수 북촌 플래그십 페이지의 분위기 (따뜻한 베이지 · 짙은 밤색 글씨 · 주홍 포인트 ·
          넓은 사진 · 넉넉한 여백 · 각진 모서리 · 가운데 정렬 로고 · 스크롤하면 떠오르는 내용)
@@ -515,3 +517,135 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 @media (max-width: 47.5em) { .quick svg, .quick a:last-child svg { width: 50px; height: 50px; } }
 .quick a { text-align: center; line-height: 1.3; word-break: keep-all; }   /* 긴 이름은 단어 단위로 가운데 정렬해 줄바꿈 */
 @media (max-width: 47.5em) { .quick a { font-size: 1rem; padding: 10px 6px 12px; } }
+
+/* ── v1.60 헤더 글씨체 (시안과 같게): 로고 「진성사」는 부드러운 고운돋움을 살짝 굵게, 나머지 로고 글씨와 메뉴는 Pretendard ── */
+.logo .logo-jong { font-family: Pretendard, var(--sans); font-size: .9375rem; font-weight: 600; letter-spacing: 0; }
+.logo-nm em { font-family: Pretendard, var(--sans); font-size: 1.1875rem; font-weight: 700; }
+.logo-nm strong { font-family: "Gowun Dodum", Pretendard, var(--sans); font-size: 2.0625rem; font-weight: 400; letter-spacing: 0; -webkit-text-stroke: .035em currentColor; line-height: 1.05; }
+.nav > .mi > a { font-family: Pretendard, var(--sans); font-weight: 700; letter-spacing: -.01em; }
+
+/* ══════════ v1.60 홈 아래쪽 새 배치 (바로가기 아래 ~ 하단, 시안과 같게) ══════════
+   진성사 소식 → 템플스테이 & 산사 문화(베이지) → 사계(사진 넘기기) → 법문 & 미디어(짙은 녹색) → 오시는 길 & 참배 안내 → 하단(짙은 녹색) */
+.hs { padding: clamp(48px, 6vw, 80px) max(5vw, 16px); }
+.hs-head { text-align: center; margin-bottom: clamp(24px, 3vw, 36px); }
+.hs-head h2, .visit-txt h2 { font-family: Pretendard, var(--sans); font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 800; color: #2E2118; margin: 0; letter-spacing: -.01em; }
+.hs-head p { margin: 6px 0 0; font-size: 1.0625rem; color: #6B5E52; }
+.hs-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: clamp(22px, 2.6vw, 32px); }
+.hs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px;
+  border: 1.5px solid #B9A58A; border-radius: 6px; background: #fff; color: #4A3426; font-size: 1.0625rem; font-weight: 700; transition: background .2s, border-color .2s;
+}
+.hs-btn:hover { border-color: #8A5A2B; background: #FBF6EE; }
+.hs-btn.fill { background: #8A5A2B; border-color: #8A5A2B; color: #fff; }
+.hs-btn.fill:hover { background: #9C6A38; }
+
+/* 진성사 소식 */
+.hs-news { background: #FCFAF6; }
+.news-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.news-feat { display: block; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(60, 40, 20, .1); }
+.news-feat figure { margin: 0; overflow: hidden; }
+.news-feat img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .6s; }
+.news-feat:hover img { transform: scale(1.04); }
+.news-feat div { padding: 16px 20px 18px; }
+.news-feat h3 { font-family: var(--sans); font-size: 1.25rem; font-weight: 700; margin: 0 0 6px; color: #2E2118; }
+.news-feat p { margin: 0; font-size: 1rem; color: #5E4E43; line-height: 1.65; }
+.news-tabs { display: flex; flex-direction: column; }
+.nt-bar { display: flex; border-bottom: 2px solid #E6DCCB; }
+.nt-bar button { padding: 10px 18px; border: 0; background: none; font: inherit; font-size: 1.0625rem; font-weight: 600; color: #7A6A5C; cursor: pointer; margin-bottom: -2px; }
+.nt-bar button[aria-selected="true"] { color: #2E2118; font-weight: 800; box-shadow: inset 0 -3px 0 #B5652E; }
+.nt-bar button:hover { color: #2E2118; }
+.nt-list { list-style: none; margin: 0; padding: 0; }
+.nt-list li { display: flex; align-items: baseline; gap: 14px; padding: 13px 4px; border-bottom: 1px solid #ECE4D6; font-size: 1.0625rem; }
+.nt-list a { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #2E2118; }
+.nt-list a:hover { color: #A84E24; text-decoration: underline; text-underline-offset: 3px; }
+.nt-list time { flex: none; font-size: .9375rem; color: #8C7D70; font-variant-numeric: tabular-nums; }
+#nt-more { align-self: center; margin-top: 20px; }
+
+/* 템플스테이 & 산사 문화 */
+.hs-stay { background: linear-gradient(#F4E8D6, #EBDBC2); }
+.stay-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.stay-card { display: block; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 18px rgba(60, 40, 20, .12); transition: transform .2s, box-shadow .2s; }
+.stay-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(60, 40, 20, .18); }
+.stay-card figure { margin: 0; }
+.stay-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.stay-card h3 { font-family: var(--sans); font-size: 1.125rem; font-weight: 700; color: #2E2118; margin: 14px 18px 6px; }
+.stay-card p { margin: 0 18px 18px; font-size: .9375rem; line-height: 1.65; color: #5E4E43; }
+
+/* 본각산 진성사의 사계 */
+.hs-season { background: #FBF8F2; }
+.season { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.ss-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 16px) / 4); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.ss-row::-webkit-scrollbar { display: none; }
+.ss-row figure { position: relative; margin: 0; border-radius: 10px; overflow: hidden; scroll-snap-align: start; box-shadow: 0 4px 14px rgba(60, 40, 20, .12); }
+.ss-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ss-row figcaption { position: absolute; left: 12px; bottom: 8px; color: #fff; font-size: 1rem; font-weight: 700; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); pointer-events: none; }
+.season > button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #D8CBB6; border-radius: 50%; background: #fff; color: #4A3426; cursor: pointer; box-shadow: 0 2px 8px rgba(60, 40, 20, .12); }
+.season > button:hover { background: #F7F0E4; }
+.season svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 진성사 법문 & 미디어 */
+.hs-media { background: radial-gradient(ellipse at 50% 0%, #3A5A41 0%, #2A4430 70%); color: #F4EEDF; }
+.hs-media .hs-head h2 { color: #F4EEDF; }
+.hs-media .hs-head p { color: #CFC6B2; }
+.media-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 24px); align-items: stretch; }
+.media-main { position: relative; display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
+.media-main img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.mm-title { position: absolute; left: 0; right: 0; top: 0; padding: 12px 16px 26px; background: linear-gradient(rgba(0, 0, 0, .65), transparent); font-size: 1rem; font-weight: 600; color: #fff; }
+.play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: rgba(20, 20, 20, .6); box-shadow: 0 0 0 3px rgba(255, 255, 255, .8); transition: background .2s; }
+.play::after { content: ""; position: absolute; left: 29px; top: 22px; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
+.media-main:hover .play { background: #C4302B; }
+.mm-bar { position: absolute; left: 14px; right: 14px; bottom: 12px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .35); }
+.mm-bar i { display: block; width: 32%; height: 100%; border-radius: 2px; background: #E03A33; }
+.media-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; padding: 14px; border-radius: 10px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(244, 238, 223, .15); }
+.media-side a { display: block; border-radius: 8px; overflow: hidden; background: rgba(0, 0, 0, .18); }
+.media-side img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s; }
+.media-side a:hover img { transform: scale(1.05); }
+.media-side span { display: block; padding: 7px 10px 9px; font-size: .9375rem; font-weight: 600; color: #F4EEDF; }
+.hs-media .hs-btn.yt { background: rgba(0, 0, 0, .2); border-color: rgba(244, 238, 223, .55); color: #F4EEDF; }
+.hs-media .hs-btn.yt:hover { background: rgba(0, 0, 0, .35); }
+.hs-btn.yt svg { width: 24px; height: 24px; fill: #E03A33; }
+
+/* 오시는 길 & 참배 안내 */
+.hs-visit { background: #F7F3EA; }
+.visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
+.visit-txt h2 { margin-bottom: 14px; }
+.visit-txt ul { list-style: none; margin: 0 0 14px; padding: 0; }
+.visit-txt li { padding: 9px 0; border-bottom: 1px dashed #DCCFB9; font-size: 1.0625rem; line-height: 1.6; color: #3A2E25; }
+.visit-txt li b { display: inline-block; min-width: 3.2em; margin-right: 10px; color: #8A5A2B; font-weight: 800; }
+.visit-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; }
+.visit-links a { font-weight: 700; color: #8A5A2B; }
+.visit-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.visit-map { display: block; border-radius: 10px; overflow: hidden; border: 1px solid #E3D7C2; box-shadow: 0 6px 18px rgba(60, 40, 20, .1); background: #fff; }
+.visit-map img { width: 100%; height: auto; }
+
+/* 하단 (모든 페이지): 위에 로고와 사찰 안내, 아래에 바로가기와 저작권 */
+.foot { background: #24402B; }
+.f-top { display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); padding-bottom: 22px; border-bottom: 1px solid rgba(243, 235, 229, .15); }
+.f-logo { display: flex; align-items: center; gap: 12px; flex: none; color: #F3EBE5; }
+.f-logo img { height: 60px; width: auto; }
+.f-logo span { display: flex; flex-direction: column; line-height: 1.15; }
+.f-logo small { font-family: Pretendard, var(--sans); font-size: .875rem; font-weight: 600; color: #E2CC9A; }
+.f-logo b { font-family: "Gowun Dodum", Pretendard, var(--sans); font-size: 1.875rem; font-weight: 400; -webkit-text-stroke: .03em currentColor; }
+.f-logo em { font-style: normal; font-family: Pretendard, var(--sans); font-size: 1.0625rem; font-weight: 700; -webkit-text-stroke: 0; }
+.f-info p { margin: 2px 0; font-size: .9375rem; color: rgba(243, 235, 229, .82); }
+.f-info b { color: #F3EBE5; font-size: 1rem; }
+.f-info i { font-style: normal; margin: 0 8px; opacity: .4; }
+.f-bot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 18px; }
+.f-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.f-links a { font-size: .9375rem; color: #F3EBE5; }
+.f-links a:hover { color: #E2CC9A; text-decoration: underline; text-underline-offset: 3px; }
+.f-copy { margin: 0; font-size: .8125rem; color: rgba(243, 235, 229, .55); }
+
+/* 좁은 화면: 한 줄에 하나씩 */
+@media (max-width: 56.25em) {
+  .news-grid, .media-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); }
+  .ss-row { grid-auto-columns: calc((100% - 16px) / 2); }
+}
+@media (max-width: 47.5em) {
+  .stay-cards { grid-template-columns: minmax(0, 1fr); }
+  .ss-row { grid-auto-columns: 78%; }
+  .season { grid-template-columns: minmax(0, 1fr); }
+  .season > button { display: none; }                 /* 휴대폰은 손가락으로 밀어서 넘김 */
+  .f-top { flex-direction: column; align-items: flex-start; }
+  .nt-bar button { padding: 10px 12px; font-size: 1rem; }
+}
