@@ -493,3 +493,25 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .pop-body dd::after { margin-bottom: 2px; }
 .pop-go { padding: 8px 14px; }
 .pop-foot { padding: 5px 30px 10px; font-size: .875rem; }   /* 양옆은 모서리 매듭(24px)과 겹치지 않게 */
+
+/* ── v1.59 홈 일정 칸: 시안과 같은 글씨·배치, 노랑·분홍은 아주 살짝 톤다운 ──
+   노랑 #EE9F21 → #E39E38, 주황 #E89109 → #DD9128, 금색 단추 #EEAF4C → #E6AC58, 분홍 #D7354C → #CC4459 */
+.mcal-head span { font-size: 1.0625rem; font-weight: 500; }
+.mcal-head strong { font-size: 1.4375rem; letter-spacing: -.01em; }
+.mcal li { white-space: nowrap; gap: 10px; font-size: 1rem; font-weight: 600; }
+.mcal li b, .mcal li.hl b { min-width: 0; padding: 2px 9px; font-size: .9375rem; font-weight: 700; }
+.mcal li:nth-child(1) b { background: #E39E38; }
+.mcal li:nth-child(3) b { background: #CC4459; }
+.mcal li:nth-child(5) b { background: #DD9128; }
+.mcal-more, .hcall { background: #E6AC58; box-shadow: 0 2px 0 #C98F3F; }
+.mcal-more:hover, .hcall:hover { background: #EDB86A; }
+/* 동지 알림 카드의 진한 분홍(표시·단추)도 같은 만큼 톤다운 */
+.pop-body .pop-badge { background: #CC4459; }
+.pop-go { background: #CC4459; box-shadow: 0 3px 0 #A33447; }
+.pop-go:hover { background: #D55468; }
+/* 바로가기 카드: 시안 비율(아이콘 크게, 카드 높이 낮게) */
+.quick a { gap: 4px; padding: 10px 8px 12px; }
+.quick svg, .quick a:last-child svg { width: 60px; height: 60px; }
+@media (max-width: 47.5em) { .quick svg, .quick a:last-child svg { width: 50px; height: 50px; } }
+.quick a { text-align: center; line-height: 1.3; word-break: keep-all; }   /* 긴 이름은 단어 단위로 가운데 정렬해 줄바꿈 */
+@media (max-width: 47.5em) { .quick a { font-size: 1rem; padding: 10px 6px 12px; } }
