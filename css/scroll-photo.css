@@ -125,3 +125,14 @@
 #greet .letter { text-align: center; }
 #greet .letter-title img { margin: 0 auto; }
 #greet .letter .sign { text-align: center; color: #140A04; font-weight: 700; }   /* 서명: 본문보다 더 짙은 먹색, 한 단계 굵게 (아래 괄호 줄은 그대로) */
+
+/* ── 첫 사진(사찰_전경_바다_항공, 정사각형): 헤더 바로 아래에 바다가 반쯤 보이게 ──
+   바다(하늘 포함)는 사진 위쪽 약 28%. 헤더 아래 보이는 첫 줄이 사진의 13% 지점이 되도록 위로 올림
+   (가로로 긴 PC는 사진이 위로 밀리고, 세로로 긴 휴대폰은 사진 전체 높이가 다 보이므로 그대로 0)
+   - 100cqw: 사진 칸의 너비(= 사진이 그려지는 크기), 100cqh: 칸 높이
+   - 사진 아래쪽 끝이 칸보다 위로 올라가 빈틈이 생기지 않게 max()로 막음 */
+.phero.full:has(> .sea-half) { container-type: size; }
+.phero.full > img.sea-half { object-position: 50% min(0px, max(calc(var(--head, 0px) - 13cqw), calc(100cqh - 100cqw))); }
+
+/* 휴대폰을 가로로 눕혔을 때(높이 500px 이하): 'SCROLL' 표시가 글과 겹치므로 숨김 */
+@media (orientation: landscape) and (max-height: 31.25em) { .scroll-cue { display: none; } }

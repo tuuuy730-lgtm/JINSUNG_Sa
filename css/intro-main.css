@@ -186,3 +186,31 @@ body::before {
   .slide.run img, .fx::before, .fx::after { animation: none; }
   .slide, .ov, .ov .t { transition: none; }
 }
+
+/* ── 휴대폰을 가로로 눕혔을 때 (가로 화면 + 높이 500px 이하) ──
+   시안 비율 그대로 줄이면 글씨가 너무 작아짐 → 사진을 화면 가득 채우고,
+   작은 메뉴는 숨기고, 로고·제목·설명·버튼을 읽을 수 있는 크기로 왼쪽 아래에 차례로 놓음 */
+@media (orientation: landscape) and (max-height: 31.25em) {
+  body { display: block; }
+  .scene { width: 100vw; height: 100vh; height: 100svh; aspect-ratio: auto; box-shadow: none; }
+  .ov .divider, .ov .nav, .ov .lang { display: none; }
+  .ov { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 0 max(5vw, 20px) 22px; }
+  .ov .eyebrow, .ov .title, .ov .lead, .ov .btns { position: static; }
+  .logo { left: max(5vw, 20px); top: 14px; height: auto; }
+  .logo img { width: 36px; }
+  .logo .nm { margin-left: 8px; }
+  .logo b { font-size: 1.25rem; }
+  .logo small { margin-top: 4px; font-size: .5625rem; }
+  .join-top { left: auto; right: max(5vw, 20px); top: 14px; width: auto; height: 36px; padding: 0 14px; font-size: .875rem; }
+  .eyebrow { font-size: .6875rem; margin-bottom: 6px; }
+  .eyebrow::after { width: 80px; margin-left: 8px; }
+  .title { font-size: clamp(1.75rem, 9svh, 2.5rem); }
+  .lead { margin-top: 4px; font-size: .9375rem; }
+  .btns { margin-top: 14px; gap: 10px; }
+  .btns a, .btns .b-about, .btns .b-join { width: auto; height: 40px; padding: 0 16px; font-size: .9375rem; }
+  .bar { right: 12px; bottom: 12px; gap: 8px; padding: 6px 10px; }
+  .cap { display: none; }
+  .dots i { width: 10px; }
+  .pause { width: 32px; height: 32px; }
+  .more { display: none; }
+}
