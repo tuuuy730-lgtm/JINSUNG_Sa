@@ -649,3 +649,20 @@ dialog.dlg { border-top: 2px solid var(--acc); }
   .f-top { flex-direction: column; align-items: flex-start; }
   .nt-bar button { padding: 10px 12px; font-size: 1rem; }
 }
+
+/* ── v1.61 알림 카드 테두리 문양(시안과 같게): 안쪽 금색 선 + 네 모서리 '계단식 네모 매듭' 4개
+   모서리 네모(위: 연지, 아래: 주황) · 가운데 네모(청·청록 / 보라·청) · 양끝 네모(금색, 여기서 테두리 선이 이어짐) ── */
+.popup::before { inset: 10px; border-radius: 0; border-color: #CFB68A; }
+.pc { width: 23px; height: 23px; }
+.pc-tl, .pc-tr {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23' fill='none' stroke-width='1.5'%3E%3Cpath d='M14.75 .75H23M14.75 .75V7.75H21.75V.75M.75 14.75V23M.75 14.75H7.75V21.75H.75' stroke='%23CFB68A'/%3E%3Crect x='.75' y='.75' width='7' height='7' stroke='%23C94B5B'/%3E%3Cpath d='M7.75 7.75H14.75V14.75' stroke='%233B5BA5'/%3E%3Cpath d='M7.75 7.75V14.75H14.75' stroke='%232E8C9A'/%3E%3C/svg%3E");
+}
+.pc-bl, .pc-br {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23' fill='none' stroke-width='1.5'%3E%3Cpath d='M23 .75H14.75V7.75M.75 23V14.75H7.75' stroke='%23CFB68A'/%3E%3Cpath d='M14.75 7.75H21.75V.75M7.75 14.75V21.75H.75' stroke='%232E8C9A'/%3E%3Crect x='.75' y='.75' width='7' height='7' stroke='%23D9873C'/%3E%3Cpath d='M14.75 7.75V14.75H7.75' stroke='%238A4FA0'/%3E%3Cpath d='M14.75 7.75H7.75V14.75' stroke='%233B5BA5'/%3E%3C/svg%3E");
+}
+.pc-tl { left: 10px; top: 10px; } .pc-tr { right: 10px; top: 10px; }
+.pc-bl { left: 10px; bottom: 10px; } .pc-br { right: 10px; bottom: 10px; }
+.pop-foot { padding-left: 38px; padding-right: 38px; }
+
+/* 로고 '진성사': 시안처럼 획을 덜 두껍게, 글자는 살짝 길쭉하게, 색은 짙은 먹갈색 */
+.logo-nm strong { -webkit-text-stroke: .03em currentColor; color: #3B2A20; letter-spacing: -.02em; display: inline-block; transform: scaleY(1.08); transform-origin: 50% 70%; }
