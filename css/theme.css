@@ -666,3 +666,7 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 
 /* 로고 '진성사': 시안처럼 획을 덜 두껍게, 글자는 살짝 길쭉하게, 색은 짙은 먹갈색 */
 .logo-nm strong { -webkit-text-stroke: .03em currentColor; color: #3B2A20; letter-spacing: -.02em; display: inline-block; transform: scaleY(1.08); transform-origin: 50% 70%; }
+
+/* 알림 카드 윗부분(특별 기도 안내 표시 · 제목 · 한 줄 설명)은 가운데 정렬 */
+.pop-body .pop-badge { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+.pop-body h2, .pop-body > p:not(.pop-badge) { text-align: center; }
