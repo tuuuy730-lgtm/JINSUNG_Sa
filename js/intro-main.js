@@ -11,11 +11,11 @@
 {
   const SCENES = [
     { src: 'images/intro-clean.jpg', name: '본각산 진성사',      o: '62% 52%' }, // 대웅전
-    { src: 'images/hero.jpg',        name: '본각산 진성사 전경', o: '55% 45%' },
-    { src: 'images/iljumun.jpg',     name: '일주문 가는 숲길',   o: '50% 48%' },
+    { src: 'images/사찰_전경_바다_항공.jpg',   name: '본각산 진성사 전경', o: '50% 60%' },
+    { src: 'images/일주문_여름_돌계단.jpg', name: '일주문과 돌계단',    o: '50% 50%' },
     { src: 'images/valley.jpg',      name: '각운샘 계곡',        o: '55% 55%' },
     { src: 'images/daeungjeon.jpg',  name: '대웅전과 삼층 석탑', o: '50% 45%' },
-    { src: 'images/autumn.jpg',      name: '가을, 단풍 든 석탑', o: '62% 50%' },
+    { src: 'images/사찰_가을_바닷가_항공.jpg', name: '가을, 단풍 든 진성사', o: '50% 55%' },
     { src: 'images/lanterns.jpg',    name: '연등 밝힌 밤',       o: '50% 40%' },
     { src: 'images/dasil.jpg',       name: '다실 운수실',        o: '55% 55%' },
   ];
