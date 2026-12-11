@@ -12,10 +12,10 @@
   const SCENES = [
     { src: 'images/intro-clean.jpg', name: '본각산 진성사',      o: '62% 52%' }, // 대웅전
     { src: 'images/사찰_전경_바다_항공.jpg',   name: '본각산 진성사 전경', o: '50% 60%' },
-    { src: 'images/일주문_여름_돌계단.jpg', name: '일주문과 돌계단',    o: '50% 50%' },
+    { src: 'images/사찰_봄_벚꽃.jpg',       name: '벚꽃 핀 봄 진성사',  o: '55% 50%' },
     { src: 'images/valley.jpg',      name: '각운샘 계곡',        o: '55% 55%' },
     { src: 'images/daeungjeon.jpg',  name: '대웅전과 삼층 석탑', o: '50% 45%' },
-    { src: 'images/사찰_가을_바닷가_항공.jpg', name: '가을, 단풍 든 진성사', o: '50% 55%' },
+    { src: 'images/사찰_가을_암벽.jpg',       name: '가을, 단풍 든 진성사', o: '50% 50%' },
     { src: 'images/lanterns.jpg',    name: '연등 밝힌 밤',       o: '50% 40%' },
     { src: 'images/dasil.jpg',       name: '다실 운수실',        o: '55% 55%' },
   ];
@@ -101,6 +101,15 @@
 
   // ── 먹빛 화면 → 로고가 서서히 → 화면이 걷히며 사진 시작 (모바일·태블릿에서만) ──
   // PC(마우스를 쓰는 기기)에서는 먹빛 화면 없이 바로 사진부터 시작
+  // 글씨 층은 글꼴을 다 받은 뒤에 보여 줌 (대신 쓰는 글꼴 → 진짜 글꼴로 바뀌며 글씨 크기가 변해 보이는 것 방지)
+  const ovText = document.querySelector('.ov').textContent.replace(/\s+/g, '');
+  const fontsReady = document.fonts
+    ? Promise.all(['400', '500'].map(w => document.fonts.load(`${w} 1em "Noto Serif KR"`, ovText)))
+    : Promise.resolve();
+  Promise.race([fontsReady, new Promise(r => setTimeout(r, 2500))])
+    .catch(() => {})
+    .then(() => scene.classList.remove('fw'));
+
   const pc = matchMedia('(hover: hover) and (pointer: fine)').matches;
   let seen = false;
   try { seen = sessionStorage.getItem('jinseongsa-intro-seen') === '1'; } catch (e) {}

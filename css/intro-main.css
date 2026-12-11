@@ -94,7 +94,11 @@ body::before {
 
 /* ── 글씨 층 (시안 이미지와 같은 자리) ── */
 .scene > * { --u: calc(100cqw / 1672); }
-.ov { position: absolute; inset: 0; }
+.ov { position: absolute; inset: 0; transition: opacity .8s ease; }
+/* 글꼴(Noto Serif KR)을 다 받기 전에는 글씨를 숨김: 대신 쓰는 글꼴로 먼저 그렸다가 바뀌면
+   글씨가 커졌다 작아지는 것처럼 보이기 때문 (js/intro-main.js가 글꼴 준비 후 fw를 뗌, 늦어도 3초 뒤에는 보임) */
+.scene.fw .ov { opacity: 0; animation: fw-show .8s 3s forwards; }
+@keyframes fw-show { to { opacity: 1; } }
 .ov .t:not(.btns) { text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
 .ov .t { transition: opacity 1.2s ease; }
 /* 처음 들어올 때: 먹빛 화면이 걷히는 동안 왼쪽 아래 글씨도 사진처럼 2초에 걸쳐 서서히 (위에서부터 차례로) */
