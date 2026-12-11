@@ -76,7 +76,7 @@
   if (top) {
     top.innerHTML = `
       <a class="logo" href="home.html" title="홈으로">
-        <img class="logo-mark" src="../images/mark-symbol.png" alt=""><span class="logo-txt"><small class="logo-jong">대한불교조계종</small><span class="logo-nm"><em>본각산</em> <strong>진성사</strong></span></span>
+        <img class="logo-mark" src="../images/mark-symbol.png" alt=""><span class="logo-txt"><small class="logo-jong">대한불교조계종</small><span class="logo-nm"><em>본각산</em> <strong><img class="logo-name" src="../images/logo-name.png" alt="진성사"></strong></span></span>
       </a>
       <nav class="nav" id="nav" aria-label="주 메뉴">
         ${MENU.map(([href, name, subs]) => {
@@ -244,7 +244,7 @@
       <div class="wrap">
         <!-- 위: 왼쪽 로고, 가운데 사찰 안내 / 아래: 바로가기와 저작권 -->
         <div class="f-top">
-          <a class="f-logo" href="home.html"><img src="../images/mark-cream.png" alt=""><span><small>대한불교조계종</small><b><em>본각산</em> 진성사</b></span></a>
+          <a class="f-logo" href="home.html"><img src="../images/mark-cream.png" alt=""><span><small>대한불교조계종</small><b><em>본각산</em> <img class="f-name" src="../images/logo-name-cream.png" alt="진성사"></b></span></a>
           <div class="f-info">
             <p><b>대한불교조계종 본각산 진성사</b></p>
             <p>주소 경상남도 (가상) 본각산길 108 <i>|</i> 종무소 055-000-0000</p>

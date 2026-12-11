@@ -670,3 +670,22 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 /* 알림 카드 윗부분(특별 기도 안내 표시 · 제목 · 한 줄 설명)은 가운데 정렬 */
 .pop-body .pop-badge { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 .pop-body h2, .pop-body > p:not(.pop-badge) { text-align: center; }
+/* '특별 기도 안내' 분홍 표시: 글씨 크기는 그대로, 분홍 바탕 여백만 조금 줄임 */
+.pop-body .pop-badge { padding: 1px 11px 1px 8px; gap: 5px; }
+
+/* ── v1.63 시안에서 그대로 따온 그림 글씨·아이콘 (배경 없는 PNG) ── */
+.logo-nm strong { transform: none; -webkit-text-stroke: 0; }
+.logo-nm .logo-name { display: block; height: 37px; width: auto; }
+.f-logo .f-name { display: inline-block; height: 33px; width: auto; vertical-align: -9px; }
+.quick img { display: block; height: 58px; width: auto; }
+@media (max-width: 47.5em) { .quick img { height: 46px; } }
+/* 헤더 '본각산'을 '진성사' 글씨 높이의 가운데에 맞춤 */
+.logo-nm { display: flex; align-items: center; gap: 8px; }
+
+/* ── v1.63 음력 기도 자동 일정: 홈 일정 칸 색 (순서가 아니라 종류로) · 달력의 음력 1일·15일 표시 ── */
+.mcal li.c1 b { background: #E39E38; }
+.mcal li.c2 b { background: #1B5D6E; }
+.mcal li.c3 b { background: #1A4D2D; }
+.mcal li.c4 b { background: #DD9128; }
+.mcal li.hl b { background: #CC4459; }
+.mcal li span { overflow: hidden; text-overflow: ellipsis; }

@@ -88,3 +88,27 @@
     document.querySelector('.ss-next').addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
   }
 }
+
+// 홈 '주요 법회 및 사찰 일정': 오늘부터 다가오는 일정 5개를 자동으로 보여줌 (음력 기도 날짜는 js/schedule.js 가 계산)
+{
+  const box = document.querySelector('.mcal');
+  const S = window.JinSchedule;
+  if (box && S && S.lunar(new Date())) {
+    const now = new Date();
+    const WD = ['일', '월', '화', '수', '목', '금', '토'];
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const items = [];
+    for (let i = 0; i < 70 && items.length < 5; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      S.on(d).filter(e => e[3] !== 'sunday').forEach(e => { if (items.length < 5) items.push([d, e]); });
+    }
+    const head = box.querySelector('.mcal-head span');
+    if (head) head.textContent = `${now.getFullYear()}년 ${now.getMonth() + 1}월`;
+    box.setAttribute('aria-label', `${now.getMonth() + 1}월 법회·행사`);
+    let c = 0;
+    box.querySelector('ul').innerHTML = items.map(([d, e]) => {
+      const cls = e[2] ? 'hl' : 'c' + (c++ % 4 + 1);
+      return `<li class="${cls}" title="${esc(e[1])}"><b>${d.getMonth() + 1}월 ${S.pad(d.getDate())}일 (${WD[d.getDay()]})</b><span>${esc(e[0])}</span></li>`;
+    }).join('');
+  }
+}
