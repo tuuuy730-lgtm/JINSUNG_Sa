@@ -8,10 +8,11 @@
 //   src  : 사진 파일 경로
 //   name : 화면 아래 오른쪽에 보이는 장면 이름
 //   o    : 카메라가 다가갈 곳 (가로% 세로%) - 사진에서 가장 보여 주고 싶은 부분
+//   p    : (없어도 됨) 사진의 어느 부분을 화면에 맞출지 (가로% 세로%) - '50% 0%'이면 사진 위쪽이 보임
 {
   const SCENES = [
     { src: 'images/intro-clean.jpg', name: '본각산 진성사',      o: '62% 52%' }, // 대웅전
-    { src: 'images/사찰_전경_바다_항공.jpg',   name: '본각산 진성사 전경', o: '50% 60%' },
+    { src: 'images/사찰_전경_바다_항공.jpg',   name: '본각산 진성사 전경', o: '50% 25%', p: '50% 0%' }, // 바다가 많이 보이게 사진 위쪽을 보여 줌
     { src: 'images/사찰_봄_벚꽃.jpg',       name: '벚꽃 핀 봄 진성사',  o: '55% 50%' },
     { src: 'images/valley.jpg',      name: '각운샘 계곡',        o: '55% 55%' },
     { src: 'images/일주문_가을.jpg',       name: '가을 일주문',        o: '50% 50%' },
@@ -42,6 +43,7 @@
     el.style.setProperty('--fade', FADE + 'ms');
     el.style.setProperty('--zoom', ZOOM);
     el.style.setProperty('--o', s.o);
+    if (s.p) el.style.setProperty('--p', s.p);
     // 첫 장 다음부터는 필요할 때 불러옴 (처음 화면이 빨리 뜨도록)
     el.innerHTML = `<img src="${s.src}" alt=""${i ? ' loading="lazy"' : ''}>`;
     stage.appendChild(el);
