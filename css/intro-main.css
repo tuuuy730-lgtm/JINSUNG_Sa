@@ -214,3 +214,9 @@ body::before {
   .pause { width: 32px; height: 32px; }
   .more { display: none; }
 }
+
+/* ── 카메라가 사진 위를 움직이는 장면 (js SCENES의 pan): 확대 대신 사진 아래쪽에서 위쪽으로 천천히 ── */
+.slide.pan img { object-position: var(--pan-from); transform: none; }
+.slide.pan.run img { animation: pan var(--pdur, 8s) cubic-bezier(.45, 0, .55, 1) forwards; }
+@keyframes pan { from { object-position: var(--pan-from); } to { object-position: var(--pan-to); } }
+@media (prefers-reduced-motion: reduce) { .slide.pan.run img, .slide.pan img { animation: none; object-position: var(--pan-to); } }

@@ -9,10 +9,12 @@
 //   name : 화면 아래 오른쪽에 보이는 장면 이름
 //   o    : 카메라가 다가갈 곳 (가로% 세로%) - 사진에서 가장 보여 주고 싶은 부분
 //   p    : (없어도 됨) 사진의 어느 부분을 화면에 맞출지 (가로% 세로%) - '50% 0%'이면 사진 위쪽이 보임
+//   pan  : (없어도 됨) [시작, 끝] 확대 대신 카메라가 사진 위를 천천히 움직임 - ['50% 100%', '50% 30%']이면 사진 아래쪽에서 위쪽으로
+//   stay : (없어도 됨) 이 사진을 보여 주는 시간(밀리초). 없으면 STAY(6초)
 {
   const SCENES = [
     { src: 'images/intro-clean.jpg', name: '본각산 진성사',      o: '62% 52%' }, // 대웅전
-    { src: 'images/사찰_전경_바다_항공.jpg',   name: '본각산 진성사 전경', o: '50% 25%', p: '50% 0%' }, // 바다가 많이 보이게 사진 위쪽을 보여 줌
+    { src: 'images/사찰_전경_바다_항공.jpg',   name: '본각산 진성사 전경', o: '50% 50%', pan: ['50% 100%', '50% 30%'], stay: 8000 }, // 아래(사찰)에서 위(바다가 반쯤 보이는 곳)로 8초 동안 천천히 올라감
     { src: 'images/사찰_봄_벚꽃.jpg',       name: '벚꽃 핀 봄 진성사',  o: '55% 50%' },
     { src: 'images/valley.jpg',      name: '각운샘 계곡',        o: '55% 55%' },
     { src: 'images/일주문_가을.jpg',       name: '가을 일주문',        o: '50% 50%' },
@@ -44,6 +46,12 @@
     el.style.setProperty('--zoom', ZOOM);
     el.style.setProperty('--o', s.o);
     if (s.p) el.style.setProperty('--p', s.p);
+    if (s.pan) {
+      el.classList.add('pan');
+      el.style.setProperty('--pan-from', s.pan[0]);
+      el.style.setProperty('--pan-to', s.pan[1]);
+      el.style.setProperty('--pdur', (s.stay || STAY) + 'ms'); // 다음 사진이 겹쳐 들어오기 시작할 때 딱 멈춤
+    }
     // 첫 장 다음부터는 필요할 때 불러옴 (처음 화면이 빨리 뜨도록)
     el.innerHTML = `<img src="${s.src}" alt=""${i ? ' loading="lazy"' : ''}>`;
     stage.appendChild(el);
@@ -71,14 +79,16 @@
     if (next.loading === 'lazy') next.loading = 'eager';
   }
 
+  // 사진마다 보여 주는 시간이 다를 수 있으므로(stay) 한 장씩 다음 시간을 잡음
   function play() {
-    clearInterval(timer);
-    timer = setInterval(() => show(now + 1), STAY);
+    clearTimeout(timer);
+    const next = () => { timer = setTimeout(() => { show(now + 1); next(); }, SCENES[now].stay || STAY); };
+    next();
     pauseBtn.textContent = '❚❚';
     pauseBtn.setAttribute('aria-label', '장면 멈춤');
   }
   function stop() {
-    clearInterval(timer);
+    clearTimeout(timer);
     timer = null;
     pauseBtn.textContent = '▶';
     pauseBtn.setAttribute('aria-label', '장면 재생');
