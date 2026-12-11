@@ -1,88 +1,73 @@
 // 진성사 모든 페이지 공통: 맨 위 알림 띠, 상단 메뉴(펼침 메뉴), 하단 정보, 맨 위로 버튼, 페이지 안 탭 표시
 // 메뉴를 바꾸고 싶으면 아래 MENU 목록만 고치면 모든 페이지에 함께 적용된다.
 {
-  // [주소, 메뉴 이름, [마우스를 올리면 나오는 하위 목록: [주소#구역, 이름], ...], 이 메뉴에 속한 페이지들(지금 메뉴 표시용)]
-  // V2 시안의 메뉴 여섯 개 (시안의 '산사 카페 & 찻집'은 뺌). 사찰 소식은 '진성사 이야기' 아래, 불사는 '기도·참여' 아래에 묶음
+  // [주소, 메뉴 이름, [마우스를 올리면 나오는 하위 목록: [#구역, 이름], ...]]
   const MENU = [
-    ['about.html',  '진성사 이야기', [
-      ['about.html#greet', '주지스님 인사말'], ['about.html#story', '창건 설화'], ['about.html#history', '역사'],
-      ['about.html#name', '이름의 뜻'], ['about.html#layout', '가람 배치'], ['about.html#way', '찾아오시는 길'], ['news.html', '진성사 소식']], ['about.html', 'news.html']],
-    ['tour.html',   '사찰 둘러보기', [
-      ['tour.html#main', '주요 전각'], ['tour.html#halls', '전각 안내'], ['tour.html#treasure', '성보·문화유산'], ['tour.html#gallery', '사진 모음']], ['tour.html']],
+    ['about.html',  '사찰 소개', [
+      ['greet', '주지스님 인사말'], ['story', '창건 설화'], ['history', '역사'],
+      ['name', '이름의 뜻'], ['layout', '가람 배치'], ['way', '찾아오시는 길']]],
+    ['tour.html',   '둘러보기', [
+      ['main', '주요 전각'], ['halls', '전각 안내'], ['treasure', '성보·문화유산'], ['gallery', '사진 모음']]],
     ['events.html', '법회·행사', [
-      ['events.html#month', '이달의 일정'], ['events.html#regular', '정기 법회'], ['events.html#yearly', '연중 행사'], ['events.html#yebul', '예불 안내']], ['events.html']],
-    ['stay.html',   '템플스테이', [
-      ['stay.html#program', '프로그램 안내'], ['stay.html#plan', '일정표'], ['stay.html#guide', '신청·준비물'], ['stay.html#meditate', '명상 안내'], ['stay.html#manners', '사찰 예절']], ['stay.html']],
-    ['pray.html',   '기도·참여', [
-      ['pray.html#prayer', '기도 안내'], ['pray.html#apply', '접수 방법'], ['pray.html#lantern', '소원 연등'], ['bulsa.html', '불사 안내'], ['bulsa.html#apply', '불사 접수']], ['pray.html', 'bulsa.html']],
+      ['month', '이달의 일정'], ['regular', '정기 법회'], ['yearly', '연중 행사'], ['yebul', '예불 안내']]],
+    ['news.html',   '사찰 소식', [
+      ['all', '전체 소식'], ['notice', '공지'], ['event', '행사'], ['news', '사찰 소식']]],
+    ['stay.html',   '산사 체험', [
+      ['program', '템플스테이'], ['plan', '일정표'], ['guide', '신청·준비물'], ['meditate', '명상 안내'], ['manners', '사찰 예절']]],
     ['vr.html',     '가상 사찰', [
-      ['vr.html#intro', '소개'], ['vr.html#do', '할 수 있는 것'], ['vr.html#how', '조작 방법'], ['vr.html#status', '준비 상황']], ['vr.html']],
+      ['intro', '소개'], ['do', '할 수 있는 것'], ['how', '조작 방법'], ['status', '준비 상황']]],
+    ['pray.html',   '기도·참여', [
+      ['prayer', '기도 안내'], ['apply', '접수 방법'], ['lantern', '소원 연등']]],
+    ['bulsa.html',  '불사', [
+      ['intro', '불사 안내'], ['giwa', '기와불사'], ['gwaneum', '금동관음불'], ['apply', '불사 접수']]],
   ];
   window.JS_MENU = MENU;   // 검색 페이지(js/search.js)가 페이지 목록으로 씀
   // 펼침 메뉴 왼쪽 소개 글과 오른쪽 사진 (MENU와 같은 순서)
-  const PANEL = [
-    ['본래의 나를 찾는 절', '각운 스님의 물음에서 시작된<br>천 년의 이야기와 소식', 'autumn.jpg'],
-    ['산길 따라 만나는 전각', '각운샘에서 산신각까지<br>오르는 순서대로 둘러봅니다', 'daeungjeon.jpg'],
-    ['함께 올리는 법회', '정기 법회와 연중 행사,<br>하루 세 번의 예불 시간', 'lanterns.jpg'],
-    ['하룻밤, 산사에 머물다', '템플스테이와 숲길 명상으로<br>나에게 묻는 시간', 'valley.jpg'],
-    ['마음을 모아 올리는 기도', '가족의 평안을 비는 기도와 연등,<br>함께 가꾸는 불사', 'lanterns.jpg'],
-    ['화면으로 오르는 진성사', '산에 오르기 어려운 분을 위한<br>3D 가상 사찰', 'iljumun.jpg'],
-  ];
-  // 맨 위 알림 띠에 돌아가며 보이는 글 [주소, 날짜(휴대폰에서는 붉은 표), 내용]
+  const PANEL = {
+    'about.html':  ['본래의 나를 찾는 절', '각운 스님의 물음에서 시작된<br>천 년의 이야기를 소개합니다', 'autumn.jpg'],
+    'tour.html':   ['산길 따라 만나는 전각', '각운샘에서 산신각까지<br>오르는 순서대로 둘러봅니다', 'daeungjeon.jpg'],
+    'events.html': ['함께 올리는 법회', '정기 법회와 연중 행사,<br>하루 세 번의 예불 시간', 'lanterns.jpg'],
+    'news.html':   ['진성사의 오늘', '공지와 행사, 절 안팎의 소식을<br>여러분과 함께 나눕니다', 'valley.jpg'],
+    'stay.html':   ['하룻밤, 산사에 머물다', '템플스테이와 숲길 명상으로<br>나에게 묻는 시간', 'dasil.jpg'],
+    'vr.html':     ['화면으로 오르는 진성사', '산에 오르기 어려운 분을 위한<br>3D 가상 사찰', 'iljumun.jpg'],
+    'pray.html':   ['마음을 모아 올리는 기도', '가족의 평안을 비는 기도와<br>소원을 담은 연등', 'lanterns.jpg'],
+    'bulsa.html':  ['천 년의 절을 함께 가꾸다', '기와 한 장, 관음보살 한 분에<br>정성을 보태는 불사 접수', 'daeungjeon.jpg'],
+  };
+  // 맨 위 알림 띠에 돌아가며 보이는 글
   const NOTICES = [
-    ['events.html', '12월 16일(수)', '약사재일 기도 · 오전 10시 대웅전'],
-    ['news.html#notice', '12월 22일(화)', '동지 기도와 팥죽 나눔 · 봉사자를 모십니다'],
-    ['news.html#event', '12월 31일(목)', '제야의 종 108번 타종 · 밤 11시 30분'],
-    ['news.html#notice', '겨울철', '계곡길 결빙 구간이 있습니다 · 등산화를 신고 오세요'],
+    ['events.html', '12월 16일(수) 약사재일 기도 · 오전 10시 대웅전'],
+    ['news.html#notice', '12월 22일(화) 동지 기도와 팥죽 나눔 · 봉사자를 모십니다'],
+    ['news.html#event', '12월 31일(목) 제야의 종 108번 타종 · 밤 11시 30분'],
+    ['news.html#notice', '겨울철 계곡길 결빙 구간이 있습니다 · 등산화를 신고 오세요'],
   ];
-  const TEL = '055-000-0000';
-  const telHref = 'tel:' + TEL.replace(/-/g, '');
   const here = decodeURIComponent(location.pathname.split('/').pop() || 'home.html');
 
-  // ── 큰글씨 보기: 누르면 사이트 전체 글자가 커짐 (다음에 와도 그대로 유지) ──
-  const BIG = 'jinseongsa-big-text';
-  const setBig = on => {
-    document.documentElement.classList.toggle('big', on);
-    document.querySelectorAll('.js-big').forEach(b => b.setAttribute('aria-pressed', on));
-    try { localStorage.setItem(BIG, on ? '1' : ''); } catch (e) {}
-  };
-  try { if (localStorage.getItem(BIG)) document.documentElement.classList.add('big'); } catch (e) {}
-  document.addEventListener('click', e => {
-    const b = e.target.closest('.js-big');
-    if (b) setBig(!document.documentElement.classList.contains('big'));
-  });
-
-  // ── 맨 위 알림 띠 (PC: 헤더 위 / 휴대폰: 헤더 아래 한 줄) ──
+  // ── 맨 위 알림 띠 (헤더 위, 스크롤하면 함께 올라감) ──
   const top = document.querySelector('header.top');
   if (top) {
-    const list = NOTICES.map(([h, d, t], i) => `<a href="${h}"${i ? '' : ' class="on"'}><b class="tk-d">${d}</b> ${t}</a>`).join('');
     const util = document.createElement('div');
     util.className = 'util';
     util.innerHTML = `
       <div class="util-in">
         <div class="ticker" aria-live="off">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-          <div class="tk-list">${list}</div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9c1 1 1 5 0 6M19 7c2 2 2 8 0 10"/></svg>
+          <div class="tk-list">${NOTICES.map(([h, t], i) => `<a href="${h}"${i ? '' : ' class="on"'}>${t}</a>`).join('')}</div>
         </div>
         <nav class="util-links" aria-label="바로가기">
-          <button type="button" class="u-big js-big" aria-pressed="false">큰글씨 보기 <span class="u-big-ic" aria-hidden="true">A+ <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></span></button>
-          <a class="u-way" href="about.html#way">오시는 길</a>
-          <a class="u-pray" href="pray.html#prayer">기도·불사 접수</a>
-          <a class="u-tel" href="${telHref}">전화 문의: ${TEL}</a>
+          <a href="../index.html">처음 화면</a>
+          <a href="about.html#way">오시는 길</a>
+          <a class="u-pray" href="pray.html#prayer">기도 접수</a>
+          <a class="u-vr" href="vr.html">가상 사찰</a>
         </nav>
       </div>`;
     top.before(util);
-    const mnote = document.createElement('div');   // 휴대폰용 알림 줄 (헤더 바로 아래)
-    mnote.className = 'm-notice';
-    mnote.innerHTML = `<div class="tk-list">${list}</div>`;
-    top.after(mnote);
-    const lists = [util, mnote].map(el => el.querySelectorAll('.tk-list a'));
+    const items = util.querySelectorAll('.tk-list a');
     let cur = 0;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setInterval(() => {
-        lists.forEach(items => items[cur].classList.remove('on'));
-        cur = (cur + 1) % NOTICES.length;
-        lists.forEach(items => items[cur].classList.add('on'));
+        items[cur].classList.remove('on');
+        cur = (cur + 1) % items.length;
+        items[cur].classList.add('on');
       }, 4000);
     }
   }
@@ -90,46 +75,35 @@
   // ── 상단 메뉴 ──
   if (top) {
     top.innerHTML = `
-      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
-        <span class="bg-lines" aria-hidden="true"><span></span><span></span><span></span></span><span class="bg-t">메뉴</span>
-      </button>
       <a class="logo" href="home.html" title="홈으로">
-        <img class="logo-mark" src="../images/mark-symbol.png" alt=""><span class="logo-txt"><small>대한불교조계종</small><strong><span class="lt-mt">본각산</span> 진성사</strong></span>
+        <img class="logo-mark" src="../images/mark-symbol.png" alt=""><span class="logo-txt"><img class="logo-name" src="../images/title-jinseongsa-ink.png" alt="진성사"><small>本覺山 眞性寺</small></span>
       </a>
       <nav class="nav" id="nav" aria-label="주 메뉴">
-        ${MENU.map(([href, name, subs, pages], n) => {
-          const [title, desc, img] = PANEL[n];
+        ${MENU.map(([href, name, subs]) => {
+          const [title, desc, img] = PANEL[href];
           return `
           <div class="mi">
-            <a href="${href}"${pages.includes(here) ? ' aria-current="page"' : ''}>${name}</a>
+            <a href="${href}"${href === 'vr.html' ? ' class="vr"' : ''}${href === here ? ' aria-current="page"' : ''}>${name}</a>
             <div class="mega">
               <div class="sub-in">
                 <div class="sub-intro"><strong>${name}</strong><p>${desc}</p></div>
-                <div class="sub-list"><b>${title}</b>${subs.map(([link, label]) => `<a href="${link}">${label}</a>`).join("")}</div>
+                <div class="sub-list"><b>${title}</b>${subs.map(([id, label]) => `<a href="${href}#${id}">${label}</a>`).join('')}</div>
                 <a class="sub-pic" href="${href}" tabindex="-1"><img src="../images/${img}" alt="" loading="lazy"><span>${name} 바로가기</span></a>
               </div>
             </div>
           </div>`;
         }).join('')}
       </nav>
-      <a class="h-call" href="${telHref}">종무소 전화: ${TEL}</a>
-      <a class="hsearch" href="search.html" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></a>
-      <div class="m-acts">
-        <a class="m-tel" href="${telHref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2L21 15v2.4c0 1-.9 1.9-1.9 1.8C10.6 18.6 5.4 13.4 4.8 4.9 4.7 4.2 5.4 3.6 6.6 3.5z"/></svg>전화상담</a>
-        <button type="button" class="m-big js-big" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>큰글씨</button>
-      </div>`;
-    document.querySelectorAll('.js-big').forEach(b => b.setAttribute('aria-pressed', document.documentElement.classList.contains('big')));
+      <form class="hsearch" action="search.html" role="search">
+        <input type="search" name="q" placeholder="검색어를 입력하세요" aria-label="사이트 검색어" autocomplete="off">
+        <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
+      </form>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>`;
 
-    // 메뉴 페이지: 첫머리에 '홈 › 메뉴 이름' 위치 표시
-    const ph = document.querySelector('.phero');
-    const curMenu = MENU.find(m => m[3].includes(here));
-    if (ph && curMenu) {
-      const bc = document.createElement('nav');
-      bc.className = 'bc';
-      bc.setAttribute('aria-label', '현재 위치');
-      bc.innerHTML = `<a href="home.html">홈</a><span aria-hidden="true">›</span><a href="${here}" aria-current="page">${curMenu[1]}</a>`;
-      ph.prepend(bc);
-    }
+    const qNow = new URLSearchParams(location.search).get('q');
+    if (here === 'search.html' && qNow) top.querySelector('.hsearch input').value = qNow;   // 검색 결과 화면에서는 검색어를 그대로 보여 줌
     const burger = top.querySelector('#burger');
     const nav = top.querySelector('#nav');
     const setOpen = open => {
@@ -265,30 +239,23 @@
   // ── 하단 정보 ──
   const foot = document.querySelector('footer.foot');
   if (foot) {
-    // 위: 왼쪽 로고 · 오른쪽 사찰 이름·주소와 연락처 줄 / 아래(가는 선 밑): 바로가기 링크 · 저작권
     foot.innerHTML = `
       <div class="wrap">
-        <div class="ft-top">
-          <a class="ft-logo" href="home.html"><img src="../images/mark-cream.png" alt=""><span><small>대한불교조계종</small><strong><span class="lt-mt">본각산</span> 진성사</strong></span></a>
-          <div class="ft-info">
-            <p><b class="ft-name">대한불교조계종 진성사</b><span>경상남도 (가상) 본각산길 108</span></p>
-            <p><span><b>전화</b> <a href="${telHref}">${TEL}</a></span><span><b>팩스</b> 055-000-0001</span><span><b>산문 개방</b> 06:00 ~ 18:00</span><span><b>종무소</b> 09:00 ~ 17:00</span></p>
-            <p><span><b>버스편</b> 시외버스터미널 → '본각산 입구'행 군내버스 (하루 6회, 약 40분)</span></p>
+        <!-- 왼쪽 로고 묶음(빈 공간의 가운데), 오른쪽 안내 정보 (하단 메뉴 줄은 헤더 메뉴와 같아서 뺌) -->
+        <div class="foot-grid">
+          <p class="foot-brand"><img src="../images/mark-cream.png" alt=""><span class="fb-txt"><span class="fb-han">本覺山</span><strong>진성사</strong><span>JINSUNGSA</span></span></p>
+          <div class="foot-info">
+            <dl>
+              <div><dt>주소</dt><dd>경상남도 (가상) 본각산길 108</dd></div>
+              <div><dt>종무소 전화</dt><dd>055-000-0000</dd></div>
+              <div><dt>산문 개방</dt><dd>06:00–18:00</dd></div>
+              <div><dt>종무소 운영</dt><dd>09:00–17:00</dd></div>
+            </dl>
+            <p class="foot-note">이 사이트의 사찰, 이야기, 일정, 연락처는 모두 가상으로 만든 시안입니다.<br>Copyright ⓒ Jinsungsa Temple. All rights reserved.</p>
           </div>
-        </div>
-        <div class="ft-bottom">
-          <nav class="ft-links" aria-label="하단 바로가기"><a href="about.html#way">오시는 길</a><a href="pray.html#prayer">기도 접수</a><a href="bulsa.html">불사 안내</a><a href="search.html">사이트 검색</a></nav>
-          <p class="ft-copy">Copyright ⓒ 2025–2026 Jinsungsa. All rights reserved.<small>이 사이트의 사찰, 이야기, 일정, 연락처는 모두 가상으로 만든 시안입니다.</small></p>
         </div>
       </div>`;
   }
-
-  // ── 휴대폰: 화면 맨 아래에 붙어 있는 '종무소 바로 전화하기' 단추 ──
-  const callbar = document.createElement('a');
-  callbar.className = 'callbar';
-  callbar.href = telHref;
-  callbar.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2L21 15v2.4c0 1-.9 1.9-1.9 1.8C10.6 18.6 5.4 13.4 4.8 4.9 4.7 4.2 5.4 3.6 6.6 3.5z"/></svg>종무소 바로 전화하기 (${TEL})`;
-  document.body.appendChild(callbar);
 
   // ── 맨 위로 버튼 ──
   const totop = document.createElement('a');

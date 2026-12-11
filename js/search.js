@@ -4,9 +4,7 @@
 // 컴퓨터에서 파일을 바로 열어(file://) 페이지를 불러올 수 없을 때는 메뉴 이름에서만 찾는다.
 {
   const MENU = window.JS_MENU || [];
-  // 메뉴에 속한 페이지를 한 번씩만 (한 메뉴에 여러 페이지가 묶여 있음)
-  const PAGES = [['home.html', '홈']];
-  MENU.forEach(([, name, , pages]) => pages.forEach(p => { if (!PAGES.some(([h]) => h === p)) PAGES.push([p, name]); }));
+  const PAGES = [['home.html', '홈'], ...MENU.map(([href, name]) => [href, name])];
   const q = (new URLSearchParams(location.search).get('q') || '').trim();
   const input = document.getElementById('sr-q');
   const count = document.getElementById('sr-count');
@@ -41,7 +39,7 @@
     const out = [];
     MENU.forEach(([href, name, subs]) => {
       if (hit(name)) out.push({ href, page: name, title: name, text: '' });
-      subs.forEach(([link, label]) => { if (hit(label)) out.push({ href: link, page: name, title: label, text: '' }); });
+      subs.forEach(([id, label]) => { if (hit(label)) out.push({ href: `${href}#${id}`, page: name, title: label, text: '' }); });
     });
     return out;
   };
