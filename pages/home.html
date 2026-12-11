@@ -11,27 +11,29 @@
 <link rel="stylesheet" href="../css/main.css">
 <link rel="stylesheet" href="../css/type.css">
 <link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/v2.css">
 </head>
 <body>
 
 <!-- 맨 위 알림 띠와 상단 메뉴: js/common.js가 채움 -->
 <header class="top"></header>
 
-<!-- ── 첫 줄: 알림 배너(넘겨 보기) + 이달의 법회·행사 ── -->
+<!-- ── 첫 화면 (V2 시안): 왼쪽 큰 사진(넘겨 보기) 위 특별 기도 안내 카드 + 오른쪽 이달 일정, 아래 바로가기 여섯 칸
+     휴대폰: 사진 → 기도 안내 카드 → 바로가기(두 줄) → 이달 일정 순서 ── -->
 <section class="mtop">
-  <div class="wrap mtop-grid">
+  <div class="mtop-grid">
     <div class="slider" id="slider" aria-roledescription="carousel" aria-label="진성사 알림">
-      <a class="slide on" href="events.html#yearly">
+      <a class="slide on" href="vr.html">
+        <img src="../images/iljumun.jpg" alt="">
+        <div class="cap"><h2>마음이 쉬어가는 곳, 진성사</h2><p>따뜻한 차 한 잔처럼 편안한 산사,<br>누구나 반갑게 맞이합니다</p><em class="go-vr">3D 가상 사찰 구경하기</em></div>
+      </a>
+      <a class="slide" href="events.html#yearly">
         <img src="../images/lanterns.jpg" alt="">
         <div class="cap"><span class="k">12월 22일 · 동지</span><h2>동지 기도와 팥죽 나눔</h2><p>긴 밤이 지나면 해가 다시 길어집니다. 한 해의 묵은 마음을 내려놓는 기도에 함께하세요.</p><em>자세히 보기</em></div>
       </a>
       <a class="slide" href="stay.html">
         <img src="../images/dasil.jpg" alt="">
         <div class="cap"><span class="k">겨울 템플스테이</span><h2>하룻밤, 산사에 머물다</h2><p>2027년 1~3월 체험형·휴식형 템플스테이 예약을 받고 있습니다.</p><em>자세히 보기</em></div>
-      </a>
-      <a class="slide" href="vr.html">
-        <img src="../images/iljumun.jpg" alt="">
-        <div class="cap"><span class="k">준비 중</span><h2>화면으로 오르는 진성사</h2><p>산에 오르기 어려운 분도 일주문부터 대웅전까지 걸어 볼 수 있는 3D 가상 사찰을 만들고 있습니다.</p><em>미리 보기</em></div>
       </a>
       <a class="slide" href="about.html#story">
         <img src="../images/autumn.jpg" alt="">
@@ -44,32 +46,45 @@
       </div>
     </div>
 
-    <aside class="mcal" aria-label="12월 법회·행사">
-      <div class="mcal-head"><span>2026</span><strong>12월 법회·행사</strong></div>
+    <!-- 특별 기도 안내 (PC: 사진 왼쪽에 얹힌 카드 / 휴대폰: 사진 아래) -->
+    <article class="pcard" aria-labelledby="pcTitle">
+      <span class="pc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg>특별 기도 안내</span>
+      <h2 id="pcTitle">동지(冬至) 기도 <span class="pc-l2">입재 안내</span></h2>
+      <p class="pc-sub">새해 맞이 팥죽 나눔과 따뜻한 기도</p>
       <ul>
-        <li><b>12.09(수)</b><span>초하루 법회</span></li>
-        <li><b>12.16(수)</b><span>약사재일 기도</span></li>
-        <li class="hl"><b>12.22(화)</b><span>동지 기도 · 팥죽 나눔</span></li>
-        <li><b>12.23(수)</b><span>보름 법회</span></li>
-        <li><b>12.31(목)</b><span>제야의 종 타종</span></li>
+        <li><b>일시:</b> 2026년 12월 22일(화) 오전 10시</li>
+        <li><b>장소:</b> 대웅전 · 앞마당 (팥죽 나눔)</li>
+        <li><b>접수 및 문의:</b> 종무소 055-000-0000</li>
+      </ul>
+      <a class="pc-go" href="events.html#yearly">자세히 보기 →</a>
+    </article>
+
+    <aside class="mcal" aria-label="12월 주요 법회 및 사찰 일정">
+      <div class="mcal-head"><span>2026년 12월</span><strong>주요 법회 및 사찰 일정</strong></div>
+      <ul>
+        <li class="c1"><b>12월 09일 (수)</b><span>초하루 법회</span></li>
+        <li class="c2"><b>12월 16일 (수)</b><span>약사재일 기도</span></li>
+        <li class="c3"><b>12월 22일 (화)</b><span>동지 기도 · 팥죽 나눔</span></li>
+        <li class="c4"><b>12월 23일 (수)</b><span>보름 법회</span></li>
+        <li class="c5"><b>12월 31일 (목)</b><span>제야의 종 타종</span></li>
       </ul>
       <div class="mcal-yebul">
-        <span>새벽 예불 <b>04:00</b></span><span>사시 예불 <b>10:00</b></span><span>저녁 예불 <b>18:00</b></span>
+        <span>새벽 예불<b>04:00</b></span><span>사시 예불<b>10:00</b></span><span>저녁 예불<b>18:00</b></span>
       </div>
-      <a class="mcal-more" href="events.html">전체 일정 보기 +</a>
+      <a class="mcal-more" href="events.html">전체 일정 크게 보기 +</a>
     </aside>
+
+    <!-- 바로가기 여섯 칸 (칸마다 색이 다름) -->
+    <nav class="quick" aria-label="바로가기">
+      <a class="q1" href="about.html#way"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M5 42c5-3 10-3 14 0M29 42c5-3 10-3 14 0"/><path class="f" d="M24 42S11 30 11 19a13 13 0 0 1 26 0c0 11-13 23-13 23z"/><circle class="w" cx="24" cy="19" r="5"/></svg>오시는 길 / 버스</a>
+      <a class="q2" href="events.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="w" x="7" y="10" width="34" height="31" rx="3"/><path class="f" d="M7 13a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3v6H7z"/><path class="s" d="M15 6v8M33 6v8"/><path class="d" d="M13 26h4M22 26h4M31 26h4M13 33h4M22 33h4M31 33h4"/></svg>법회 및 기도 일정</a>
+      <a class="q3" href="pray.html#prayer"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f2" d="M24 32c-3-7-10-10-17-9 1 7 9 11 17 9zM24 32c3-7 10-10 17-9-1 7-9 11-17 9z"/><path class="f" d="M24 8c6 6 6 15 0 24-6-9-6-18 0-24z"/><path class="s" d="M10 38c8 4 20 4 28 0"/></svg>기도 및 불사 접수</a>
+      <a class="q4" href="pray.html#lantern"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M24 3v7M24 39v6"/><ellipse class="f" cx="24" cy="22" rx="13" ry="12"/><path class="d" d="M24 10v24M16 13c-3 6-3 12 0 18M32 13c3 6 3 12 0 18"/><path class="f2" d="M19 34h10l-2 5h-6z"/></svg>소원 연등 달기</a>
+      <a class="q5" href="stay.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="w" x="10" y="21" width="28" height="19"/><path class="f" d="M3 21c6-1 13-8 21-13 8 5 15 12 21 13-3 2-6 2-8 2H11c-2 0-5 0-8-2z"/><path class="s" d="M18 40V29h12v11M5 40h38"/></svg>템플스테이 / 쉼터</a>
+      <a class="q6" href="vr.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="w" x="13" y="19" width="22" height="14"/><path class="f" d="M7 19c5-1 11-6 17-10 6 4 12 9 17 10-2 1-4 2-6 2H13c-2 0-4-1-6-2z"/><path class="s" d="M21 33v-7h6v7"/><path class="d" d="M6 36c4 6 32 6 36 0M38 32l4 4-5 2"/></svg>3D 가상 사찰</a>
+    </nav>
   </div>
 </section>
-
-<!-- ── 바로가기 ── -->
-<nav class="quick" aria-label="바로가기">
-  <a href="about.html#way"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>오시는 길</a>
-  <a href="events.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>법회 일정</a>
-  <a href="pray.html#prayer"><svg viewBox="0 0 24 24"><path d="M10 3c1 2-1 3 0 5M14 4c1 2-1 3 0 5"/><path d="M5 13h14l-2 8H7z"/><path d="M12 9v4"/></svg>기도 접수</a>
-  <a href="pray.html#lantern"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M6 12c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5z"/><path d="M10 17h4l-1 3h-2z"/></svg>소원 연등</a>
-  <a href="stay.html"><svg viewBox="0 0 24 24"><path d="M2 10 Q12 2 22 10"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>템플스테이</a>
-  <a href="vr.html"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>가상 사찰</a>
-</nav>
 
 <!-- ── 게시판 세 칸: 공지 / 행사 소식 / 사진으로 보는 진성사 ── -->
 <section class="band boards" id="news">
@@ -183,37 +198,6 @@
     </div>
   </div>
 </section>
-
-<!-- ── 오른쪽 빠른 메뉴 (PC 넓은 화면) ── -->
-<aside class="side-quick" id="sideQuick" aria-label="빠른 메뉴">
-  <button type="button" class="sq-toggle" aria-expanded="true" aria-label="빠른 메뉴 접기"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  <div class="sq-body">
-  <a href="events.html" class="sq1"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>법회·행사</a>
-  <a href="pray.html#prayer" class="sq2"><svg viewBox="0 0 24 24"><path d="M10 3c1 2-1 3 0 5M14 4c1 2-1 3 0 5"/><path d="M5 13h14l-2 8H7z"/><path d="M12 9v4"/></svg>기도·불사</a>
-  <a href="stay.html" class="sq3"><svg viewBox="0 0 24 24"><path d="M2 10 Q12 2 22 10"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>템플스테이</a>
-  <a href="tour.html" class="sq4"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V11M19 20V11M3 11l9-6 9 6"/><path d="M10 20v-5h4v5"/></svg>둘러보기</a>
-  <a href="about.html#way" class="sq5"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>오시는 길</a>
-  </div>
-</aside>
-
-<!-- ── 알림 팝업 (오늘 하루 보지 않기) ── -->
-<div class="popup" id="popup" role="dialog" aria-modal="false" aria-labelledby="popTitle" hidden>
-  <div class="pop-body">
-    <p class="pop-han" aria-hidden="true">冬至</p>
-    <h2 id="popTitle">동지 기도 입재 안내</h2>
-    <p>긴 밤이 다하면 해가 다시 길어집니다.<br>묵은 마음을 내려놓고 새해를 맞는 동지 기도에 함께하세요.</p>
-    <dl>
-      <dt>일시</dt><dd>2026년 12월 22일(화) 오전 10시</dd>
-      <dt>장소</dt><dd>대웅전 · 앞마당 팥죽 나눔</dd>
-      <dt>접수</dt><dd>종무소 055-000-0000</dd>
-    </dl>
-    <a class="pop-go" href="events.html#yearly">자세히 보기</a>
-  </div>
-  <div class="pop-foot">
-    <label><input type="checkbox" id="popToday"> 오늘 하루 보지 않기</label>
-    <button type="button" id="popClose">닫기 ✕</button>
-  </div>
-</div>
 
 <!-- 하단 정보와 맨 위로 버튼: js/common.js가 채움 -->
 <footer class="band foot"></footer>

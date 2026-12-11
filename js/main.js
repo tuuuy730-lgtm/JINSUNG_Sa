@@ -1,4 +1,4 @@
-// 진성사 홈 화면 전용: 알림 배너 넘기기, 오른쪽 빠른 메뉴 접기, 알림 팝업
+// 진성사 홈 화면 전용: 알림 배너 넘기기
 {
   // ── 알림 배너: 5초마다 다음 장, 점·화살표로 직접 넘기기 ──
   const slider = document.getElementById('slider');
@@ -35,30 +35,5 @@
     go(0);
     restart();
   }
-
-  // ── 오른쪽 빠른 메뉴 접기/펴기 ──
-  const sq = document.getElementById('sideQuick');
-  if (sq) {
-    const t = sq.querySelector('.sq-toggle');
-    t.addEventListener('click', () => {
-      const fold = sq.classList.toggle('fold');
-      t.setAttribute('aria-expanded', !fold);
-      t.setAttribute('aria-label', fold ? '빠른 메뉴 펴기' : '빠른 메뉴 접기');
-    });
-  }
-
-  // ── 알림 팝업: '오늘 하루 보지 않기'를 고르면 24시간 동안 안 보임 ──
-  const pop = document.getElementById('popup');
-  if (pop) {
-    const KEY = 'jinseongsa-popup-hide-until';
-    let until = 0;
-    try { until = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
-    if (Date.now() > until) pop.hidden = false;
-    document.getElementById('popClose').addEventListener('click', () => {
-      if (document.getElementById('popToday').checked) {
-        try { localStorage.setItem(KEY, Date.now() + 24 * 60 * 60 * 1000); } catch (e) {}
-      }
-      pop.hidden = true;
-    });
-  }
+  // V2: 오른쪽 빠른 메뉴와 떠 있는 알림 팝업은 없앰 (특별 기도 안내는 첫 화면 사진 위 카드로, 바로가기는 사진 아래 여섯 칸으로)
 }
