@@ -689,3 +689,11 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .mcal li.c4 b { background: #DD9128; }
 .mcal li.hl b { background: #CC4459; }
 .mcal li span { overflow: hidden; text-overflow: ellipsis; }
+
+/* ── v1.64 홈 일정 칸: 6줄(제야의 종 포함), 예불 시간은 목록과 단추 사이 여백의 가운데 ── */
+.mcal { display: flex; flex-direction: column; }
+.mcal ul { flex: none; }
+.mcal li { padding: 5px 0; }
+.mcal-head { padding-bottom: 10px; margin-bottom: 4px; }
+.mcal-yebul { margin: auto 0; padding: 12px 0; }
+.mcal-more { margin-top: 0; }
