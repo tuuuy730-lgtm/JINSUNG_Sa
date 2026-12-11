@@ -14,7 +14,7 @@
     { src: 'images/사찰_전경_바다_항공.jpg',   name: '본각산 진성사 전경', o: '50% 60%' },
     { src: 'images/사찰_봄_벚꽃.jpg',       name: '벚꽃 핀 봄 진성사',  o: '55% 50%' },
     { src: 'images/valley.jpg',      name: '각운샘 계곡',        o: '55% 55%' },
-    { src: 'images/daeungjeon.jpg',  name: '대웅전과 삼층 석탑', o: '50% 45%' },
+    { src: 'images/일주문_가을.jpg',       name: '가을 일주문',        o: '50% 50%' },
     { src: 'images/사찰_가을_암벽.jpg',       name: '가을, 단풍 든 진성사', o: '50% 50%' },
     { src: 'images/lanterns.jpg',    name: '연등 밝힌 밤',       o: '50% 40%' },
     { src: 'images/dasil.jpg',       name: '다실 운수실',        o: '55% 55%' },
