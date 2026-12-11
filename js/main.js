@@ -36,17 +36,6 @@
     restart();
   }
 
-  // ── 오른쪽 빠른 메뉴 접기/펴기 ──
-  const sq = document.getElementById('sideQuick');
-  if (sq) {
-    const t = sq.querySelector('.sq-toggle');
-    t.addEventListener('click', () => {
-      const fold = sq.classList.toggle('fold');
-      t.setAttribute('aria-expanded', !fold);
-      t.setAttribute('aria-label', fold ? '빠른 메뉴 펴기' : '빠른 메뉴 접기');
-    });
-  }
-
   // ── 알림 팝업: '오늘 하루 보지 않기'를 고르면 24시간 동안 안 보임 ──
   const pop = document.getElementById('popup');
   if (pop) {

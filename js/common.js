@@ -50,7 +50,7 @@
     util.innerHTML = `
       <div class="util-in">
         <div class="ticker" aria-live="off">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9c1 1 1 5 0 6M19 7c2 2 2 8 0 10"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h12a2.5 2.5 0 0 1 2.5 2.5V10h-17z" style="fill:currentColor"/><path d="M8 3v4M16 3v4"/></svg>
           <div class="tk-list">${NOTICES.map(([h, t], i) => `<a href="${h}"${i ? '' : ' class="on"'}>${t}</a>`).join('')}</div>
         </div>
         <nav class="util-links" aria-label="바로가기">
@@ -76,7 +76,7 @@
   if (top) {
     top.innerHTML = `
       <a class="logo" href="home.html" title="홈으로">
-        <img class="logo-mark" src="../images/mark-symbol.png" alt=""><span class="logo-txt"><img class="logo-name" src="../images/title-jinseongsa-ink.png" alt="진성사"><small>本覺山 眞性寺</small></span>
+        <img class="logo-mark" src="../images/mark-symbol.png" alt=""><span class="logo-txt"><small class="logo-jong">대한불교조계종</small><span class="logo-nm"><em>본각산</em> <strong>진성사</strong></span></span>
       </a>
       <nav class="nav" id="nav" aria-label="주 메뉴">
         ${MENU.map(([href, name, subs]) => {
@@ -94,6 +94,7 @@
           </div>`;
         }).join('')}
       </nav>
+      <a class="hcall" href="tel:055-000-0000">종무소 전화: 055-000-0000</a>
       <form class="hsearch" action="search.html" role="search">
         <input type="search" name="q" placeholder="검색어를 입력하세요" aria-label="사이트 검색어" autocomplete="off">
         <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
