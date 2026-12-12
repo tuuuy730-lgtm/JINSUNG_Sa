@@ -10,66 +10,93 @@
 <link rel="stylesheet" href="../css/sub.css">
 <link rel="stylesheet" href="../css/type.css">
 <link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/events.css">
 </head>
 <body>
 <header class="top"></header>
 
-<div class="phero">
-  <img src="../images/daeungjeon.jpg" alt="대웅전 앞마당">
-  <div class="phero-txt">
-    <p class="crumb">법회·행사</p>
-    <h1>함께 모여 마음을 닦는 날</h1>
-    <p>매달 돌아오는 법회와 한 해의 큰 행사를 안내합니다.</p>
+<!-- 현재 위치(홈 › 법회·행사 › …)와 안의 메뉴 둥근 버튼: 둘러보기와 같은 틀 (css/events.css) -->
+<div class="tour-nav">
+  <div class="wrap">
+    <p class="tn-crumb"><a href="home.html">홈</a><i>›</i><a href="events.html">법회 · 행사</a><i>›</i><b id="tnNow">이달의 일정</b></p>
   </div>
+  <nav class="tn-tabs" aria-label="법회·행사 안의 메뉴">
+    <a href="#month" class="on">이달의 일정</a>
+    <a href="#regular">정기 법회</a>
+    <a href="#yearly">연중 행사</a>
+    <a href="#yebul">예불 안내</a>
+  </nav>
 </div>
 
-<nav class="tabs" aria-label="법회·행사 안의 메뉴">
-  <a href="#month">이달의 일정</a>
-  <a href="#regular">정기 법회</a>
-  <a href="#yearly">연중 행사</a>
-  <a href="#yebul">예불 안내</a>
-</nav>
+<!-- 맨 위: 왼쪽 글(영문 이름표 · 큰 제목 · 안내 · 버튼), 오른쪽 둥근 모서리 연등 사진과 주요 행사 표 (css/events.css) -->
+<section class="ev-hero">
+  <div class="wrap">
+    <div class="eh-txt">
+      <p class="eh-tag"><b>ASSEMBLY &amp; EVENTS</b><i></i><span>법회 · 행사</span></p>
+      <h1>"함께 모여 마음을 닦는 날"</h1>
+      <p class="eh-lead">매달 돌아오는 법회와 한 해의 큰 행사를 안내합니다.</p>
+      <p class="eh-desc">본각산의 고요한 도량에서 함께 기도하고 참선하며 <br>마음의 평온을 찾아가는 자리에 대중 여러분을 초대합니다.</p>
+      <a class="eh-btn" href="#month">이달의 일정 전체보기 <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="eh-pic">
+      <img src="../images/lanterns.jpg" alt="밤의 대웅전 앞마당을 밝힌 연꽃 연등">
+      <figcaption><small>✦ 주요 행사</small><b>12월 동지 기도</b><span>12월 22일 · 대웅전</span></figcaption>
+    </figure>
+  </div>
+</section>
 
-<!-- ── 이달의 일정 ── -->
+
+<!-- ── 이달의 일정: 머리말은 둘러보기와 같은 틀(영문 · 가운데 제목 · 가는 선 · 설명), 아래 흰 카드 달력 (css/events.css, js/events.js) ── -->
 <section class="band sec" id="month">
   <div class="wrap">
-    <h2>이달의 일정</h2>
-    <p class="sub">날짜를 확인하고 함께해 주세요. 음력 법회는 달마다 날짜가 바뀝니다.</p>
-    <div class="cal-wrap">
-      <div class="month">
-        <div class="month-head">
-          <button id="prevM" aria-label="이전 달">←</button>
-          <strong id="mTitle">2026년 12월</strong>
-          <button id="nextM" aria-label="다음 달">→</button>
-        </div>
-        <div class="grid7" id="grid"></div>
-        <div class="legend"><span>법회·기도</span><span class="big">큰 행사</span></div>
-      </div>
-      <!-- 휴대폰에서만 달력 아래에 보이는 일정 목록 (달력 칸이 좁아 글씨 대신 점으로 표시되므로) -->
-      <ul class="ev-list" id="evList"></ul>
-      <p class="note">일정은 시안용 예시입니다.</p>
+    <div class="sec-head">
+      <p class="eyebrow">DHARMA CALENDAR</p>
+      <h2>이달의 일정</h2>
+      <p class="sub">날짜를 확인하고 함께해 주세요. 음력 법회는 달마다 날짜가 바뀝니다.</p>
     </div>
+    <div class="dcal" id="dcal" data-view="month">
+      <div class="dc-head">
+        <div class="dc-nav">
+          <button id="prevM" type="button" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <strong id="mTitle">2026년 12월</strong>
+          <button id="nextM" type="button" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="dc-view" role="group" aria-label="보기 방식">
+          <button type="button" data-v="month" class="on" aria-pressed="true">월간 (Month)</button>
+          <button type="button" data-v="list" aria-pressed="false">목록 (List)</button>
+        </div>
+        <ul class="dc-key" aria-label="색 구분">
+          <li class="c-sun">일요 법회</li><li class="c-lunar">재일·정기 기도</li><li class="c-big">절기 행사</li>
+        </ul>
+      </div>
+      <div class="dc-grid" id="grid"></div>
+      <ul class="dc-list" id="evList"></ul>
+    </div>
+    <p class="dc-note">일정은 시안용 예시입니다.</p>
   </div>
 </section>
 
 <!-- ── 정기 법회 ── -->
 <section class="band sec" id="regular">
   <div class="wrap">
-    <h2>정기 법회</h2>
-    <p class="sub">누구나 참석할 수 있습니다. 처음 오신 분은 종무소에 말씀하시면 자리를 안내해 드립니다.</p>
-    <div class="tbl-wrap">
+    <div class="sec-head">
+      <p class="eyebrow">REGULAR DHARMA SERVICES</p>
+      <h2>정기 법회</h2>
+      <p class="sub">누구나 참석할 수 있습니다. 처음 오신 분은 종무소에 말씀하시면 자리를 안내해 드립니다.</p>
+    </div>
+    <div class="tbl-wrap dtable">
       <table class="tbl stack">
         <thead><tr><th>법회</th><th>날짜</th><th>시간</th><th>장소</th><th>내용</th></tr></thead>
         <tbody>
-          <tr><td>초하루 기도</td><td data-l="날짜">매월 음력 1일</td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">한 달을 시작하며 가족의 평안을 비는 기도</td></tr>
-          <tr><td>산신재일 기도</td><td data-l="날짜">매월 음력 3일</td><td data-l="시간" class="t">10:00</td><td data-l="장소">산신각</td><td data-l="내용">산신께 도량과 가족의 안녕을 비는 기도</td></tr>
-          <tr><td>치성광여래 기도</td><td data-l="날짜">매월 음력 7일</td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">칠성님께 수명과 복을 비는 기도</td></tr>
-          <tr><td>약사재일 기도</td><td data-l="날짜">매월 음력 8일</td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">몸과 마음의 병이 낫기를 비는 기도</td></tr>
-          <tr><td>용왕재일 기도</td><td data-l="날짜">매월 음력 9일</td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">용왕님께 재물과 안전을 비는 기도</td></tr>
-          <tr><td>미타재일 기도</td><td data-l="날짜">매월 음력 15일</td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">아미타부처님께 극락왕생을 비는 기도</td></tr>
-          <tr><td>지장재일 기도</td><td data-l="날짜">매월 음력 18일</td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">먼저 떠난 이들의 극락왕생을 비는 기도</td></tr>
-          <tr><td>관음재일 기도</td><td data-l="날짜">매월 음력 24일</td><td data-l="시간" class="t">10:00</td><td data-l="장소">관음전</td><td data-l="내용">관세음보살께 소원을 비는 기도</td></tr>
-          <tr><td>일요 가족법회</td><td data-l="날짜">매주 일요일</td><td data-l="시간" class="t">11:00</td><td data-l="장소">대웅전</td><td data-l="내용">아이와 함께 듣는 쉬운 법문, 점심 공양</td></tr>
+          <tr class="c-lunar"><td>초하루 기도</td><td data-l="날짜"><span class="chip">매월 음력 1일</span></td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">한 달을 시작하며 가족의 평안을 비는 기도</td></tr>
+          <tr class="c-lunar"><td>산신재일 기도</td><td data-l="날짜"><span class="chip">매월 음력 3일</span></td><td data-l="시간" class="t">10:00</td><td data-l="장소">산신각</td><td data-l="내용">산신께 도량과 가족의 안녕을 비는 기도</td></tr>
+          <tr class="c-lunar"><td>치성광여래 기도</td><td data-l="날짜"><span class="chip">매월 음력 7일</span></td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">칠성님께 수명과 복을 비는 기도</td></tr>
+          <tr class="c-lunar"><td>약사재일 기도</td><td data-l="날짜"><span class="chip">매월 음력 8일</span></td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">몸과 마음의 병이 낫기를 비는 기도</td></tr>
+          <tr class="c-lunar"><td>용왕재일 기도</td><td data-l="날짜"><span class="chip">매월 음력 9일</span></td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">용왕님께 재물과 안전을 비는 기도</td></tr>
+          <tr class="c-lunar"><td>미타재일 기도</td><td data-l="날짜"><span class="chip">매월 음력 15일</span></td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">아미타부처님께 극락왕생을 비는 기도</td></tr>
+          <tr class="c-lunar"><td>지장재일 기도</td><td data-l="날짜"><span class="chip">매월 음력 18일</span></td><td data-l="시간" class="t">10:00</td><td data-l="장소">대웅전</td><td data-l="내용">먼저 떠난 이들의 극락왕생을 비는 기도</td></tr>
+          <tr class="c-lunar"><td>관음재일 기도</td><td data-l="날짜"><span class="chip">매월 음력 24일</span></td><td data-l="시간" class="t">10:00</td><td data-l="장소">관음전</td><td data-l="내용">관세음보살께 소원을 비는 기도</td></tr>
+          <tr class="c-sun"><td>일요 가족법회</td><td data-l="날짜"><span class="chip">매주 일요일</span></td><td data-l="시간" class="t">11:00</td><td data-l="장소">대웅전</td><td data-l="내용">아이와 함께 듣는 쉬운 법문, 점심 공양</td></tr>
         </tbody>
       </table>
     </div>
@@ -79,37 +106,48 @@
 <!-- ── 연중 행사 ── -->
 <section class="band sec" id="yearly">
   <div class="wrap">
-    <h2>연중 행사</h2>
-    <p class="sub">한 해 동안 진성사에서 열리는 큰 행사입니다. 붉은 선이 있는 행사는 가장 많은 분이 찾는 날입니다.</p>
+    <div class="sec-head">
+      <p class="eyebrow">ANNUAL EVENTS</p>
+      <h2>연중 행사</h2>
+      <p class="sub">한 해 동안 진성사에서 열리는 큰 행사입니다. ‘대표 행사’ 표시가 있는 날은 가장 많은 분이 찾는 날입니다.</p>
+    </div>
     <div class="year cols5">
-      <div><span class="mo">음력 1월 1일</span><h3>설날 합동 차례</h3><p>대웅전에서 함께 차례를 올리고 새해 첫 기도를 합니다.</p></div>
-      <div><span class="mo">음력 1월 15일</span><h3>정월대보름 달맞이</h3><p>앞마당에서 소원지를 적어 태우며 한 해의 액운을 보냅니다.</p></div>
-      <div class="hl"><span class="mo">음력 4월 8일</span><h3>부처님오신날</h3><p>괘불을 걸고 봉축 법요식을 올립니다. 밤에는 연등을 밝히고 탑돌이를 합니다.</p></div>
-      <div><span class="mo">음력 4월 15일 – 7월 15일</span><h3>하안거</h3><p>스님들이 석 달 동안 산문 밖을 나가지 않고 수행에 전념합니다.</p></div>
-      <div class="hl"><span class="mo">음력 7월 15일</span><h3>백중 (우란분재)</h3><p>돌아가신 부모님과 조상을 위해 49일 동안 기도를 올립니다.</p></div>
-      <div><span class="mo">양력 10월</span><h3>본각산 산사 음악회</h3><p>단풍이 물든 앞마당에서 국악과 클래식 공연이 열립니다.</p></div>
-      <div><span class="mo">양력 11월</span><h3>김장 나눔</h3><p>신도들이 함께 담근 김장 김치를 아랫마을 어르신들께 나눕니다.</p></div>
-      <div><span class="mo">음력 10월 15일 – 1월 15일</span><h3>동안거</h3><p>겨울 석 달 동안의 집중 수행 기간입니다.</p></div>
-      <div class="hl"><span class="mo">양력 12월 22일 무렵</span><h3>동지 기도·팥죽 나눔</h3><p>가장 긴 밤을 보내며 팥죽을 쑤어 나눕니다.</p></div>
-      <div class="hl"><span class="mo">양력 12월 31일</span><h3>제야의 종</h3><p>밤 11시 30분부터 범종을 108번 울려 새해를 맞습니다. 누구나 타종에 참여할 수 있습니다.</p></div>
+      <div class="lunar"><img class="yt" src="../images/yearly/01_설날_합동차례.jpg" alt="" loading="lazy"><span class="mo lunar">음력 1월 1일</span><h3>설날 합동 차례</h3><p>대웅전에서 함께 차례를 올리고 새해 첫 기도를 합니다.</p></div>
+      <div class="lunar"><img class="yt" src="../images/yearly/02_정월대보름.jpg" alt="" loading="lazy"><span class="mo lunar">음력 1월 15일</span><h3>정월대보름 달맞이</h3><p>앞마당에서 소원지를 적어 태우며 한 해의 액운을 보냅니다.</p></div>
+      <div class="hl lunar"><img class="yt" src="../images/yearly/03_부처님오신날.jpg" alt="" loading="lazy"><span class="mo lunar">음력 4월 8일</span><em class="pick">대표 행사</em><h3>부처님오신날</h3><p>괘불을 걸고 봉축 법요식을 올립니다. 밤에는 연등을 밝히고 탑돌이를 합니다.</p></div>
+      <div class="lunar"><img class="yt" src="../images/yearly/04_하안거.jpg" alt="" loading="lazy"><span class="mo lunar">음력 4월 15일 – 7월 15일</span><h3>하안거</h3><p>스님들이 석 달 동안 산문 밖을 나가지 않고 수행에 전념합니다.</p></div>
+      <div class="hl lunar"><img class="yt" src="../images/yearly/05_백중.jpg" alt="" loading="lazy"><span class="mo lunar">음력 7월 15일</span><em class="pick">대표 행사</em><h3>백중 (우란분재)</h3><p>돌아가신 부모님과 조상을 위해 49일 동안 기도를 올립니다.</p></div>
+      <div class="solar"><img class="yt" src="../images/yearly/06_산사음악회.jpg" alt="" loading="lazy"><span class="mo solar">양력 10월</span><h3>본각산 산사 음악회</h3><p>단풍이 물든 앞마당에서 국악과 클래식 공연이 열립니다.</p></div>
+      <div class="solar"><img class="yt" src="../images/yearly/07_김장나눔.jpg" alt="" loading="lazy"><span class="mo solar">양력 11월</span><h3>김장 나눔</h3><p>신도들이 함께 담근 김장 김치를 아랫마을 어르신들께 나눕니다.</p></div>
+      <div class="lunar"><img class="yt" src="../images/yearly/08_동안거.jpg" alt="" loading="lazy"><span class="mo lunar">음력 10월 15일 – 1월 15일</span><h3>동안거</h3><p>겨울 석 달 동안의 집중 수행 기간입니다.</p></div>
+      <div class="hl solar"><img class="yt" src="../images/yearly/09_동지기도.jpg" alt="" loading="lazy"><span class="mo solar">양력 12월 22일경</span><em class="pick">대표 행사</em><h3>동지 기도·팥죽 나눔</h3><p>가장 긴 밤을 보내며 팥죽을 쑤어 나눕니다.</p></div>
+      <div class="hl solar"><img class="yt" src="../images/yearly/10_제야의종.jpg" alt="" loading="lazy"><span class="mo solar">양력 12월 31일</span><em class="pick">대표 행사</em><h3>제야의 종</h3><p>밤 11시 30분부터 범종을 108번 울려 새해를 맞습니다. 누구나 타종에 참여할 수 있습니다.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ── 예불 안내 ── -->
 <section class="band sec" id="yebul">
-  <div class="wrap split">
-    <div class="prose">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">DAILY CHANTING</p>
       <h2>예불 안내</h2>
       <p class="sub">예불은 하루 세 번 부처님께 올리는 인사입니다. 누구나 뒤에서 함께할 수 있습니다.</p>
-      <ul class="rows">
-        <li><span>새벽 예불 <small class="note">도량석 · 범종 · 예불</small></span><span class="t">04:00</span></li>
-        <li><span>사시 예불 <small class="note">부처님께 공양 올림</small></span><span class="t">10:00</span></li>
-        <li><span>저녁 예불 <small class="note">범종 · 법고 · 예불</small></span><span class="t">18:00</span></li>
-      </ul>
-      <div class="notice"><b>처음이세요?</b> · 법당에 들어가실 때는 옆문을 이용하고, 가운데 문과 가운데 자리는 비워 두세요. 자세한 예절은 <a href="stay.html#manners" style="text-decoration:underline">산사 체험 › 사찰 예절</a>에서 볼 수 있습니다.</div>
     </div>
-    <figure><img src="../images/daeungjeon.jpg" alt="예불이 올려지는 대웅전" loading="lazy"></figure>
+    <div class="yb">
+      <div class="yb-left">
+      <ol class="yb-list">
+        <li class="y1"><div><p class="yb-name"><b>01</b>새벽 예불</p><p class="yb-sub">도량석 · 범종 · 예불</p></div><span class="t">04:00</span></li>
+        <li class="y2"><div><p class="yb-name"><b>02</b>사시 예불</p><p class="yb-sub">부처님께 공양 올림</p></div><span class="t">10:00</span></li>
+        <li class="y3"><div><p class="yb-name"><b>03</b>저녁 예불</p><p class="yb-sub">범종 · 법고 · 예불</p></div><span class="t">18:00</span></li>
+      </ol>
+      <div class="yb-note">
+        <p class="yb-note-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 10.5h6"/></svg>[법당 참배 안내]</p>
+        <p>법당에 들어가실 때는 옆문을 이용하고, 가운데 문과 가운데 자리는 비워 두세요. <br>자세한 예절은 <a href="stay.html#manners">산사 체험 › 사찰 예절</a>에서 볼 수 있습니다.</p>
+      </div>
+      </div>
+      <figure class="yb-pic"><img src="../images/예불_법당_스님들.jpg" alt="연등이 걸린 법당에서 스님들이 함께 예불을 올리는 모습" loading="lazy"></figure>
+    </div>
   </div>
 </section>
 
