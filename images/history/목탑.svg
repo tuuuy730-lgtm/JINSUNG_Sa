@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80"><g stroke="#4A2E1C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M32 1 L32 12" fill="none"/><circle cx="32" cy="6" r="2" fill="#C9A35E"/>
+<path d="M18 16 L46 16 Q42 13 40 12 L24 12 Q22 13 18 16 Z" fill="#6E4C36"/><rect x="24" y="16" width="16" height="5" fill="#B07A47"/>
+<path d="M15 25 L49 25 Q45 22 42 21 L22 21 Q19 22 15 25 Z" fill="#6E4C36"/><rect x="22" y="25" width="20" height="5" fill="#B07A47"/>
+<path d="M12 34 L52 34 Q48 31 44 30 L20 30 Q16 31 12 34 Z" fill="#6E4C36"/><rect x="20" y="34" width="24" height="6" fill="#B07A47"/>
+<path d="M9 44 L55 44 Q51 41 46 40 L18 40 Q13 41 9 44 Z" fill="#6E4C36"/><rect x="18" y="44" width="28" height="7" fill="#B07A47"/>
+<path d="M6 55 L58 55 Q54 52 48 51 L16 51 Q10 52 6 55 Z" fill="#6E4C36"/><rect x="16" y="55" width="32" height="9" fill="#B07A47"/><rect x="29" y="57" width="6" height="7" fill="#5A3B28"/>
+<path d="M4 68 L32 62 L60 68 L32 76 Z" fill="#D6CFC1"/><path d="M4 68 L4 71 L32 79 L60 71 L60 68 L32 76 Z" fill="#BDB4A2"/>
+</g></svg>

@@ -1,0 +1,119 @@
+/* 둘러보기(tour.html): 위쪽 현재 위치·알약 메뉴, 주요 전각 사진 모음 */
+
+/* ── 현재 위치 줄 + 둘러보기 안의 메뉴 ── */
+.tour-nav { background: #F6EFE6; border-bottom: 1px solid #E8DCCB; }
+.tn-crumb { margin: 0; padding: 12px 0; font-size: .9375rem; color: #7A6A5E; border-bottom: 1px solid #E8DCCB; }
+.tn-crumb a { color: #7A6A5E; }
+.tn-crumb a:hover { color: var(--acc); }
+.tn-crumb i { font-style: normal; margin: 0 9px; color: #B3A594; }
+.tn-crumb b { color: #2A2420; font-weight: 600; }
+.tour-nav > .wrap { padding-left: 20px; padding-right: 20px; }
+.tn-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 18px 20px; }
+.tn-tabs a { padding: 8px 22px; border-radius: 999px; background: #fff; border: 1px solid #E2D6C6; font-size: 1rem; font-weight: 600; color: #3A2E26; transition: background .2s, color .2s, border-color .2s; }
+.tn-tabs a:hover { border-color: #B5452F; color: #B5452F; text-decoration: none; }
+.tn-tabs a.on { background: #B5452F; border-color: #B5452F; color: #fff; }
+
+/* ── 주요 전각: 두 줄 엇갈린 사진 모음 ──
+   --side: 화면 가장자리와 본문(1180px) 사이 여백. 왼쪽 큰 사진(.bleed)은 그 여백까지 화면 왼쪽 끝으로 붙음 */
+#main { background: #FBF5EF; }
+.mag { --side: max(20px, calc((100vw - 1180px) / 2)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; padding: 0 var(--side); }
+.mag-col { display: flex; flex-direction: column; gap: 28px; }
+.mag-col.l { align-items: flex-end; text-align: right; }
+.mag-col.r { align-items: flex-start; text-align: left; padding-top: clamp(40px, 5vw, 72px); }
+.mag-pic { margin: 0; width: 100%; overflow: hidden; }
+.mag-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .8s ease; }
+.mag-pic:hover img { transform: scale(1.03); }
+.mag-pic.tall img { aspect-ratio: 3 / 4; object-position: 50% 60%; }
+.mag-pic.bleed { width: calc(100% + var(--side)); margin-left: calc(-1 * var(--side)); }
+.mag-pic.bleed img { aspect-ratio: 16 / 10; }
+.mag-pic.w80 { width: 80%; }
+.mag-pic.w70 { width: 70%; }
+.mag-pic.w70 img { aspect-ratio: 5 / 6; }
+.mag-txt { max-width: 34em; padding: 8px 0 20px; word-break: keep-all; }
+.mag-txt h2 { width: auto; margin: 0 0 clamp(36px, 5vw, 72px); font-size: clamp(2.5rem, 4.6vw, 3.75rem); line-height: 1.15; letter-spacing: .04em; color: #3E3028; }
+.mag-txt h2::after { content: none !important; }
+.mag-txt .lead { margin: 0 0 14px; font-size: 1.375rem; font-weight: 600; line-height: 1.6; color: #2A2420; }
+.mag-txt h3 { margin: 0 0 14px; font-size: 1.5rem; line-height: 1.5; color: #2A2420; }
+.mag-txt h3 small { display: block; margin-bottom: 6px; font-family: var(--sans); font-size: .9375rem; font-weight: 600; letter-spacing: .08em; color: #A8772F; }
+.mag-txt p { margin: 0 0 12px; font-size: 1.0625rem; line-height: 1.85; color: #6A5A4E; }
+.mag-txt .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; padding: 0; }
+.mag-col.l .facts { justify-content: flex-end; }
+.mag-txt .facts li { font-size: .9375rem; color: #4A3A30; }
+.mag-txt .facts b { margin-right: 6px; color: #B5452F; }
+@media (max-width: 47.5em) {
+  .mag { grid-template-columns: minmax(0, 1fr); }
+  .mag-col.l, .mag-col.r { align-items: stretch; text-align: left; padding-top: 0; }
+  .mag-col.r { margin-top: 28px; }
+  .mag-pic.bleed { width: auto; margin-left: calc(-1 * var(--side)); margin-right: calc(-1 * var(--side)); }
+  .mag-pic.w80, .mag-pic.w70 { width: 100%; }
+  .mag-col.l .facts { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .mag-pic img { transition: none; } }
+/* 짧은 정보 줄: 기존 표 모양(.facts) 규칙을 풀고 한 줄에 나란히 */
+.mag-txt .facts { border: 0; padding: 0; }
+.mag-txt .facts li { display: block; padding: 0; border: 0; }
+#main { padding-top: clamp(40px, 5vw, 72px); }
+
+/* 수정: 현재 위치·메뉴 띠를 약 30% 얇게, 바탕은 헤더와 같은 흰색 */
+.tour-nav { background: #fff; }
+.tn-crumb { padding: 7px 0; font-size: .875rem; }
+.tn-tabs { padding: 11px 20px; gap: 8px; }
+.tn-tabs a { padding: 6px 20px; }
+/* 큰 제목 아래 영문 이름 */
+.mag-txt h2 { margin-bottom: 10px; }
+.mag-txt .en { margin: 0 0 clamp(36px, 5vw, 64px); font-family: var(--serif); font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-style: italic; letter-spacing: .12em; color: #A8772F; }
+/* '주요 전각' 글자 윗선과 오른쪽 첫 사진 윗선을 같은 높이로 */
+.mag-col.r { padding-top: 0; }
+.mag-txt.intro { padding-top: 0; }
+.mag-txt.intro h2 { line-height: 1; margin-top: -.11em; }
+@media (max-width: 47.5em) { .mag-txt.intro h2 { margin-top: 0; } }
+
+/* 수정: 좌우 바꿈. '주요 전각' 글 줄은 오른쪽(글은 왼쪽 정렬, 큰 사진은 화면 오른쪽 끝까지),
+   사진 줄은 왼쪽(글은 오른쪽 정렬) */
+@media (min-width: 47.5625em) {
+  .mag-col.l { grid-column: 2; grid-row: 1; align-items: flex-start; text-align: left; }
+  .mag-col.r { grid-column: 1; grid-row: 1; align-items: flex-end; text-align: right; }
+  .mag-col.l .facts { justify-content: flex-start; }
+  .mag-col.r .facts { justify-content: flex-end; }
+  .mag-pic.bleed { margin-left: 0; margin-right: calc(-1 * var(--side)); }
+}
+/* 원래 비율(16:9) 그대로 보이는 사진 */
+.mag-pic.natural img { aspect-ratio: 1920 / 1080; }
+
+/* ── 전각 상세 안내: 사진 카드 (4칸 × 2줄) ── */
+.k1 { --k: #E09A2C; } .k2 { --k: #1D4E63; } .k3 { --k: #D0394F; } .k4 { --k: #2F7A4C; }
+.hcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 20px; align-items: start; }
+.hcards li { background: #fff; border: 1px solid #E6DCCD; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 12px rgba(60, 40, 20, .07); transition: transform .25s, box-shadow .25s; }
+.hcards li:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(60, 40, 20, .12); }
+.hcards img, .hc-ph { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.hcards img.op-r { object-position: 78% 60%; }
+.hc-ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(160deg, #8A6A50, #5A4232); color: #F3E6D4; }
+.hc-ph svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hc-ph small { font-size: .875rem; letter-spacing: .05em; }
+.hc-t { padding: 14px 16px 16px; }
+.hc-t h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 1.1875rem; color: #2A2420; }
+.hc-t h3 em { font-style: normal; font-family: var(--sans); font-size: .8125rem; font-weight: 700; color: #fff; background: var(--k); padding: 2px 7px; border-radius: 999px; }
+.hc-t h3 small { font-size: .8125rem; font-weight: 500; color: #8A7A6E; }
+.hc-t > p { margin: 0 0 10px; font-size: .9375rem; line-height: 1.6; color: #5A4A3E; word-break: keep-all; min-height: 3.2em; }
+.hc-t details summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; list-style: none; font-size: .9375rem; font-weight: 700; color: #B5452F; }
+.hc-t details summary::-webkit-details-marker { display: none; }
+.hc-t details summary::after { content: "→"; transition: transform .2s; }
+.hc-t details summary:hover::after { transform: translateX(3px); }
+.hc-t details[open] summary::after { content: "↑"; }
+.hc-t details p { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed #E2D6C6; font-size: .9375rem; line-height: 1.7; color: #4A3A30; word-break: keep-all; }
+@media (max-width: 62em) { .hcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30em) { .hcards { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .hcards li { transition: none; } }
+#halls h2::after { content: none !important; }
+#halls h2 { margin-bottom: 12px; }
+/* 대웅전 사진: 가로로 30% 더 길게 (높이는 그대로, 바깥쪽으로 늘어남) */
+@media (min-width: 47.5625em) {
+  .mag-pic.wide { width: 130%; flex: none; }
+  .mag-pic.wide img { aspect-ratio: 52 / 30; }
+}
+/* 일주문 사진: 세로로 길게 (4:3 → 4:3.9 → 50% 더 → 4:5.85) */
+.mag-pic.tall13 img { aspect-ratio: 80 / 117; }
+/* 삼층석탑 사진: 정사각형, 예전(칸의 80%)보다 30% 크게 = 칸의 104% (바깥쪽으로 조금 넘침) */
+.mag-pic.sq13 { flex: none; }
+.mag-pic.sq13 img { aspect-ratio: 1 / 1; object-position: 72% 60%; }
+@media (min-width: 47.5625em) { .mag-pic.sq13 { width: 104%; } }

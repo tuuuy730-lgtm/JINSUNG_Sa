@@ -41,8 +41,9 @@
    사진을 바꾸려면 아래 url(...)의 파일 이름만 바꾸면 됨 */
 .phero.full ~ .sec.veil {
   background:
-    linear-gradient(rgba(248, 241, 236, .86), rgba(248, 241, 236, .86)),
-    url(../images/daeungjeon.jpg) center 40% / cover no-repeat;
+    linear-gradient(rgba(250, 244, 238, .35), rgba(250, 244, 238, .35)),
+    linear-gradient(#FBF3EE calc(100% - 12.2vw), rgba(251, 243, 238, 0) calc(100% - 7vw)),   /* 사진 윗선이 보이지 않게 부드럽게 이어 줌 */
+    url(../images/단청_처마_배경.jpg) center bottom / 100% auto no-repeat #FBF3EE;   /* 가로로 긴 단청 처마 사진 전체를 아래쪽에, 위는 사진 하늘색으로 이어 줌 */
 }
 /* 띠 위의 두 글자 풀이: 흰 상자 없이 사진 위에 바로, 가운데 정렬 */
 .veil .meaning { max-width: 900px; margin: 0 auto; gap: clamp(24px, 5vw, 72px); }
@@ -136,3 +137,13 @@
 
 /* 휴대폰을 가로로 눕혔을 때(높이 500px 이하): 'SCROLL' 표시가 글과 겹치므로 숨김 */
 @media (orientation: landscape) and (max-height: 31.25em) { .scroll-cue { display: none; } }
+
+/* 좁은 화면: 처마 사진이 너무 작아지지 않게 높이를 키워 오른쪽(단청)을 보여 줌 */
+@media (max-width: 48em) {
+  .phero.full ~ .sec.veil {
+    background:
+      linear-gradient(rgba(250, 244, 238, .45), rgba(250, 244, 238, .45)),
+      linear-gradient(#FBF3EE 68%, rgba(251, 243, 238, 0) 86%),
+      url(../images/단청_처마_배경.jpg) right bottom / auto 30% no-repeat #FBF3EE;
+  }
+}

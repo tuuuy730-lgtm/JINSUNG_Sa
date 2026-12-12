@@ -10,124 +10,101 @@
 <link rel="stylesheet" href="../css/sub.css">
 <link rel="stylesheet" href="../css/type.css">
 <link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/tour.css">
 </head>
 <body>
 <header class="top"></header>
 
-<!-- 맨 위: 사진이 글자 안에 비치는 큰 영문 제목 + 가로로 넓은 일주문 사진 띠 -->
-<div class="phero clip">
-  <p class="clip-title" aria-hidden="true">JINSUNGSA TEMPLE</p>
-  <img src="../images/iljumun.jpg" alt="숲길 끝의 일주문">
-  <div class="phero-txt"><!-- 글로 된 제목은 화면에서는 숨기고 화면 낭독기·검색에만 쓰임 -->
-    <p class="crumb">둘러보기</p>
-    <h1>산길 따라 만나는 전각들</h1>
-    <p>각운샘에서 산신각까지, 오르는 길을 따라 진성사를 소개합니다.</p>
+<!-- 맨 위: 현재 위치(홈 > 사찰 둘러보기 > 지금 보는 곳)와 둘러보기 안의 메뉴(알약 모양 버튼, 보고 있는 곳은 붉은색) (css/tour.css) -->
+<div class="tour-nav">
+  <div class="wrap">
+    <p class="tn-crumb"><a href="home.html">홈</a><i>›</i><a href="tour.html">사찰 둘러보기</a><i>›</i><b id="tnNow">주요 전각</b></p>
   </div>
+  <nav class="tn-tabs" aria-label="둘러보기 안의 메뉴">
+    <a href="#main" class="on">주요 전각</a>
+    <a href="#halls">전각 상세 안내</a>
+    <a href="#treasure">성보 · 문화유산</a>
+    <a href="#gallery">사찰 풍경 · 사진첩</a>
+  </nav>
 </div>
 
-<nav class="tabs" aria-label="둘러보기 안의 메뉴">
-  <a href="#main">주요 전각</a>
-  <a href="#halls">전각 안내</a>
-  <a href="#treasure">성보·문화유산</a>
-  <a href="#gallery">사진 모음</a>
-</nav>
-
-<!-- ── 주요 전각 (사진 + 설명) ── -->
+<!-- ── 주요 전각: 두 줄로 엇갈린 사진 모음. 왼쪽 줄은 글을 오른쪽 정렬, 오른쪽 줄은 왼쪽 정렬 (css/tour.css) ── -->
 <section class="band sec" id="main">
-  <div class="wrap">
-    <h2>주요 전각</h2>
-    <p class="sub">진성사를 처음 찾는 분이라면 이 세 곳은 꼭 들러 보세요.</p>
-
-    <article class="spot">
-      <figure><img src="../images/iljumun.jpg" alt="붉은 두 기둥과 단청 지붕의 일주문, 돌계단이 이어진 숲길" loading="lazy"></figure>
-      <div class="spot-txt">
-        <span class="no">첫 번째 문</span>
-        <h3>일주문 <small>一柱門</small></h3>
+  <div class="mag">
+    <div class="mag-col l">
+      <div class="mag-txt intro">
+        <h2>주요 전각</h2>
+        <p class="en">Main Temple Halls</p>
+        <p class="lead">산길 끝에서 천 년의 물음을 지켜 온 진성사.<br>처음 찾는 분이라면 꼭 들러야 할 세 곳</p>
+        <p>숲길을 따라 오르다 보면 붉은 기둥의 일주문이 먼저 반겨 줍니다. 문을 지나 돌계단을 오르면 높은 기단 위의 대웅전과, 오랜 세월 앞마당을 지켜 온 삼층 석탑이 차례로 모습을 드러냅니다. 바위 봉우리와 바다를 품은 산자락을 따라, 진성사의 중심이 되는 세 곳을 소개합니다.</p>
+      </div>
+      <figure class="mag-pic bleed natural"><img src="../images/누마루_일주문_전망.jpg" alt="누마루 처마 아래에서 내다본 숲속의 문" loading="lazy"></figure>
+      <figure class="mag-pic w80 r tall13"><img src="../images/일주문_여름_돌계단.jpg" alt="붉은 두 기둥과 단청 지붕의 일주문, 돌계단이 이어진 숲길" loading="lazy"></figure>
+      <div class="mag-txt">
+        <h3><small>첫 번째 문 · 一柱門</small>흩어진 마음을 하나로 모으는 문<br>일주문</h3>
         <p>진성사로 들어서는 첫 문입니다. 기둥이 한 줄로 서 있어 '일주문'이라 부르며, 흩어진 마음을 하나로 모아 들어오라는 뜻을 담고 있습니다. 문을 지나는 순간부터가 절의 경내입니다.</p>
         <p>문 앞의 닳은 돌계단은 각운 스님이 풍경 소리를 따라 오르던 길이라 전해집니다. 1936년에 다시 세운 지금의 일주문은 붉은 기둥 위로 초록과 금빛 단청이 화려합니다.</p>
-        <ul class="facts">
-          <li><b>위치</b>주차장에서 숲길 따라 약 25분</li>
-          <li><b>볼거리</b>기둥 위 단청, 이끼 낀 돌계단</li>
-        </ul>
+        <ul class="facts"><li><b>위치</b>주차장에서 숲길 따라 약 25분</li><li><b>볼거리</b>기둥 위 단청, 이끼 낀 돌계단</li></ul>
       </div>
-    </article>
-
-    <article class="spot rev">
-      <figure><img src="../images/daeungjeon.jpg" alt="높은 돌 기단 위의 대웅전과 꽃살문" loading="lazy"></figure>
-      <div class="spot-txt">
-        <span class="no">중심 법당</span>
-        <h3>대웅전 <small>大雄殿</small></h3>
-        <p>석가모니 부처님을 모신 진성사의 중심 법당입니다. '큰 영웅을 모신 집'이라는 뜻으로, 높은 화강암 기단 위에 서 있어 넓은 돌계단을 오르는 동안 저절로 마음가짐을 가다듬게 됩니다.</p>
+    </div>
+    <div class="mag-col r">
+      <figure class="mag-pic tall"><img src="../images/사찰_전경_바다_항공.jpg" alt="바다가 내려다보이는 산자락의 진성사 전각 지붕들" loading="lazy"></figure>
+      <figure class="mag-pic wide"><img src="../images/대웅전_석탑_바다.jpg" alt="바위 봉우리와 바다를 뒤로한 대웅전과 앞마당의 삼층 석탑" loading="lazy"></figure>
+      <div class="mag-txt">
+        <h3><small>중심 법당 · 大雄殿</small>큰 영웅을 모신 집,<br>대웅전</h3>
+        <p>석가모니 부처님을 모신 진성사의 중심 법당입니다. 높은 화강암 기단 위에 서 있어 넓은 돌계단을 오르는 동안 저절로 마음가짐을 가다듬게 됩니다.</p>
         <p>문마다 연꽃과 모란을 새긴 꽃살문이 달려 있습니다. 1664년 다시 지은 건물로, 2026년 처마 아래 단청을 새로 칠했습니다. 하루 세 번 예불이 이곳에서 올려집니다.</p>
-        <ul class="facts">
-          <li><b>모신 분</b>석가모니불, 문수보살, 보현보살</li>
-          <li><b>예불</b>04:00 · 10:00 · 18:00</li>
-        </ul>
+        <ul class="facts"><li><b>모신 분</b>석가모니불, 문수보살, 보현보살</li><li><b>예불</b>04:00 · 10:00 · 18:00</li></ul>
       </div>
-    </article>
-
-    <article class="spot">
-      <figure><img class="crop-pagoda" src="../images/daeungjeon.jpg" alt="연꽃 문양이 새겨진 흰 화강암 석탑" loading="lazy"></figure>
-      <div class="spot-txt">
-        <span class="no">앞마당</span>
-        <h3>삼층 석탑 <small>三層石塔</small></h3>
+      <figure class="mag-pic sq13"><img src="../images/사찰_겨울_법당문.jpg" alt="눈 내린 겨울 법당의 닫힌 문" loading="lazy"></figure>
+      <div class="mag-txt">
+        <h3><small>앞마당 · 三層石塔</small>불길 속에서도 무너지지 않은<br>삼층 석탑</h3>
         <p>대웅전 앞마당을 지키는 화강암 석탑입니다. 임진왜란 때 절이 모두 불탔을 때도 이 탑만은 무너지지 않아, 진성사에서 가장 오래된 것으로 남았습니다.</p>
         <p>기단에는 활짝 핀 연꽃이 새겨져 있습니다. 탑을 시계 방향으로 세 바퀴 돌며 소원을 비는 '탑돌이'는 진성사를 찾는 이들이 가장 많이 하는 일입니다.</p>
-        <ul class="facts">
-          <li><b>체험</b>탑돌이 (언제나 가능)</li>
-          <li><b>행사</b>초파일 밤 연등 탑돌이</li>
-        </ul>
+        <ul class="facts"><li><b>체험</b>탑돌이 (언제나 가능)</li><li><b>행사</b>초파일 밤 연등 탑돌이</li></ul>
       </div>
-    </article>
+    </div>
   </div>
 </section>
 
-<!-- ── 전각 안내 ── -->
+<!-- ── 전각 상세 안내: 사진 카드 4칸 × 2줄 (사진 · 색 번호 · 이름 · 한 줄 설명 · 자세히 보기). 자세히 보기를 누르면 카드 안에서 설명이 펼쳐짐 (css/tour.css) ── -->
 <section class="band sec" id="halls">
   <div class="wrap">
-    <h2>전각 안내</h2>
-    <p class="sub">오르는 순서대로 진성사의 여덟 곳을 소개합니다. 사진이 없는 곳은 곧 사진을 더할 예정입니다.</p>
-    <div class="halls">
-      <div class="hall">
-        <img src="../images/valley.jpg" alt="돌다리 아래로 흐르는 계곡물과 그 위의 전각" loading="lazy">
-        <div class="t"><h3>각운샘 <small>覺雲泉</small></h3><p>각운 스님이 얼굴을 비춰 보았다는 샘. 바위틈에서 사철 맑은 물이 솟습니다. 샘물은 돌다리 아래 계곡으로 흘러내리고, 그 물소리를 따라 돌길을 오르면 절에 닿습니다. 등산객들이 가장 반가워하는 쉼터입니다.</p></div>
-      </div>
-      <div class="hall">
-        <img src="../images/iljumun.jpg" alt="일주문" loading="lazy">
-        <div class="t"><h3>일주문 <small>一柱門</small></h3><p>절의 경계를 알리는 첫 문. 한마음으로 들어오라는 뜻을 담고 있습니다.</p></div>
-      </div>
-      <div class="hall">
-        <div class="ph"><div><svg viewBox="0 0 48 48"><path d="M8 18l16-8 16 8"/><path d="M12 18v20M36 18v20M8 38h32"/><path d="M20 38V26h8v12"/></svg><small>사진 준비 중</small></div></div>
-        <div class="t"><h3>천왕문 <small>天王門</small></h3><p>동서남북을 지키는 사천왕상을 모신 문. 나쁜 기운을 막고 불법을 지킨다는 뜻이 있습니다.</p></div>
-      </div>
-      <div class="hall">
-        <div class="ph"><div><svg viewBox="0 0 48 48"><path d="M8 16l16-7 16 7"/><path d="M12 16v22M36 16v22M8 38h32"/><path d="M19 22c0-3 2-5 5-5s5 2 5 5v8H19z"/><path d="M17 30h14"/></svg><small>사진 준비 중</small></div></div>
-        <div class="t"><h3>범종각 <small>梵鐘閣</small></h3><p>범종, 법고, 목어, 운판 네 가지 법구를 모신 누각. 새벽과 저녁 예불 전에 울려 모든 생명을 깨웁니다.</p></div>
-      </div>
-      <div class="hall">
-        <div class="pic"><img class="crop-pagoda" src="../images/daeungjeon.jpg" alt="삼층 석탑" loading="lazy"></div>
-        <div class="t"><h3>삼층 석탑 <small>三層石塔</small></h3><p>임진왜란에도 무너지지 않은, 진성사에서 가장 오래된 탑.</p></div>
-      </div>
-      <div class="hall">
-        <img src="../images/daeungjeon.jpg" alt="대웅전" loading="lazy">
-        <div class="t"><h3>대웅전 <small>大雄殿</small></h3><p>석가모니 부처님을 모신 중심 법당. 꽃살문과 새 단청이 아름답습니다.</p></div>
-      </div>
-      <div class="hall">
-        <div class="ph"><div><svg viewBox="0 0 48 48"><path d="M24 8c-6 7-6 13 0 18 6-5 6-11 0-18z"/><path d="M24 26c-8-4-14-2-16 4 6 3 12 2 16-4zM24 26c8-4 14-2 16 4-6 3-12 2-16-4z"/><path d="M14 38h20"/></svg><small>사진 준비 중</small></div></div>
-        <div class="t"><h3>관음전 <small>觀音殿</small></h3><p>세상의 소리를 들어 주는 관세음보살을 모신 법당. 가족의 평안을 비는 기도가 이곳에서 올려집니다.</p></div>
-      </div>
-      <div class="hall">
-        <div class="ph"><div><svg viewBox="0 0 48 48"><path d="M4 38l12-18 8 10 6-8 14 16z"/><circle cx="34" cy="12" r="4"/></svg><small>사진 준비 중</small></div></div>
-        <div class="t"><h3>산신각 <small>山神閣</small></h3><p>경내 가장 높은 곳에 있는 작은 전각. 본각산을 지키는 산신을 모셨으며, 여기서 내려다보는 능선이 일품입니다.</p></div>
-      </div>
-    </div>
+    <h2>전각 상세 안내</h2>
+    <p class="sub">산 아래 각운샘에서 가장 높은 산신각까지, 오르는 순서대로 여덟 곳을 소개합니다.</p>
+    <ol class="hcards">
+      <li class="k1"><img src="../images/valley.jpg" alt="돌다리 아래로 흐르는 계곡물과 그 위의 전각" loading="lazy">
+        <div class="hc-t"><h3><em>01</em>각운샘 <small>(覺雲泉)</small></h3><p>각운 스님이 얼굴을 비춰 보았다는 창건 설화의 샘</p>
+        <details><summary>자세히 보기</summary><p>바위틈에서 사철 맑은 물이 솟습니다. 샘물은 돌다리 아래 계곡으로 흘러내리고, 그 물소리를 따라 돌길을 오르면 절에 닿습니다. 등산객들이 가장 반가워하는 쉼터입니다.</p></details></div></li>
+      <li class="k2"><img src="../images/일주문_여름.jpg" alt="숲속 돌계단 위의 붉은 기둥 일주문" loading="lazy">
+        <div class="hc-t"><h3><em>02</em>일주문 <small>(一柱門)</small></h3><p>속세와 사찰의 경계를 나누며 여정의 시작을 알리는 첫 번째 문</p>
+        <details><summary>자세히 보기</summary><p>기둥이 한 줄로 서 있어 '일주문'이라 부르며, 한마음으로 들어오라는 뜻을 담고 있습니다. 지금의 문은 1936년에 다시 세웠습니다.</p></details></div></li>
+      <li class="k3"><img src="../images/천왕문_바다_전망.jpg" alt="바다를 내려다보는 산자락의 천왕문" loading="lazy">
+        <div class="hc-t"><h3><em>03</em>천왕문 <small>(天王門)</small></h3><p>사천왕상을 모셔 도량을 지키는 두 번째 문</p>
+        <details><summary>자세히 보기</summary><p>동서남북을 지키는 네 천왕이 나쁜 기운을 막고 불법을 지킵니다. 문 앞에 서면 바다와 바위 봉우리가 한눈에 내려다보입니다.</p></details></div></li>
+      <li class="k4"><div class="hc-ph"><svg viewBox="0 0 48 48"><path d="M8 16l16-7 16 7"/><path d="M12 16v22M36 16v22M8 38h32"/><path d="M19 22c0-3 2-5 5-5s5 2 5 5v8H19z"/><path d="M17 30h14"/></svg><small>사진 준비 중</small></div>
+        <div class="hc-t"><h3><em>04</em>범종각 <small>(梵鐘閣)</small></h3><p>범종, 법고, 목어, 운판의 사물(四物)을 모신 누각</p>
+        <details><summary>자세히 보기</summary><p>새벽과 저녁 예불 전에 울려 모든 생명을 깨웁니다. 1936년에 만든 범종의 맑은 소리는 계곡 아래 마을까지 들립니다.</p></details></div></li>
+      <li class="k1"><img class="op-r" src="../images/사찰_겨울_법당문.jpg" alt="눈 덮인 앞마당의 화강암 석탑과 석등" loading="lazy">
+        <div class="hc-t"><h3><em>05</em>삼층석탑 <small>(三層石塔)</small></h3><p>대웅전 앞마당에 선, 진성사에서 가장 오래된 탑</p>
+        <details><summary>자세히 보기</summary><p>조선 초에 세운 화강암 탑으로, 임진왜란의 불길 속에서도 무너지지 않았습니다. 기단에는 활짝 핀 연꽃이 새겨져 있습니다.</p></details></div></li>
+      <li class="k2"><img src="../images/대웅전_암봉_바다.jpg" alt="바위 봉우리 아래 높은 기단 위의 대웅전과 석탑" loading="lazy">
+        <div class="hc-t"><h3><em>06</em>대웅전 <small>(大雄殿)</small></h3><p>석가모니 부처님을 모신 진성사의 중심 법당</p>
+        <details><summary>자세히 보기</summary><p>1664년 다시 지은 건물로, 연꽃과 모란을 새긴 꽃살문과 2026년에 새로 칠한 단청이 아름답습니다. 하루 세 번 예불이 올려집니다.</p></details></div></li>
+      <li class="k3"><img src="../images/법당_정진_연등.jpg" alt="연등이 걸린 법당 안에서 기도하는 모습" loading="lazy">
+        <div class="hc-t"><h3><em>07</em>관음전 <small>(觀音殿)</small></h3><p>자비의 관세음보살을 모신 기도 공간</p>
+        <details><summary>자세히 보기</summary><p>세상의 소리를 들어 주는 관세음보살께 가족의 평안을 비는 기도가 이곳에서 올려집니다.</p></details></div></li>
+      <li class="k4"><img src="../images/사찰_가을_암벽.jpg" alt="노을 진 바위 봉우리 아래 높은 곳의 전각" loading="lazy">
+        <div class="hc-t"><h3><em>08</em>산신각 <small>(山神閣)</small></h3><p>경내 가장 높은 곳, 산신을 모신 작은 전각</p>
+        <details><summary>자세히 보기</summary><p>본각산을 지키는 산신을 모셨으며, 여기서 내려다보는 능선과 바다가 일품입니다.</p></details></div></li>
+    </ol>
   </div>
 </section>
 
 <!-- ── 성보·문화유산 ── -->
 <section class="band sec" id="treasure">
   <div class="wrap">
-    <h2>성보·문화유산</h2>
+    <h2>성보 · 문화유산</h2>
     <p class="sub">진성사가 오랫동안 지켜 온 보물들입니다.</p>
     <ul class="treasure">
       <li><b>목조 석가여래 삼존좌상<small>대웅전</small></b><p>나무로 깎은 석가모니불과 문수·보현보살. 1664년 대웅전을 다시 지을 때 모셨으며, 온화한 미소가 특징입니다.</p></li>
@@ -140,10 +117,10 @@
   </div>
 </section>
 
-<!-- ── 사진 모음 ── -->
+<!-- ── 사찰 풍경 · 사진첩 ── -->
 <section class="band sec" id="gallery">
   <div class="wrap">
-    <h2>사진 모음</h2>
+    <h2>사찰 풍경 · 사진첩</h2>
     <p class="sub">계절마다 달라지는 진성사의 모습을 모아 갑니다.</p>
     <div class="gallery g2">
       <figure><img src="../images/hero.jpg" alt="여름 숲속의 진성사 전경" loading="lazy"><figcaption>여름, 본각산 진성사 전경</figcaption></figure>
@@ -159,5 +136,27 @@
 
 <footer class="band foot"></footer>
 <script src="../js/common.js"></script>
+<script>
+// 둘러보기 메뉴: 화면에 보이는 구역의 버튼을 붉게, 현재 위치 줄의 마지막 이름도 함께 바꿈
+(() => {
+  const tabs = [...document.querySelectorAll('.tn-tabs a')];
+  const now = document.getElementById('tnNow');
+  const secs = tabs.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!secs.length) return;
+  const set = id => tabs.forEach(a => {
+    const on = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('on', on);
+    if (on) { a.setAttribute('aria-current', 'true'); if (now) now.textContent = a.textContent; } else a.removeAttribute('aria-current');
+  });
+  const pick = () => {
+    const y = innerHeight * .35;
+    let cur = secs[0];
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= y) cur = s; });
+    set(cur.id);
+  };
+  addEventListener('scroll', pick, { passive: true });
+  pick();
+})();
+</script>
 </body>
 </html>

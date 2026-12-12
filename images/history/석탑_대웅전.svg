@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 64"><g stroke="#4A2E1C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<g fill="#D6CFC1"><rect x="16" y="2" width="4" height="8"/>
+<path d="M8 14 L28 14 L25 10 L11 10 Z"/><rect x="12" y="14" width="12" height="8"/>
+<path d="M5 26 L31 26 L27 22 L9 22 Z"/><rect x="10" y="26" width="16" height="9"/>
+<path d="M3 39 L33 39 L29 35 L7 35 Z"/><rect x="8" y="39" width="20" height="11"/>
+<rect x="4" y="50" width="28" height="6"/><rect x="1" y="56" width="34" height="5"/></g>
+</g><g stroke="#4A2E1C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" transform="translate(36 0)">
+<rect x="28" y="7" width="40" height="6" rx="2" fill="#5A3B28"/>
+<path d="M4 31 Q18 28 25 13 L71 13 Q78 28 92 31 Q48 36 4 31 Z" fill="#6E4C36"/>
+<path d="M30 16 L27 30 M40 16 L39 32 M48 16 L48 33 M56 16 L57 32 M66 16 L69 30" stroke="#8A6A52" stroke-width="1.6" fill="none"/>
+<rect x="15" y="32" width="66" height="5" fill="#3F7A5E"/>
+<rect x="18" y="37" width="60" height="16" fill="#EBD5AC"/>
+<rect x="18" y="37" width="5" height="16" fill="#A8452E"/><rect x="36" y="37" width="5" height="16" fill="#A8452E"/><rect x="55" y="37" width="5" height="16" fill="#A8452E"/><rect x="73" y="37" width="5" height="16" fill="#A8452E"/>
+<rect x="42" y="40" width="12" height="13" fill="#9C6A3E"/>
+<rect x="10" y="53" width="76" height="6" rx="1" fill="#D3CBBB"/>
+<rect x="40" y="59" width="16" height="4" fill="#BDB4A2"/>
+</g></svg>
