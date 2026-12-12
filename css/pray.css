@@ -1,0 +1,78 @@
+/* 기도·참여(pray.html) 맨 위: 현재 위치 줄 + 둥근 소메뉴, 왼쪽 글 · 오른쪽 사진 (법회·행사 css/events.css 와 같은 틀) */
+.ev-hero { background: #FAF6F0; padding: clamp(36px, 5vw, 72px) 20px; }
+.ev-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.eh-tag { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: .875rem; font-weight: 700; letter-spacing: .06em; }
+.eh-tag b { display: flex; align-items: center; gap: 8px; color: #1D5E6E; }
+.eh-tag b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1D5E6E; }
+.eh-tag i { width: 1px; height: 12px; background: #D6C9B6; }
+.eh-tag span { color: #D98A1F; letter-spacing: 0; }
+.eh-txt h1 { margin: 0 0 18px; font-size: clamp(2.125rem, 3.6vw, 3rem); line-height: 1.25; color: #2A2420; word-break: keep-all; }
+.eh-lead { margin: 0 0 14px; font-size: 1.25rem; font-weight: 700; color: #2A2420; word-break: keep-all; }
+.eh-desc { margin: 0 0 28px; font-size: 1.0625rem; line-height: 1.8; color: #5A4A3E; word-break: keep-all; }
+.eh-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 6px; background: #C8463A; color: #fff; font-weight: 700; font-size: 1rem; box-shadow: 0 3px 0 #9C3328; transition: background .2s; }
+.eh-btn:hover { background: #B23A2F; color: #fff; text-decoration: none; }
+.eh-btn span { transition: transform .2s; }
+.eh-btn:hover span { transform: translateX(3px); }
+.eh-pic { position: relative; margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(50, 35, 20, .2); }
+.eh-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.eh-pic figcaption { position: absolute; left: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 2px; padding: 12px 18px; background: rgba(255, 252, 245, .95); border: 1.5px solid #E6C27E; border-radius: 10px; box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+.eh-pic figcaption small { font-size: .8125rem; font-weight: 700; color: #C8863A; }
+.eh-pic figcaption b { font-size: 1.125rem; color: #2A2420; }
+.eh-pic figcaption span { font-size: .875rem; color: #6A5A4E; }
+@media (max-width: 47.5em) {
+  .ev-hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .eh-desc br { display: none; }
+}
+@media (min-width: 47.5625em) { .ev-hero .wrap { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); } }
+@media (min-width: 47.5625em) { .eh-txt h1 { white-space: nowrap; font-size: clamp(1.75rem, 3vw, 2.75rem); } }
+
+/* ── 현재 위치 줄 + 안의 메뉴 둥근 버튼 (둘러보기 css/tour.css 와 같은 모양) ── */
+.tour-nav { background: #fff; border-bottom: 1px solid #E8DCCB; }
+.tour-nav > .wrap { padding-left: 20px; padding-right: 20px; }
+.tn-crumb { margin: 0; padding: 7px 0; font-size: .875rem; color: #7A6A5E; border-bottom: 1px solid #E8DCCB; }
+.tn-crumb a { color: #7A6A5E; }
+.tn-crumb a:hover { color: var(--acc); }
+.tn-crumb i { font-style: normal; margin: 0 9px; color: #B3A594; }
+.tn-crumb b { color: #2A2420; font-weight: 600; }
+.tn-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 11px 20px; }
+.tn-tabs a { padding: 6px 20px; border-radius: 999px; background: #fff; border: 1px solid #E2D6C6; font-size: 1rem; font-weight: 600; color: #3A2E26; transition: background .2s, color .2s, border-color .2s; }
+.tn-tabs a:hover { border-color: #B5452F; color: #B5452F; text-decoration: none; }
+.tn-tabs a.on { background: #B5452F; border-color: #B5452F; color: #fff; }
+/* 휴대폰: 안의 메뉴 둥근 버튼을 한 줄로 (글씨·여백을 조금 줄이고, 그래도 넘치면 옆으로 밀어 보기) */
+@media (max-width: 37.5em) {
+  .tn-tabs { flex-wrap: nowrap; justify-content: flex-start; gap: 6px; padding: 9px 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tn-tabs::-webkit-scrollbar { display: none; }
+  .tn-tabs a { flex: none; padding: 5px 11px; font-size: .875rem; white-space: nowrap; }
+  .tn-tabs a:first-child { margin-left: auto; }
+  .tn-tabs a:last-child { margin-right: auto; }
+}
+.eh-lead .nw { white-space: nowrap; }   /* 낱말 묶음이 중간에서 갈라지지 않게 */
+
+/* ── 기도 안내 카드: 위 색 띠 · 기간 꼬리표 · 제목 · 설명 (법회·행사 연중 행사 카드와 같은 둥근 흰 카드) ── */
+.pr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+.pr-cards > div { padding: 20px 22px 22px; background: #fff; border: 1px solid #ECE3D6; border-top: 4px solid var(--c); border-radius: 14px; box-shadow: 0 6px 20px rgba(80, 50, 20, .06); transition: transform .2s, box-shadow .2s; }
+.pr-cards > div:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(80, 50, 20, .1); }
+.pr-cards .mo { display: inline-block; padding: 3px 11px; border-radius: 999px; background: var(--c-soft); color: var(--c-ink); font-family: var(--sans); font-size: .8125rem; font-weight: 700; }
+.pr-cards h3 { margin: 10px 0 6px; font-family: var(--sans); font-size: 1.25rem; font-weight: 700; color: #2A2420; }
+.pr-cards p { margin: 0; font-size: 1rem; line-height: 1.7; color: #4A3F37; }
+@media (max-width: 62em) { .pr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 37.5em) { .pr-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* 구역 안 작은 이름표(접수할 때 알려 주실 내용 등)와 간격 */
+.pr-ways { margin-top: 0; }
+.pr-sub { margin: clamp(32px, 4vw, 44px) 0 16px; }
+.pr-room { margin-top: 0; }
+.sec .md-tip { margin-top: 24px; }
+
+/* 소원 연등 마당: 둥근 모서리 */
+#lantern .lantern-yard { margin-top: clamp(32px, 4vw, 44px); border-radius: 16px; overflow: hidden; }
+.pr-room .tr-pic img { transform: none; }   /* 연등 사진은 확대 없이 그대로 */
+/* 매월·100일 같은 색 꼬리표를 카드 오른쪽 위로, 제목은 왼쪽 맨 위로 */
+.pr-cards > div { position: relative; }
+.pr-cards .mo { position: absolute; top: 20px; right: 20px; }
+.pr-cards h3 { margin-top: 0; padding-right: 76px; }
+/* 소원 연등: 화면마다 줄 수를 정해 빈자리가 없게 (PC 8개 한 줄 · 태블릿 4개씩 두 줄 · 휴대폰 3개씩 세 줄 + 휴대폰 전용 9번째 연등) */
+#lantern .lanterns { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+#lantern .ln-m { display: none; }
+@media (max-width: 62em) { #lantern .lanterns { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 37.5em) { #lantern .lanterns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 6px; } #lantern .ln-m { display: block; } #lantern .lantern p, #lantern .lantern small { font-size: .875rem; word-break: keep-all; } }

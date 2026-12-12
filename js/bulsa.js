@@ -21,10 +21,22 @@
   const error = document.getElementById('bf-error');
   const done = document.getElementById('bf-done');
 
-  // 불사 고르는 칸 (라디오 단추를 카드 모양으로)
+  // 불사 카드 왼쪽 그림 (선으로 그린 기와지붕 전각 · 앉은 불상)
+  const ICONS = {
+    giwa: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 7h14"/><path d="M13 7c-1 5-5 8-10 8.5 2 1 4 1.5 6 1.2h22c2 .3 4-.2 6-1.2-5-.5-9-3.5-10-8.5"/><path d="M15 8.5l-1 6M20 8v7M25 8.5l1 6"/><path d="M7 20h26"/><path d="M9 16.7V34M31 16.7V34"/><path d="M15 34V24h10v10M20 24v10"/><path d="M5 34h30"/></svg>',
+    gwaneum: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="4.5" r="1.6"/><path d="M16 11c0-3 1.8-5 4-5s4 2 4 5-1.8 5-4 5-4-2-4-5z"/><path d="M18 16v1.5M22 16v1.5"/><path d="M18 17.5c-4 .5-6 3-6.5 7l-.5 4M22 17.5c4 .5 6 3 6.5 7l.5 4"/><path d="M15.5 27c2.5 1.5 6.5 1.5 9 0"/><path d="M7 33c1-3.5 6-5 13-5s12 1.5 13 5c-1 2.5-6 3.5-13 3.5S8 35.5 7 33z"/><path d="M12 32.5c4 1.5 12 1.5 16 0"/></svg>',
+  };
+
+  // 불사 고르는 칸 (라디오 단추를 카드 모양으로: 그림 · 이름 · 단위당 금액 · 고르면 오른쪽 위 체크)
   kindsBox.innerHTML = KINDS.map(([v, name, u, price], i) =>
-    `<label class="kind"><input type="radio" name="kind" value="${v}"${i ? '' : ' checked'}><span><b>${name}</b><small>${u}당 ${won(price)}</small></span></label>`
+    `<label class="kind"><input type="radio" name="kind" value="${v}"${i ? '' : ' checked'}><span>${ICONS[v] || ''}<span class="kt"><b>${name}</b><small>${u}당 ${won(price)}</small></span></span></label>`
   ).join('');
+
+  // 수량 + / − 단추
+  form.querySelectorAll('.qb').forEach(b => b.addEventListener('click', () => {
+    qty.value = Math.min(99, Math.max(1, (parseInt(qty.value, 10) || 1) + Number(b.dataset.step)));
+    update();
+  }));
 
   const current = () => KINDS.find(k => k[0] === form.kind.value) || KINDS[0];
   const update = () => {
@@ -54,7 +66,6 @@
     if (!f.names.value.trim()) msg = '동참자(축원 받을 분)를 한 분 이상 적어 주세요.';
     else if (!f.name.value.trim()) msg = '신청인 이름을 적어 주세요.';
     else if (tel.length < 9 || tel.length > 11) msg = '연락처를 바르게 적어 주세요. 예) 010-1234-5678';
-    else if (!f.agree.checked) msg = '연락처를 모으는 것에 동의해 주셔야 접수할 수 있습니다.';
     error.textContent = msg;
     if (msg) return;
 

@@ -15,7 +15,7 @@
     ['stay.html',   '산사 체험', [
       ['program', '템플스테이'], ['plan', '일정표'], ['guide', '신청·준비물'], ['meditate', '명상 안내'], ['manners', '사찰 예절']]],
     ['vr.html',     '가상 사찰', [
-      ['intro', '소개'], ['do', '할 수 있는 것'], ['how', '조작 방법'], ['status', '준비 상황']]],
+      ['ready', '준비 중']]],
     ['pray.html',   '기도·참여', [
       ['prayer', '기도 안내'], ['apply', '접수 방법'], ['lantern', '소원 연등']]],
     ['bulsa.html',  '불사', [
@@ -279,7 +279,7 @@
     if (card) card.addEventListener('click', e => { if (!e.target.closest('a, button')) btn.click(); });
   });
   document.querySelectorAll('dialog.dlg').forEach(dlg => {
-    dlg.addEventListener('close', () => document.documentElement.classList.remove('no-scroll'));
+    dlg.addEventListener('close', () => { document.documentElement.classList.remove('no-scroll'); ['left', 'top', 'right', 'bottom', 'transform', 'margin'].forEach(p => dlg.style.removeProperty(p)); });   // 닫으면 옮긴 자리 초기화 → 다음엔 다시 가운데
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // 바깥 누르면 닫힘
     dlg.querySelectorAll('.dlg-close, a[href^="#"]').forEach(b => b.addEventListener('click', () => dlg.close()));
   });
@@ -363,8 +363,9 @@
 (() => {
   let drag = null;
   document.addEventListener('pointerdown', e => {
-    const pop = e.target.closest('.popup');
+    const pop = e.target.closest('.popup, dialog.tp-dlg');   // 메인 팝업 + 산사 체험 프로그램 팝업창
     if (!pop || e.button !== 0 || e.target.closest('a, button, input, label, select, textarea')) return;
+    if (e.target === pop && pop.tagName === 'DIALOG') { const b = pop.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return; }   // 창 바깥(어두운 배경) 누름은 옮기기가 아니라 닫기
     const r = pop.getBoundingClientRect();
     // 지금 보이는 자리 그대로 left/top 기준으로 바꿔 둠 (모바일의 가운데 정렬·아래 붙임 해제)
     Object.assign(pop.style, { left: r.left + 'px', top: r.top + 'px', right: 'auto', bottom: 'auto', transform: 'none', margin: '0' });
@@ -386,8 +387,39 @@
   const end = e => {
     if (!drag || e.pointerId !== drag.id) return;
     drag.pop.classList.remove('dragging');
+    // 끌고 난 뒤 손을 뗄 때 생기는 클릭이 '바깥 누르면 닫힘'으로 잘못 읽히지 않게 한 번 막음
+    if (drag.pop.tagName === 'DIALOG') { const stop = ev => ev.stopPropagation(); addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, { capture: true }), 0); }
     drag = null;
   };
   document.addEventListener('pointerup', end);
   document.addEventListener('pointercancel', end);
 })();
+
+/* ── 사진 위 안의 메뉴(.pt-tabs, 산사 체험): 누른 버튼을 빨갛게, 현재 위치 줄 마지막 글자도 바꿈 ── */
+document.querySelectorAll('.pt-tabs').forEach(bar => {
+  const now = bar.parentElement.querySelector('.pt-crumb b');
+  bar.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    bar.querySelectorAll('a').forEach(x => x.classList.toggle('on', x === a));
+    if (now) now.textContent = a.textContent;
+  });
+});
+
+/* ── 둥근 소메뉴(.tn-tabs[data-spy], 기도·참여): 누르거나 스크롤로 보고 있는 구역의 버튼을 빨갛게, 현재 위치 줄 글자도 바꿈 ── */
+document.querySelectorAll('.tn-tabs[data-spy]').forEach(bar => {
+  const tabs = [...bar.querySelectorAll('a[href^="#"]')];
+  const now = bar.closest('.tour-nav')?.querySelector('.tn-now');
+  const set = a => {
+    tabs.forEach(x => x.classList.toggle('on', x === a));
+    if (now) now.textContent = a.textContent;
+  };
+  tabs.forEach(a => a.addEventListener('click', () => set(a)));
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    const a = tabs.find(x => x.getAttribute('href') === '#' + en.target.id);
+    if (a) set(a);
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  tabs.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+});

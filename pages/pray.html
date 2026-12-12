@@ -10,80 +10,107 @@
 <link rel="stylesheet" href="../css/sub.css">
 <link rel="stylesheet" href="../css/type.css">
 <link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/stay.css">
+<link rel="stylesheet" href="../css/pray.css">
 </head>
 <body>
 <header class="top"></header>
 
-<div class="phero">
-  <img src="../images/daeungjeon.jpg" alt="대웅전과 삼층 석탑">
-  <div class="phero-txt">
-    <p class="crumb">기도·참여</p>
-    <h1>마음을 모아 올리는 기도</h1>
-    <p>가족의 평안을 비는 기도, 소원을 담은 연등</p>
+<!-- 현재 위치(홈 › 기도·참여 › …)와 안의 메뉴 둥근 버튼: 법회·행사 · 사찰 소식과 같은 틀 (css/pray.css, js/common.js) -->
+<div class="tour-nav">
+  <div class="wrap">
+    <p class="tn-crumb"><a href="home.html">홈</a><i>›</i><a href="pray.html">기도 · 참여</a><i>›</i><b class="tn-now">기도 안내</b></p>
   </div>
+  <nav class="tn-tabs" data-spy aria-label="기도·참여 안의 메뉴">
+    <a href="#prayer" class="on">기도 안내</a>
+    <a href="#apply">접수 방법</a>
+    <a href="#lantern">소원 연등</a>
+  </nav>
 </div>
 
-<nav class="tabs" aria-label="기도·참여 안의 메뉴">
-  <a href="#prayer">기도 안내</a>
-  <a href="#apply">접수 방법</a>
-  <a href="#lantern">소원 연등</a>
-</nav>
-
-<!-- ── 기도 안내 ── -->
-<section class="band sec" id="prayer">
+<!-- 맨 위: 왼쪽 글(영문 이름표 · 큰 제목 · 안내 · 버튼), 오른쪽 둥근 모서리 법당 기도 사진과 이달의 기도 표 (css/pray.css) -->
+<section class="ev-hero">
   <div class="wrap">
-    <h2>기도 안내</h2>
-    <p class="sub">스님들이 접수하신 분의 이름과 발원을 부처님께 올려 드립니다. 직접 오시지 못해도 기도에 함께하실 수 있습니다.</p>
-    <div class="year cols3">
-      <div class="hl"><span class="mo">매월</span><h3>초하루·보름 기도</h3><p>매달 음력 1일과 15일, 한 달 동안 가족의 건강과 평안을 빕니다.</p></div>
-      <div><span class="mo">100일</span><h3>백일 기도</h3><p>입시, 취업, 건강 회복 등 간절한 소원을 100일 동안 매일 올립니다.</p></div>
-      <div><span class="mo">1년</span><h3>등 기도 (인등)</h3><p>대웅전에 이름을 적은 등을 1년 동안 밝혀 두고 매일 축원합니다.</p></div>
-      <div><span class="mo">49일</span><h3>49재 · 천도재</h3><p>돌아가신 분이 좋은 곳에 가시도록 49일 동안 7번의 재를 올립니다.</p></div>
-      <div><span class="mo">수시</span><h3>생일 · 기념일 축원</h3><p>가족의 생일이나 결혼기념일에 맞춰 축원을 올려 드립니다.</p></div>
-      <div><span class="mo">입시철</span><h3>수능·합격 기도</h3><p>시험 100일 전부터 시험 당일까지 관음전에서 함께 기도합니다.</p></div>
+    <div class="eh-txt">
+      <p class="eh-tag"><b>PRAYER &amp; OFFERING</b><i></i><span>기도 · 참여</span></p>
+      <h1>마음을 모아 올리는 기도</h1>
+      <p class="eh-lead"><span class="nw">가족의 평안을 비는 기도,</span> <span class="nw">소원을 담은 연등</span></p>
+      <p class="eh-desc">스님들이 접수하신 분의 이름과 발원을 부처님께 올려 드립니다. <br>직접 오시지 못해도 전화나 우편으로 기도에 함께하실 수 있습니다.</p>
+      <a class="eh-btn" href="#apply">기도 접수 방법 보기 <span aria-hidden="true">→</span></a>
     </div>
-    <div class="notice"><b>기도비 안내</b> · 기도의 종류와 기간에 따라 다릅니다. 종무소에 문의해 주세요. 형편이 어려운 분도 마음만으로 함께하실 수 있습니다.</div>
+    <figure class="eh-pic">
+      <img src="../images/법당_정진_연등.jpg" alt="연등이 밝혀진 법당에서 스님과 신도들이 함께 기도하는 모습">
+      <figcaption><small>✦ 이달의 기도</small><b>동지 기도</b><span>12월 22일 · 대웅전</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- ── 접수 방법 ── -->
+<!-- ── 기도 안내: 법회·행사와 같은 소제목 + 위 색 띠가 있는 둥근 흰 카드 (css/pray.css) ── -->
+<section class="band sec" id="prayer">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">PRAYER SERVICES</p>
+      <h2>기도 안내</h2>
+      <p class="sub">스님들이 접수하신 분의 이름과 발원을 부처님께 올려 드립니다. 직접 오시지 못해도 기도에 함께하실 수 있습니다.</p>
+    </div>
+    <div class="pr-cards">
+      <div class="c-red"><span class="mo">매월</span><h3>초하루·보름 기도</h3><p>매달 음력 1일과 15일, 한 달 동안 가족의 건강과 평안을 빕니다.</p></div>
+      <div class="c-teal"><span class="mo">100일</span><h3>백일 기도</h3><p>입시, 취업, 건강 회복 등 간절한 소원을 100일 동안 매일 올립니다.</p></div>
+      <div class="c-gold"><span class="mo">1년</span><h3>등 기도 (인등)</h3><p>대웅전에 이름을 적은 등을 1년 동안 밝혀 두고 매일 축원합니다.</p></div>
+      <div class="c-green"><span class="mo">49일</span><h3>49재 · 천도재</h3><p>돌아가신 분이 좋은 곳에 가시도록 49일 동안 7번의 재를 올립니다.</p></div>
+      <div class="c-pink"><span class="mo">수시</span><h3>생일 · 기념일 축원</h3><p>가족의 생일이나 결혼기념일에 맞춰 축원을 올려 드립니다.</p></div>
+      <div class="c-gray"><span class="mo">입시철</span><h3>수능·합격 기도</h3><p>시험 100일 전부터 시험 당일까지 관음전에서 함께 기도합니다.</p></div>
+    </div>
+    <p class="md-tip"><span aria-hidden="true">💡</span> <b>기도비 안내</b> · 기도의 종류와 기간에 따라 다릅니다. 종무소에 문의해 주세요. 형편이 어려운 분도 마음만으로 함께하실 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ── 접수 방법: 아이콘 상자 3개 + STEP 카드 4개 (css/stay.css 의 같은 모양을 함께 씀) ── -->
 <section class="band sec" id="apply">
   <div class="wrap">
-    <h2>접수 방법</h2>
-    <p class="sub">세 가지 방법 중 편한 방법으로 접수해 주세요.</p>
-    <div class="info" style="margin-top:0">
-      <div><h3>방문 접수</h3><p>종무소에서 접수합니다. <br>09:00 – 17:00 (점심 12–13시 제외)</p></div>
-      <div><h3>전화 접수</h3><p>종무소 055-000-0000 <br>접수 후 안내드리는 방법으로 기도비를 보내 주세요.</p></div>
-      <div><h3>온라인 접수</h3><p>준비 중입니다. 사이트에서 바로 접수할 수 있도록 만들고 있습니다.</p></div>
+    <div class="sec-head">
+      <p class="eyebrow">HOW TO APPLY</p>
+      <h2>접수 방법</h2>
+      <p class="sub">세 가지 방법 중 편한 방법으로 접수해 주세요.</p>
     </div>
-    <h3 style="margin:36px 0 14px;font-size:23px">접수할 때 알려 주실 내용</h3>
-    <ol class="steps">
-      <li><b>기도 종류</b><span>초하루·보름, 백일, 등 기도 등</span></li>
-      <li><b>축원 받을 분</b><span>이름과 생년 (가족 모두 가능)</span></li>
-      <li><b>사는 곳</b><span>시·군·구까지만 적어도 됩니다</span></li>
-      <li><b>발원</b><span>건강, 합격, 평안 등 비는 내용</span></li>
+    <div class="ap-kit pr-ways">
+      <div class="c-red"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5v8.5H4z"/><path d="M10 19.5V14h4v5.5"/></svg>방문 접수</h3><ul><li>종무소에서 접수합니다.</li><li>09:00 – 17:00 (점심 12–13시 제외)</li></ul></div>
+      <div class="c-teal"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>전화 접수</h3><ul><li>종무소 055-000-0000</li><li>접수 후 안내드리는 방법으로 기도비를 보내 주세요.</li></ul></div>
+      <div class="c-gold"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="1.8"/><path d="M8.5 20.5h7M12 17v3.5"/></svg>온라인 접수</h3><ul><li>준비 중입니다.</li><li>사이트에서 바로 접수할 수 있도록 만들고 있습니다.</li></ul></div>
+    </div>
+    <p class="tr-tag pr-sub"><b>CHECKLIST</b><i></i><span>접수할 때 알려 주실 내용</span></p>
+    <ol class="steps ap-steps">
+      <li class="c-gold"><i>STEP 01</i><b>기도 종류</b><span>초하루·보름, 백일, 등 기도 등</span></li>
+      <li class="c-teal"><i>STEP 02</i><b>축원 받을 분</b><span>이름과 생년 (가족 모두 가능)</span></li>
+      <li class="c-green"><i>STEP 03</i><b>사는 곳</b><span>시·군·구까지만 적어도 됩니다</span></li>
+      <li class="c-red"><i>STEP 04</i><b>발원</b><span>건강, 합격, 평안 등 비는 내용</span></li>
     </ol>
-    <p class="note">전화번호와 운영 시간은 시안용 가상 정보입니다.</p>
+    <p class="note ap-note">※ 전화번호와 운영 시간은 시안용 가상 정보입니다.</p>
   </div>
 </section>
 
 <!-- ── 소원 연등 ── -->
 <section class="band sec" id="lantern">
   <div class="wrap">
-    <h2>소원 연등</h2>
-    <p class="sub">연등에 소원을 적어 대웅전 앞마당에 밝혀 드립니다. 앞으로는 사이트에서 직접 소원을 적고, 가상 사찰 앞마당에서 내 연등을 찾아볼 수 있게 됩니다.</p>
+    <div class="sec-head">
+      <p class="eyebrow">WISH LANTERNS</p>
+      <h2>소원 연등</h2>
+      <p class="sub">연등에 소원을 적어 대웅전 앞마당에 밝혀 드립니다. 앞으로는 사이트에서 직접 소원을 적고, 가상 사찰 앞마당에서 내 연등을 찾아볼 수 있게 됩니다.</p>
+    </div>
 
-    <div class="split" style="margin-bottom:32px">
-      <figure><img src="../images/lanterns.jpg" alt="밤이 된 대웅전 앞마당에 연꽃 모양 연등 수백 개가 줄지어 밝혀진 모습" loading="lazy"></figure>
-      <div class="prose">
-        <h3 style="font-size:26px;margin-bottom:12px">밤의 연등 마당</h3>
-        <p>해가 지면 대웅전 앞마당에 걸린 연등에 하나둘 불이 들어옵니다. 분홍, 노랑, 하양, 파랑의 연꽃등이 처마 아래부터 마당 끝까지 줄지어 이어지고, 어두운 산사가 꽃밭처럼 환해집니다.</p>
-        <p>연등마다 아래에 하얀 <b>소원지</b>가 달려 있습니다. 소원지에는 연등을 올린 분의 이름과 소원이 적혀 있어, 바람이 불 때마다 수백 개의 소원이 함께 흔들립니다.</p>
-        <p>연등은 어둠을 밝히는 지혜를 뜻합니다. 부처님오신날 전후 한 달 동안 가장 많은 연등이 걸리며, 이때는 밤 9시까지 마당을 열어 연등 아래를 걸으며 탑돌이를 할 수 있습니다.</p>
-        <ul class="facts">
-          <li><b>관람 시기</b>부처님오신날 전후 한 달, 해 진 뒤</li>
-          <li><b>야간 개방</b>그 기간에만 21:00까지</li>
-        </ul>
+    <!-- 밤의 연등 마당: 산사 체험 '다실 운수실'과 같은 틀 (왼쪽 둥근 사진, 오른쪽 표 · 제목 · 글 · 쓰임 표) -->
+    <div class="tp-room pr-room">
+      <p class="tr-tag"><b>LANTERN YARD</b><i></i><span>밤의 연등 마당</span></p>
+      <div class="tr-in">
+        <figure><div class="tr-pic"><img src="../images/lanterns.jpg" alt="밤이 된 대웅전 앞마당에 연꽃 모양 연등 수백 개가 줄지어 밝혀진 모습" loading="lazy"></div><figcaption>해가 지면 불이 들어오는 대웅전 앞마당의 연등</figcaption></figure>
+        <div class="tr-txt">
+          <p class="tr-chip">부처님오신날 전후 한 달</p>
+          <h3>밤의 연등 마당</h3>
+          <p>해가 지면 대웅전 앞마당에 걸린 연등에 하나둘 불이 들어옵니다. 분홍, 노랑, 하양, 파랑의 연꽃등이 처마 아래부터 마당 끝까지 줄지어 이어지고, 어두운 산사가 꽃밭처럼 환해집니다.</p>
+          <p>연등마다 아래에 하얀 소원지가 달려 있습니다. 소원지에는 연등을 올린 분의 이름과 소원이 적혀 있어, 바람이 불 때마다 수백 개의 소원이 함께 흔들립니다.</p>
+          <p>연등은 어둠을 밝히는 지혜를 뜻합니다. 이 기간에는 밤 9시까지 마당을 열어 연등 아래를 걸으며 탑돌이를 할 수 있습니다.</p>
+          <p class="tr-use"><span aria-hidden="true">🏮</span>관람: 해 진 뒤 ~ 21:00 (그 기간에만 야간 개방)</p>
+        </div>
       </div>
     </div>
 
@@ -104,13 +131,14 @@
       <p class="note">연등 속 소원은 시안용 예시입니다.</p>
     </div>
 
-    <ol class="steps" style="margin-top:24px">
-      <li><b>소원 적기</b><span>이름(또는 별명)과 소원 한 줄</span></li>
-      <li><b>연등 색 고르기</b><span>홍등, 황등, 청등, 백등</span></li>
-      <li><b>연등 밝히기</b><span>앞마당에 실제 연등을 달아 드림</span></li>
-      <li><b>가상 사찰에서 보기</b><span>3D 앞마당에서 내 연등 찾기</span></li>
+    <p class="tr-tag pr-sub"><b>HOW IT WORKS</b><i></i><span>소원 연등 올리는 순서</span></p>
+    <ol class="steps ap-steps">
+      <li class="c-red"><i>STEP 01</i><b>소원 적기</b><span>이름(또는 별명)과 소원 한 줄</span></li>
+      <li class="c-gold"><i>STEP 02</i><b>연등 색 고르기</b><span>홍등, 황등, 청등, 백등</span></li>
+      <li class="c-green"><i>STEP 03</i><b>연등 밝히기</b><span>앞마당에 실제 연등을 달아 드림</span></li>
+      <li class="c-teal"><i>STEP 04</i><b>가상 사찰에서 보기</b><span>3D 앞마당에서 내 연등 찾기</span></li>
     </ol>
-    <div class="notice"><b>준비 중</b> · 사이트에서 소원을 적는 기능은 관리자 기능과 함께 만들 예정입니다. 지금은 종무소에서 접수합니다.</div>
+    <p class="md-tip"><span aria-hidden="true">💡</span> <b>준비 중</b> · 사이트에서 소원을 적는 기능은 관리자 기능과 함께 만들 예정입니다. 지금은 종무소에서 접수합니다.</p>
   </div>
 </section>
 
@@ -128,10 +156,11 @@
     ['올해는 마음 편히 살기', '익명', '#C9A24A'],
     ['아기가 건강하게 태어나길', '예비 아빠', '#B8463A'],
     ['본디 무엇인지 알게 되기를', '산길 나그네', '#3F7A73'],
+    ['부모님 오래오래 건강하시길', '막내딸', '#C9A24A', 'ln-m'],   // 휴대폰(한 줄 3개)에서만 보여 3×3을 채움
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  document.getElementById('lanterns').innerHTML = WISHES.map(([w, who, color]) =>
-    `<div class="lantern"><svg viewBox="0 0 56 64" style="color:${color}" aria-hidden="true"><use href="#lan"/></svg><p>${esc(w)}<small>${esc(who)}</small></p></div>`
+  document.getElementById('lanterns').innerHTML = WISHES.map(([w, who, color, cls]) =>
+    `<div class="lantern${cls ? " " + cls : ""}"><svg viewBox="0 0 56 64" style="color:${color}" aria-hidden="true"><use href="#lan"/></svg><p>${esc(w)}<small>${esc(who)}</small></p></div>`
   ).join('');
 }
 </script>

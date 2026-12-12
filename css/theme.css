@@ -996,3 +996,28 @@ p, li, dd { text-wrap: pretty; }
 body { word-break: keep-all; overflow-wrap: break-word; }
 /* 휴대폰: 구역 소개 글(.sub)의 강제 줄바꿈은 풀고 화면 폭에 맞춰 고르게 나눔 */
 @media (max-width: 47.5em) { .sub br { display: none; } }
+
+/* v1.71 산사 체험 첫 사진: 다른 페이지보다 아래로 30% 더 길게, 글씨도 그만큼 아래쪽 여백을 넉넉히 */
+.phero.tall { height: clamp(390px, 68svh, 676px); }
+.phero.tall > img { object-position: 50% 60%; }
+.phero.tall .phero-txt { bottom: clamp(32px, 6vw, 72px); }
+/* 산사 체험: 현재 위치 줄 + 안의 메뉴 둥근 버튼을 사진 윗부분에 겹침 (투명 바탕 · 흰 글자) */
+.pt-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding: 0 clamp(28px, 9vw, 160px); }
+.phero.tall::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; background: linear-gradient(rgba(20, 12, 6, .55), rgba(20, 12, 6, 0)); pointer-events: none; }
+.pt-crumb { margin: 0; padding: 9px 0; font-size: .875rem; color: rgba(255, 255, 255, .8); border-bottom: 1px solid rgba(255, 255, 255, .3); text-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+.pt-crumb a { color: rgba(255, 255, 255, .8); }
+.pt-crumb a:hover { color: #fff; }
+.pt-crumb i { font-style: normal; margin: 0 9px; color: rgba(255, 255, 255, .55); }
+.pt-crumb b { color: #fff; font-weight: 600; }
+.pt-tabs { display: flex; justify-content: center; gap: 8px; padding: 12px 0; overflow-x: auto; scrollbar-width: none; }
+.pt-tabs::-webkit-scrollbar { display: none; }
+.pt-tabs a { flex: none; padding: 6px 20px; border-radius: 999px; background: transparent; border: 1px solid rgba(255, 255, 255, .65); font-size: 1rem; font-weight: 600; color: #fff; white-space: nowrap; text-shadow: 0 1px 4px rgba(0, 0, 0, .35); transition: background .2s, border-color .2s; }
+.pt-tabs a:hover { background: rgba(255, 255, 255, .15); border-color: #fff; color: #fff; text-decoration: none; }
+.pt-tabs a.on { background: #B5452F; border-color: #B5452F; text-shadow: none; }
+@media (max-width: 37.5em) {
+  .pt-nav { padding: 0 16px; }
+  .pt-tabs { justify-content: flex-start; gap: 6px; padding: 10px 0; }
+  .pt-tabs a { padding: 5px 11px; font-size: .875rem; }
+  .pt-tabs a:first-child { margin-left: auto; }
+  .pt-tabs a:last-child { margin-right: auto; }
+}

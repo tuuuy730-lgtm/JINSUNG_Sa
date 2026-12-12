@@ -95,3 +95,24 @@
 .nh-pin:hover { background: #F9E0CC; color: #2A2420; text-decoration: none; }
 .nw-hero .eh-pic img { transform: scale(1.2); transform-origin: 0 0; }   /* 오른쪽 아래 Gemini 반짝이 표시가 사진 틀 밖으로 나가게 */
 @media (max-width: 47.5em) { .nh-pin { display: flex; flex-wrap: wrap; gap: 2px 10px; } .nh-pin span { white-space: normal; } }
+
+/* ── 현재 위치 줄 + 안의 메뉴 둥근 버튼 (법회·행사 css/events.css 와 같은 모양) ── */
+.tour-nav { background: #fff; border-bottom: 1px solid #E8DCCB; }
+.tour-nav > .wrap { padding-left: 20px; padding-right: 20px; }
+.tn-crumb { margin: 0; padding: 7px 0; font-size: .875rem; color: #7A6A5E; border-bottom: 1px solid #E8DCCB; }
+.tn-crumb a { color: #7A6A5E; }
+.tn-crumb a:hover { color: var(--acc); }
+.tn-crumb i { font-style: normal; margin: 0 9px; color: #B3A594; }
+.tn-crumb b { color: #2A2420; font-weight: 600; }
+.tn-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 11px 20px; }
+.tn-tabs a { padding: 6px 20px; border-radius: 999px; background: #fff; border: 1px solid #E2D6C6; font-size: 1rem; font-weight: 600; color: #3A2E26; transition: background .2s, color .2s, border-color .2s; }
+.tn-tabs a:hover { border-color: #B5452F; color: #B5452F; text-decoration: none; }
+.tn-tabs a.on { background: #B5452F; border-color: #B5452F; color: #fff; }
+/* 휴대폰: 안의 메뉴 둥근 버튼을 한 줄로 (글씨·여백을 조금 줄이고, 그래도 넘치면 옆으로 밀어 보기) */
+@media (max-width: 37.5em) {
+  .tn-tabs { flex-wrap: nowrap; justify-content: flex-start; gap: 6px; padding: 9px 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tn-tabs::-webkit-scrollbar { display: none; }
+  .tn-tabs a { flex: none; padding: 5px 11px; font-size: .875rem; white-space: nowrap; }
+  .tn-tabs a:first-child { margin-left: auto; }
+  .tn-tabs a:last-child { margin-right: auto; }
+}

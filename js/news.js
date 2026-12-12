@@ -79,9 +79,25 @@
       btn(page + 1, '다음 쪽', page === pages) + '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
   }
 
+  // 맨 위 소메뉴(둥근 버튼)와 현재 위치 글자도 고른 분류에 맞춰 바꿈
+  const tabs = [...document.querySelectorAll('.tn-tabs a')];
+  const tnNow = document.getElementById('tnNow');
+  const syncTabs = c => {
+    tabs.forEach(a => a.classList.toggle('on', a.dataset.f === c));
+    const on = tabs.find(a => a.dataset.f === c);
+    if (on && tnNow) tnNow.textContent = on.textContent;
+  };
+  tabs.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    history.replaceState(null, '', '#' + a.dataset.f);
+    setCat(a.dataset.f);
+    document.getElementById('list').scrollIntoView({ behavior: 'smooth' });
+  }));
+
   const setCat = c => {
     cat = c; page = 1;
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === c));
+    syncTabs(c);
     draw();
   };
   btns.forEach(b => b.addEventListener('click', () => setCat(b.dataset.f)));
