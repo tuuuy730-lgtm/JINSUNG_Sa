@@ -189,6 +189,10 @@ a.card::after { content: "자세히 보기 →"; display: inline-block; margin-t
 .phero-txt .crumb { color: #F1D9BF; letter-spacing: .4em; }
 .phero-txt h1 { font-weight: 500; letter-spacing: .04em; }
 .phero-txt p:last-child { margin-left: auto; margin-right: auto; }
+/* v1.70 사진 위 글씨: 왼쪽 아래 (모든 화면) — 사찰 소개(.full)의 전체 화면 사진은 제외 */
+.phero:not(.full) .phero-txt { text-align: left; left: clamp(28px, 9vw, 160px); right: auto; width: min(900px, calc(100% - 2 * clamp(28px, 9vw, 160px))); transform: none; }
+.phero:not(.full) .phero-txt p:last-child { margin-left: 0; margin-right: 0; }
+.phero:not(.full)::after { background: linear-gradient(to top, rgba(25, 15, 8, .75), rgba(25, 15, 8, .25) 55%, rgba(25, 15, 8, .05)), linear-gradient(to right, rgba(25, 15, 8, .35), rgba(25, 15, 8, 0) 60%); }
 .tabs { background: var(--paper); }
 .tabs a:first-child { margin-left: auto; }
 .tabs a:last-child { margin-right: auto; }
@@ -981,3 +985,14 @@ dialog.dlg { border-top: 2px solid var(--acc); }
   .util-in { padding-right: 0; }
   .util-links .u-pray { padding-right: 12px; }
 }
+
+/* ── v1.70 모든 화면 크기에서 자연스러운 줄바꿈 ──
+   · 한국어 낱말이 중간에서 잘리지 않게(keep-all), 너무 긴 영문·주소만 필요할 때 끊음
+   · 제목 · 한두 줄 소개 글은 줄 길이를 고르게(balance) → 마지막 줄에 '합니다.'만 남는 일 없게
+   · 본문 문단은 마지막 줄에 낱말 하나만 외롭게 남지 않게(pretty) */
+p, li, dd, dt, td, th, figcaption, blockquote, h1, h2, h3, h4, summary { word-break: keep-all; overflow-wrap: break-word; }
+h1, h2, h3, h4, .sub, .lead, .eh-lead, figcaption, .sec-head .sub, .hall-head .sub, .ab-head .sub { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+body { word-break: keep-all; overflow-wrap: break-word; }
+/* 휴대폰: 구역 소개 글(.sub)의 강제 줄바꿈은 풀고 화면 폭에 맞춰 고르게 나눔 */
+@media (max-width: 47.5em) { .sub br { display: none; } }

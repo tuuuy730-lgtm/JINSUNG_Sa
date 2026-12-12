@@ -63,3 +63,35 @@
   .nb-list time { margin-left: auto; font-size: .875rem; }
   .nb-list .body { padding: 2px 16px 14px; }
 }
+
+/* ── 맨 위 글·사진 (법회·행사 css/events.css 와 같은 틀) ── */
+.ev-hero { background: #FAF6F0; padding: clamp(36px, 5vw, 72px) 20px; }
+.ev-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.eh-tag { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: .875rem; font-weight: 700; letter-spacing: .06em; }
+.eh-tag b { display: flex; align-items: center; gap: 8px; color: #1D5E6E; }
+.eh-tag b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1D5E6E; }
+.eh-tag i { width: 1px; height: 12px; background: #D6C9B6; }
+.eh-tag span { color: #D98A1F; letter-spacing: 0; }
+.eh-txt h1 { margin: 0 0 18px; font-size: clamp(2.125rem, 3.6vw, 3rem); line-height: 1.25; color: #2A2420; word-break: keep-all; }
+.eh-lead { margin: 0 0 14px; font-size: 1.25rem; font-weight: 700; color: #2A2420; word-break: keep-all; }
+.eh-desc { margin: 0 0 28px; font-size: 1.0625rem; line-height: 1.8; color: #5A4A3E; word-break: keep-all; }
+.eh-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 6px; background: #C8463A; color: #fff; font-weight: 700; font-size: 1rem; box-shadow: 0 3px 0 #9C3328; transition: background .2s; }
+.eh-btn:hover { background: #B23A2F; color: #fff; text-decoration: none; }
+.eh-btn span { transition: transform .2s; }
+.eh-btn:hover span { transform: translateX(3px); }
+.eh-pic { position: relative; margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(50, 35, 20, .2); }
+.eh-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (max-width: 47.5em) {
+  .ev-hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .eh-desc br { display: none; }
+}
+@media (min-width: 47.5625em) { .ev-hero .wrap { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); } }
+@media (min-width: 47.5625em) { .eh-txt h1 { white-space: nowrap; font-size: clamp(1.75rem, 3vw, 2.75rem); } }
+/* 사찰 소식 맨 위: 검색창 대신 맨 위 고정 공지로 가는 바로가기, 누각 바다 사진은 바다가 보이게 */
+.nw-hero .eh-desc { margin-bottom: 24px; }
+.nh-pin { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 10px 16px; border-radius: 8px; background: #FCEBDD; border: 1px solid #F2CFB4; color: #5A4A3E; font-size: .9375rem; transition: background .2s; }
+.nh-pin b { flex: none; color: #C8463A; font-weight: 700; }
+.nh-pin span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nh-pin:hover { background: #F9E0CC; color: #2A2420; text-decoration: none; }
+.nw-hero .eh-pic img { transform: scale(1.2); transform-origin: 0 0; }   /* 오른쪽 아래 Gemini 반짝이 표시가 사진 틀 밖으로 나가게 */
+@media (max-width: 47.5em) { .nh-pin { display: flex; flex-wrap: wrap; gap: 2px 10px; } .nh-pin span { white-space: normal; } }

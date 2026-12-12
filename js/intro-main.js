@@ -82,7 +82,9 @@
   // 사진마다 보여 주는 시간이 다를 수 있으므로(stay) 한 장씩 다음 시간을 잡음
   function play() {
     clearTimeout(timer);
-    const next = () => { timer = setTimeout(() => { show(now + 1); next(); }, SCENES[now].stay || STAY); };
+    // 세로로 긴 화면(휴대폰 등)에서는 첫 사진도 움직임 대신 확대이므로 다른 사진과 같은 시간(STAY)으로
+    const panOK = () => !matchMedia("(max-aspect-ratio: 5/4)").matches;
+    const next = () => { timer = setTimeout(() => { show(now + 1); next(); }, (SCENES[now].pan && !panOK() ? STAY : SCENES[now].stay) || STAY); };
     next();
     pauseBtn.textContent = '❚❚';
     pauseBtn.setAttribute('aria-label', '장면 멈춤');
