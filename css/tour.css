@@ -117,3 +117,63 @@
 .mag-pic.sq13 { flex: none; }
 .mag-pic.sq13 img { aspect-ratio: 1 / 1; object-position: 72% 60%; }
 @media (min-width: 47.5625em) { .mag-pic.sq13 { width: 104%; } }
+
+/* 전각 상세 안내 머리말: 위 작은 영문, 가운데 제목, 아래 가는 선, 한 줄 설명 */
+.hall-head { text-align: center; margin-bottom: clamp(30px, 4vw, 48px); }
+.hall-head .eyebrow { margin: 0 0 10px; font-family: var(--sans); font-size: .9375rem; font-weight: 500; letter-spacing: .14em; color: #8A7A6E; }
+#halls .hall-head h2 { margin: 0 auto; width: fit-content; }
+#halls .hall-head h2::after { content: "" !important; display: block; width: 100%; min-width: 0; height: 1px; aspect-ratio: auto; margin: 22px auto 0; background: #D9A98A; }
+.hall-head .sub { margin: 22px auto 0; max-width: none; }
+
+/* ── 성보 · 문화유산: 머리말(전각 상세 안내와 같은 모양) + 사진 카드 3장 · 2장 가운데 ── */
+#treasure .hall-head h2 { margin: 0 auto; width: fit-content; }
+#treasure .hall-head h2::after { content: "" !important; display: block; width: 100%; min-width: 0; height: 1px; aspect-ratio: auto; margin: 22px auto 0; background: #D9A98A; }
+.t1 { --t: #C8463A; } .t2 { --t: #1F5A3A; } .t3 { --t: #D0394F; } .t4 { --t: #D98A1F; } .t5 { --t: #1D5E6E; }
+.tcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.tcards li { grid-column: span 2; background: #fff; border: 1px solid #E6DCCD; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 12px rgba(60, 40, 20, .07); }
+.tcards li:nth-child(4) { grid-column: 2 / span 2; }
+.tcards img { display: block; width: 100%; aspect-ratio: 306 / 131; object-fit: cover; }
+.tc-t { padding: 16px 18px 18px; }
+.tc-n { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.tc-n em { font-style: normal; font-size: 1.125rem; font-weight: 700; color: var(--t); }
+.tc-n span { padding: 2px 9px; border-radius: 999px; background: var(--t); color: #fff; font-size: .8125rem; font-weight: 600; }
+.tc-t h3 { margin: 0 0 6px; font-size: 1.25rem; color: #2A2420; }
+.tc-t > p:not(.tc-n) { margin: 0 0 12px; font-size: .9375rem; line-height: 1.6; color: #5A4A3E; word-break: keep-all; min-height: 3.2em; }
+.tc-t details summary { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border: 1px solid #D6C9B6; border-radius: 6px; cursor: pointer; list-style: none; font-size: .875rem; font-weight: 600; color: #3A2E26; background: #fff; transition: border-color .2s, color .2s; }
+.tc-t details summary::-webkit-details-marker { display: none; }
+.tc-t details summary::after { content: "→"; }
+.tc-t details[open] summary::after { content: "↑"; }
+.tc-t details summary:hover { border-color: var(--t); color: var(--t); }
+.tc-t details p { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed #E2D6C6; font-size: .9375rem; line-height: 1.7; color: #4A3A30; word-break: keep-all; }
+.tc-note { margin: 22px 0 0; text-align: center; font-size: .875rem; color: #8A7A6E; }
+@media (max-width: 62em) { .tcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tcards li, .tcards li:nth-child(4) { grid-column: auto; } }
+@media (max-width: 30em) { .tcards { grid-template-columns: minmax(0, 1fr); } }
+.tc-t > p:not(.tc-n) { min-height: 4.8em; }
+
+/* ── 사찰 풍경 · 사진첩: 큰 사진(16:9 같은 크기) + 좌우 화살표 + 아래 작은 사진 줄 ── */
+#gallery .hall-head h2 { margin: 0 auto; width: fit-content; }
+#gallery .hall-head h2::after { content: "" !important; display: block; width: 100%; min-width: 0; height: 1px; aspect-ratio: auto; margin: 22px auto 0; background: #D9A98A; }
+.al-stage { position: relative; }
+.al-main { margin: 0; }
+.al-main img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #E9E1D6; }
+.al-main figcaption { display: flex; gap: 14px; align-items: baseline; justify-content: center; padding: 12px 0 0; font-size: 1rem; color: #4A3A30; }
+.al-main figcaption b { font-size: .875rem; font-weight: 600; color: #B5452F; letter-spacing: .05em; }
+.al-arrow { position: absolute; top: calc(50% - 22px); transform: translateY(-50%); width: 44px; height: 72px; padding: 0; border: 0; background: none; cursor: pointer; color: #5A4A3E; }
+.al-arrow svg { width: 24px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.al-arrow:hover { color: #B5452F; }
+.al-arrow.prev { left: -62px; }
+.al-arrow.next { right: -62px; }
+.al-strip { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 18px 14px; background: #EFE7DB; border-radius: 4px; }
+.al-step { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 3px; background: #DCCFBD; color: #fff; cursor: pointer; }
+.al-step.next { background: #B5452F; }
+.al-step:hover { background: #8E3423; }
+.al-step svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.al-thumbs { list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; flex: 1; }
+.al-thumbs::-webkit-scrollbar { display: none; }
+.al-thumbs li { flex: 0 0 calc((100% - 12px * 5) / 6); }
+.al-thumbs button { display: block; width: 100%; padding: 0; border: 3px solid transparent; border-radius: 3px; background: none; cursor: pointer; opacity: .75; transition: opacity .2s, border-color .2s; }
+.al-thumbs button:hover { opacity: 1; }
+.al-thumbs button.on { border-color: #E07A2E; opacity: 1; }
+.al-thumbs img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 82em) { .al-arrow.prev { left: 10px; } .al-arrow.next { right: 10px; } .al-arrow { color: #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); } .al-arrow:hover { color: #fff; } }
+@media (max-width: 47.5em) { .al-thumbs li { flex-basis: calc((100% - 12px * 2) / 3); } }

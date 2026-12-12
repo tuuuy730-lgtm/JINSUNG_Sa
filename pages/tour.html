@@ -70,8 +70,11 @@
 <!-- ── 전각 상세 안내: 사진 카드 4칸 × 2줄 (사진 · 색 번호 · 이름 · 한 줄 설명 · 자세히 보기). 자세히 보기를 누르면 카드 안에서 설명이 펼쳐짐 (css/tour.css) ── -->
 <section class="band sec" id="halls">
   <div class="wrap">
-    <h2>전각 상세 안내</h2>
-    <p class="sub">산 아래 각운샘에서 가장 높은 산신각까지, 오르는 순서대로 여덟 곳을 소개합니다.</p>
+    <div class="hall-head">
+      <p class="eyebrow">EXPLORE JINSEONGSA</p>
+      <h2>전각 상세 안내</h2>
+      <p class="sub">산 아래 각운샘에서 가장 높은 산신각까지, 오르는 순서대로 여덟 곳을 소개합니다.</p>
+    </div>
     <ol class="hcards">
       <li class="k1"><img src="../images/valley.jpg" alt="돌다리 아래로 흐르는 계곡물과 그 위의 전각" loading="lazy">
         <div class="hc-t"><h3><em>01</em>각운샘 <small>(覺雲泉)</small></h3><p>각운 스님이 얼굴을 비춰 보았다는 창건 설화의 샘</p>
@@ -82,7 +85,7 @@
       <li class="k3"><img src="../images/천왕문_바다_전망.jpg" alt="바다를 내려다보는 산자락의 천왕문" loading="lazy">
         <div class="hc-t"><h3><em>03</em>천왕문 <small>(天王門)</small></h3><p>사천왕상을 모셔 도량을 지키는 두 번째 문</p>
         <details><summary>자세히 보기</summary><p>동서남북을 지키는 네 천왕이 나쁜 기운을 막고 불법을 지킵니다. 문 앞에 서면 바다와 바위 봉우리가 한눈에 내려다보입니다.</p></details></div></li>
-      <li class="k4"><div class="hc-ph"><svg viewBox="0 0 48 48"><path d="M8 16l16-7 16 7"/><path d="M12 16v22M36 16v22M8 38h32"/><path d="M19 22c0-3 2-5 5-5s5 2 5 5v8H19z"/><path d="M17 30h14"/></svg><small>사진 준비 중</small></div>
+      <li class="k4"><img src="../images/범종각_암봉.jpg" alt="바위 봉우리 아래 단청 누각에 걸린 범종" loading="lazy">
         <div class="hc-t"><h3><em>04</em>범종각 <small>(梵鐘閣)</small></h3><p>범종, 법고, 목어, 운판의 사물(四物)을 모신 누각</p>
         <details><summary>자세히 보기</summary><p>새벽과 저녁 예불 전에 울려 모든 생명을 깨웁니다. 1936년에 만든 범종의 맑은 소리는 계곡 아래 마을까지 들립니다.</p></details></div></li>
       <li class="k1"><img class="op-r" src="../images/사찰_겨울_법당문.jpg" alt="눈 덮인 앞마당의 화강암 석탑과 석등" loading="lazy">
@@ -101,41 +104,105 @@
   </div>
 </section>
 
-<!-- ── 성보·문화유산 ── -->
+<!-- ── 성보 · 문화유산: 머리말은 전각 상세 안내와 같은 모양, 사진 카드 3장 + 2장(가운데) (css/tour.css) ── -->
 <section class="band sec" id="treasure">
   <div class="wrap">
-    <h2>성보 · 문화유산</h2>
-    <p class="sub">진성사가 오랫동안 지켜 온 보물들입니다.</p>
-    <ul class="treasure">
-      <li><b>목조 석가여래 삼존좌상<small>대웅전</small></b><p>나무로 깎은 석가모니불과 문수·보현보살. 1664년 대웅전을 다시 지을 때 모셨으며, 온화한 미소가 특징입니다.</p></li>
-      <li><b>삼층 석탑<small>대웅전 앞마당</small></b><p>조선 초에 세운 화강암 탑. 기단의 연꽃 조각이 섬세하며, 임진왜란의 불길 속에서도 살아남았습니다.</p></li>
-      <li><b>대웅전 꽃살문<small>대웅전</small></b><p>연꽃, 모란, 국화를 한 칸 한 칸 새긴 문살. 아침 햇살이 비칠 때 그림자가 법당 바닥에 꽃무늬를 그립니다.</p></li>
-      <li><b>진성사 범종<small>범종각</small></b><p>1936년 일주문과 함께 만든 종. 맑고 길게 울리는 소리가 계곡 아래 마을까지 들립니다.</p></li>
-      <li><b>괘불탱<small>대웅전 보관</small></b><p>높이 10m가 넘는 큰 부처님 그림. 부처님오신날에만 앞마당에 걸어 모십니다.</p></li>
-    </ul>
-    <p class="note">성보 목록과 설명은 시안용 가상 내용입니다.</p>
+    <div class="hall-head">
+      <p class="eyebrow">SACRED HERITAGE</p>
+      <h2>성보 · 문화유산</h2>
+      <p class="sub">진성사가 오랜 세월 동안 굳건히 지켜 온 소중한 보물들입니다.</p>
+    </div>
+    <ol class="tcards">
+      <li class="t1"><img src="../images/treasure/01_석가여래_삼존좌상.jpg" alt="금빛 석가모니불과 양옆의 문수·보현보살 좌상" loading="lazy">
+        <div class="tc-t"><p class="tc-n"><em>01</em><span>대웅전</span></p><h3>목조 석가여래 삼존좌상</h3><p>나무로 깎은 석가모니불과 문수·보현보살. 1664년 대웅전을 다시 지을 때 모셨으며, 온화한 미소가 특징입니다.</p>
+        <details><summary>자세히 보기</summary><p>가운데 석가모니불은 오른손을 무릎 아래로 내려 땅을 가리키는 모습으로, 깨달음을 얻은 순간을 나타냅니다. 해마다 부처님오신날 전에 금빛을 다시 입힙니다.</p></details></div></li>
+      <li class="t2"><img src="../images/treasure/02_삼층석탑.jpg" alt="전각 사이 앞마당에 선 화강암 석탑" loading="lazy">
+        <div class="tc-t"><p class="tc-n"><em>02</em><span>대웅전 앞마당</span></p><h3>삼층 석탑</h3><p>조선 초에 세운 화강암 탑. 기단의 연꽃 조각이 섬세하며, 임진왜란의 불길 속에서도 살아남았습니다.</p>
+        <details><summary>자세히 보기</summary><p>진성사에서 가장 오래된 것으로, 탑을 시계 방향으로 세 바퀴 돌며 소원을 비는 '탑돌이'가 이어져 옵니다. 초파일 밤에는 연등을 들고 함께 돕니다.</p></details></div></li>
+      <li class="t3"><img src="../images/treasure/03_대웅전_꽃살문.jpg" alt="꽃무늬를 새긴 대웅전의 나무 문살" loading="lazy">
+        <div class="tc-t"><p class="tc-n"><em>03</em><span>대웅전</span></p><h3>대웅전 꽃살문</h3><p>연꽃, 모란, 국화를 한 칸 한 칸 새긴 문살. 아침 햇살이 비칠 때 그림자가 법당 바닥에 꽃무늬를 그립니다.</p>
+        <details><summary>자세히 보기</summary><p>1664년 중창 때 마을 목수들이 함께 새겼다고 전해집니다. 문짝마다 꽃의 모양이 조금씩 달라, 하나하나 비교해 보는 재미가 있습니다.</p></details></div></li>
+      <li class="t4"><img src="../images/treasure/04_범종.jpg" alt="누각 안에 걸린 푸른 청동 범종" loading="lazy">
+        <div class="tc-t"><p class="tc-n"><em>04</em><span>범종각</span></p><h3>진성사 범종</h3><p>1936년 일주문과 함께 만든 종. 맑고 길게 울리는 소리가 계곡 아래 마을까지 들립니다.</p>
+        <details><summary>자세히 보기</summary><p>새벽 예불 전 28번, 저녁 예불 전 33번을 울립니다. 제야에는 108번 타종으로 한 해의 번뇌를 씻어 냅니다.</p></details></div></li>
+      <li class="t5"><img src="../images/treasure/05_괘불탱.jpg" alt="앞마당에 높이 걸린 큰 부처님 그림" loading="lazy">
+        <div class="tc-t"><p class="tc-n"><em>05</em><span>대웅전 보관</span></p><h3>괘불탱 (掛佛幀)</h3><p>높이 10m가 넘는 큰 부처님 그림. 부처님오신날에만 앞마당에 걸어 모십니다.</p>
+        <details><summary>자세히 보기</summary><p>평소에는 대웅전 뒤 긴 나무 함에 말아서 보관합니다. 괘불을 거는 날에는 스님과 신도들이 함께 줄을 당겨 천천히 끌어올립니다.</p></details></div></li>
+    </ol>
+    <p class="tc-note">성보 목록과 설명은 시안용 가상 내용입니다.</p>
   </div>
 </section>
 
-<!-- ── 사찰 풍경 · 사진첩 ── -->
+<!-- ── 사찰 풍경 · 사진첩: 머리말은 위 구역들과 같은 모양. 큰 사진 1장(같은 크기)을 좌우 화살표로 넘기고, 아래 작은 사진 줄에서 골라 봄 (css/tour.css, 아래 js) ── -->
 <section class="band sec" id="gallery">
   <div class="wrap">
-    <h2>사찰 풍경 · 사진첩</h2>
-    <p class="sub">계절마다 달라지는 진성사의 모습을 모아 갑니다.</p>
-    <div class="gallery g2">
-      <figure><img src="../images/hero.jpg" alt="여름 숲속의 진성사 전경" loading="lazy"><figcaption>여름, 본각산 진성사 전경</figcaption></figure>
-      <figure><img src="../images/lanterns.jpg" alt="밤의 대웅전 앞마당을 밝힌 연꽃 연등" loading="lazy"><figcaption>밤, 연등이 밝혀진 대웅전 앞마당 (부처님오신날 무렵)</figcaption></figure>
-      <figure><img src="../images/iljumun.jpg" alt="일주문으로 오르는 숲길" loading="lazy"><figcaption>일주문으로 오르는 숲길</figcaption></figure>
-      <figure><img src="../images/daeungjeon.jpg" alt="대웅전과 삼층 석탑" loading="lazy"><figcaption>대웅전과 삼층 석탑</figcaption></figure>
-      <figure><img src="../images/valley.jpg" alt="초여름 계곡과 돌다리, 돌길 끝의 전각" loading="lazy"><figcaption>초여름, 각운샘 물이 흐르는 계곡과 돌다리</figcaption></figure>
-      <figure><img src="../images/autumn.jpg" alt="단풍나무 아래 돌계단과 석탑, 뒤로 솟은 바위 봉우리" loading="lazy"><figcaption>가을, 단풍 든 돌계단과 석탑 (10월 말~11월 초가 절정)</figcaption></figure>
+    <div class="hall-head">
+      <p class="eyebrow">TEMPLE SCENERY</p>
+      <h2>사찰 풍경 · 사진첩</h2>
+      <p class="sub">계절마다 달라지는 진성사의 모습을 모았습니다. 좌우 화살표나 아래 작은 사진을 눌러 넘겨 보세요.</p>
     </div>
-    <div class="notice"><b>사진 추가 예정</b> · 천왕문, 범종각, 관음전, 산신각, 겨울 설경</div>
+    <div class="album" id="album">
+      <div class="al-stage">
+        <button class="al-arrow prev" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 48"><path d="M20 4L4 24l16 20"/></svg></button>
+        <figure class="al-main"><img src="../images/사찰_전경_바다_항공.jpg" alt=""><figcaption><b>1 / 12</b><span></span></figcaption></figure>
+        <button class="al-arrow next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 48"><path d="M4 4l16 20L4 44"/></svg></button>
+      </div>
+      <div class="al-strip">
+        <button class="al-step prev" type="button" aria-label="작은 사진 앞으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <ul class="al-thumbs">
+          <li><button type="button"><img src="../images/사찰_전경_바다_항공.jpg" alt="바다가 내려다보이는 진성사 전경" data-cap="하늘에서 내려다본 진성사, 산자락 아래로 바다가 펼쳐집니다" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/사찰_봄_벚꽃.jpg" alt="벚꽃이 핀 봄의 전각" data-cap="봄, 벚꽃이 피어난 경내 (4월 초순)" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/일주문_여름_돌계단.jpg" alt="돌계단 위의 일주문" data-cap="여름, 돌계단 끝에서 맞이하는 일주문" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/valley.jpg" alt="계곡과 돌다리" data-cap="초여름, 각운샘 물이 흐르는 계곡과 돌다리" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/대웅전_석탑_바다.jpg" alt="대웅전과 삼층 석탑" data-cap="바위 봉우리 아래 대웅전과 삼층 석탑" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/누각_바다_전망.jpg" alt="바다가 보이는 누각" data-cap="누각에 앉아 바라보는 남쪽 바다" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/lanterns.jpg" alt="연등이 밝혀진 밤의 앞마당" data-cap="밤, 연등이 밝혀진 대웅전 앞마당 (부처님오신날 무렵)" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/사찰_가을_단풍.jpg" alt="단풍 든 앞마당" data-cap="가을, 붉은 단풍 아래 고요한 앞마당" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/사찰_가을_암벽.jpg" alt="노을 진 바위 봉우리와 전각" data-cap="노을 진 바위 봉우리와 전각 (10월 말~11월 초가 절정)" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/숲길_산책로.jpg" alt="숲길 산책로" data-cap="절로 오르는 숲길 산책로" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/사찰_겨울_설경.jpg" alt="눈 덮인 경내" data-cap="겨울, 눈 덮인 경내와 바위 봉우리" loading="lazy"></button></li>
+          <li><button type="button"><img src="../images/사찰_겨울_법당문.jpg" alt="눈 내린 앞마당의 석탑과 석등" data-cap="겨울, 석등 불빛이 번지는 눈 내린 앞마당" loading="lazy"></button></li>
+        </ul>
+        <button class="al-step next" type="button" aria-label="작은 사진 뒤로"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 
 <footer class="band foot"></footer>
 <script src="../js/common.js"></script>
+<script>
+// 사진첩: 큰 사진을 좌우 화살표로 넘기고, 아래 작은 사진을 누르면 그 사진으로 바뀜 (키보드 ← → 도 가능)
+(() => {
+  const al = document.getElementById('album');
+  if (!al) return;
+  const main = al.querySelector('.al-main img');
+  const num = al.querySelector('.al-main b');
+  const cap = al.querySelector('.al-main span');
+  const list = al.querySelector('.al-thumbs');
+  const btns = [...list.querySelectorAll('button')];
+  let i = 0;
+  const show = n => {
+    i = (n + btns.length) % btns.length;
+    const t = btns[i].querySelector('img');
+    main.src = t.src; main.alt = t.alt;
+    num.textContent = (i + 1) + ' / ' + btns.length;
+    cap.textContent = t.dataset.cap || t.alt;
+    btns.forEach((b, k) => b.classList.toggle('on', k === i));
+    // 고른 작은 사진이 줄 안에 보이도록 가로로 움직임
+    const b = btns[i].parentElement;
+    const left = b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2;
+    list.scrollTo({ left, behavior: 'smooth' });
+  };
+  btns.forEach((b, k) => b.addEventListener('click', () => show(k)));
+  al.querySelector('.al-arrow.prev').addEventListener('click', () => show(i - 1));
+  al.querySelector('.al-arrow.next').addEventListener('click', () => show(i + 1));
+  al.querySelector('.al-step.prev').addEventListener('click', () => list.scrollBy({ left: -list.clientWidth * .8, behavior: 'smooth' }));
+  al.querySelector('.al-step.next').addEventListener('click', () => list.scrollBy({ left: list.clientWidth * .8, behavior: 'smooth' }));
+  al.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  show(0);
+})();
+</script>
 <script>
 // 둘러보기 메뉴: 화면에 보이는 구역의 버튼을 붉게, 현재 위치 줄의 마지막 이름도 함께 바꿈
 (() => {
