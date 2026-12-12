@@ -220,3 +220,37 @@ body::before {
 .slide.pan.run img { animation: pan var(--pdur, 8s) cubic-bezier(.45, 0, .55, 1) forwards; }
 @keyframes pan { from { object-position: var(--pan-from); } to { object-position: var(--pan-to); } }
 @media (prefers-reduced-motion: reduce) { .slide.pan.run img, .slide.pan img { animation: none; object-position: var(--pan-to); } }
+
+/* ── v1.69 휴대폰 · 세로 태블릿: 반반 나누지 않고 사진을 화면 전체로, 제목 · 소개 글 · 두 단추는 화면 아래쪽에 ── */
+@media (max-aspect-ratio: 5/4) and (pointer: coarse), (max-aspect-ratio: 5/4) and (max-width: 37.5em) {
+  .scene { height: 100vh; height: 100svh; }
+  .more { display: none; }
+  /* 글씨가 잘 보이게 아래쪽을 더 어둡게 */
+  .slide::after {
+    background:
+      linear-gradient(rgba(8, 14, 9, .55), transparent 22%),
+      linear-gradient(to top, rgba(8, 14, 9, .9) 0%, rgba(8, 14, 9, .62) 36%, rgba(8, 14, 9, .1) 64%, transparent 78%);
+  }
+  /* 글씨 층을 아래에서부터 쌓는 세로 줄로 (로고는 그대로 왼쪽 위) */
+  .ov { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 clamp(22px, 6vw, 48px) calc(clamp(26px, 5vh, 48px) + env(safe-area-inset-bottom)); }
+  .ov .t.eyebrow, .ov .t.title, .ov .t.lead, .ov .t.btns { display: flex; position: static; }
+  .ov .t.eyebrow { font-size: calc(clamp(.6875rem, 3vw, .9375rem) - 1px); letter-spacing: .32em; margin: 0 0 14px; }
+  .ov .t.eyebrow::after { flex: 1; width: auto; max-width: 160px; margin-left: 12px; }
+  .ov .t.title { display: block; margin: 0 0 18px; font-size: calc(clamp(2.5rem, 12.5vw, 4.5rem) - 1px); line-height: 1.15; }
+  .ov .t.lead { display: block; margin: 0 0 28px; font-size: calc(clamp(.9375rem, 4.1vw, 1.25rem) - 1px); line-height: 1.75; white-space: normal; word-break: keep-all; }
+  .ov .t.btns { gap: 12px; max-width: 480px; }
+  .ov .t.btns a { height: 52px; font-size: clamp(.9375rem, 4vw, 1.0625rem); }
+  .ov .t.btns .b-about { width: auto; flex: 1.25; }
+  .ov .t.btns .b-join { width: auto; flex: 1; }
+  .scene.pre .ov .t.eyebrow, .scene.pre .ov .t.title, .scene.pre .ov .t.lead, .scene.pre .ov .t.btns { transform: translateY(14px); }
+  /* 장면 점 · 멈춤 단추는 오른쪽 위로 (아래 글씨와 겹치지 않게) */
+  .bar { top: 16px; bottom: auto; right: 14px; }
+}
+
+/* 첫 장면(정사각형 사진)의 '아래→위로 움직임'은 가로로 넓은 화면에서만 보임
+   → 세로로 긴 화면 · 정사각형에 가까운 화면에서는 다른 장면처럼 천천히 확대 */
+@media (max-aspect-ratio: 5/4) {
+  .slide.pan img { object-position: var(--p, 50% 50%); transform: scale(1); }
+  .slide.pan.run img { animation: zoom var(--dur, 7s) cubic-bezier(.33, 0, .67, 1) forwards; }
+}
+@media (max-aspect-ratio: 5/4) and (prefers-reduced-motion: reduce) { .slide.pan.run img { animation: none; } }

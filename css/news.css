@@ -1,0 +1,65 @@
+/* 사찰 소식(news.html): 둘러보기와 같은 머리말 + 분류 버튼 · 검색 · 둥근 카드 글 목록 · 쪽 번호 */
+
+/* 머리말: 영문 · 가운데 제목 · 가는 살구색 선 · 설명 (둘러보기 · 법회·행사와 같은 틀) */
+.sec .sec-head { text-align: center; margin-bottom: clamp(30px, 4vw, 44px); }
+.sec .sec-head .eyebrow { margin: 0 0 10px; font-family: var(--sans); font-size: .9375rem; font-weight: 500; letter-spacing: .14em; color: #8A7A6E; }
+.sec .sec-head h2 { margin: 0 auto; width: fit-content; }
+.sec .sec-head h2::after { content: "" !important; display: block !important; width: 100% !important; min-width: 0 !important; height: 1px !important; aspect-ratio: auto !important; margin: 22px auto 0 !important; background: #D9A98A !important; }
+.sec .sec-head .sub { margin: 22px auto 0; max-width: none; }
+
+/* 분류 색: 공지 = 청록 회색, 행사 = 분홍, 사찰 소식 = 주황 */
+.c-notice { --tg: #7FAFAA; }
+.c-event { --tg: #E08B88; }
+.c-news { --tg: #E4A85C; }
+
+/* 위 줄: 왼쪽 분류 둥근 버튼, 오른쪽 검색 칸 */
+.nb-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.nb-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.nb-filters button { min-height: 0; padding: 7px 16px; border: 1px solid #D9CCBC; border-radius: 999px; background: #fff; color: #3A2E26; font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.nb-filters button:hover { border-color: #D9645A; color: #C24F45; }
+.nb-filters button[aria-pressed="true"] { background: #E0685E; border-color: #E0685E; color: #fff; }
+.nb-search { position: relative; width: min(100%, 230px); }
+.nb-search input { width: 100%; height: 38px; padding: 0 40px 0 14px; border: 1px solid #DDD2C4; border-radius: 8px; background: #fff; font: inherit; font-size: .875rem; color: #2A2420; }
+.nb-search input::placeholder { color: #A69788; }
+.nb-search input:focus { outline: none; border-color: #C9926B; box-shadow: 0 0 0 3px rgba(201, 146, 107, .15); }
+.nb-search input::-webkit-search-cancel-button { display: none; }
+.nb-search button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: grid; place-items: center; border: 0; background: none; color: #8A7A6E; cursor: pointer; }
+.nb-search svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* 글 목록: 흰 둥근 카드 안에 줄마다 [분류 표시] 제목 (N) … 날짜 ⌄ */
+.nb-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #EDE3D6; border-radius: 12px; box-shadow: 0 6px 22px rgba(80, 50, 20, .05); overflow: hidden; }
+.nb-list > li + li { border-top: 1px solid #F1E9DE; }
+.nb-list summary { display: flex; align-items: center; gap: 12px; padding: 12px 18px; cursor: pointer; list-style: none; transition: background .15s; }
+.nb-list summary::-webkit-details-marker { display: none; }
+.nb-list summary:hover { background: #FFFBF5; }
+.nb-tag { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 46px; padding: 3px 10px; border-radius: 999px; background: var(--tg); color: #fff; font-size: .8125rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.nb-tag svg { width: 11px; height: 11px; fill: #fff; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; transform: rotate(35deg); }
+.nb-list .ttl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; font-size: 1rem; font-weight: 600; color: #2A2420; word-break: keep-all; }
+.nb-list summary:hover .ttl { color: #B5452F; }
+.nb-new { flex: none; display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; background: #E0685E; color: #fff; font-style: normal; font-size: .6875rem; font-weight: 800; line-height: 1; }
+.nb-list time { flex: none; font-size: .9375rem; color: #6A5C52; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nb-arrow { flex: none; width: 18px; height: 18px; background: no-repeat center / 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A8B7E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); transition: transform .2s; }
+.nb-list details[open] .nb-arrow { transform: rotate(180deg); }
+.nb-list details[open] summary { background: #FFFBF5; }
+.nb-list .body { padding: 4px 22px 16px 76px; background: #FFFBF5; color: #5A4C42; font-size: .9375rem; line-height: 1.8; }
+.nb-list .body p { margin: 0 0 6px; }
+.nb-list .body a { color: #B5452F; text-decoration: underline; text-underline-offset: 3px; }
+.nb-empty { padding: 36px 18px; text-align: center; color: #8A7A6E; }
+
+/* 쪽 번호 */
+.nb-pager { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 22px; }
+.nb-pager button { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #4A3E36; font: inherit; font-size: .9375rem; cursor: pointer; }
+.nb-pager button:hover:not(:disabled):not(.on) { background: #F6EDE3; }
+.nb-pager button.on { background: #E8928A; color: #fff; font-weight: 700; }
+.nb-pager button:disabled { color: #CFC4B8; cursor: default; }
+.nb-pager svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.nb-note { margin: 18px 0 0; text-align: center; font-size: .875rem; color: #8A7A6E; }
+
+/* 휴대폰: 검색 칸은 한 줄 전체, 글 줄은 [표시 · 날짜 · ⌄] 아래에 제목 */
+@media (max-width: 37.5em) {
+  .nb-search { width: 100%; }
+  .nb-list summary { flex-wrap: wrap; gap: 6px 10px; padding: 12px 14px; }
+  .nb-list .ttl { order: 3; flex-basis: 100%; }
+  .nb-list time { margin-left: auto; font-size: .875rem; }
+  .nb-list .body { padding: 2px 16px 14px; }
+}

@@ -882,3 +882,102 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .visit-card .visit-links { font-size: .9375rem; }
 .visit-card .visit-links a { color: #3A2E25; font-weight: 600; }
 .visit-card .visit-links a + a::before { color: #A89A88; }
+
+/* ══════════ v1.69 휴대폰 · 태블릿 헤더 (☰ 단추가 보이는 1080px 이하) ══════════
+   첫 줄: 왼쪽 집 모양(처음 화면 인트로로) · 가운데 로고(20% 작게) · 오른쪽 검색과 ☰
+   둘째 줄: 큰 메뉴를 가로 한 줄로 (넘치면 옆으로 밀어 보기)
+   ☰ 누르면: 큰 메뉴(굵게) 아래 세부 메뉴(보통 굵기)를 순서대로 세로로 */
+.hhome, .mnav, .mdrawer { display: none; }
+@media (max-width: 67.5em) {
+  .top { display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; align-items: center; column-gap: 8px; padding: 6px 12px 0; min-height: 0; }
+  .top > .nav, .top > .hcall { display: none !important; }
+  .hhome { grid-column: 1; grid-row: 1; justify-self: start; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: #7A5A3A; }
+  .hhome:hover { background: #F7F3EA; color: #4A3426; }
+  .hhome svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .top .logo { grid-column: 2; grid-row: 1; justify-self: center; --logo: 1.6rem; gap: 8px; }
+  .top .logo-nm em { font-size: .95rem; }
+  .top .logo-nm .logo-name { height: 27px; }
+  .top .logo .logo-jong { font-size: .75rem; }
+  .top .hsearch { grid-column: 3; grid-row: 1; justify-self: start; margin: 0; }
+  .top .hsearch button { width: 40px; height: 40px; }
+  .top .burger { grid-column: 3; grid-row: 1; justify-self: end; width: 42px; height: 42px; padding: 11px 10px; border-radius: 8px; }
+  .top .burger span { transition: transform .25s, opacity .2s; }
+  .top.menu-open .burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .top.menu-open .burger span:nth-child(2) { opacity: 0; }
+  .top.menu-open .burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* 둘째 줄: 가로 한 줄 메뉴 */
+  .mnav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 2px; margin: 6px -12px 0; padding: 0 8px; border-top: 1px solid #EFE6DA; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .mnav::-webkit-scrollbar { display: none; }
+  .mnav a { flex: none; padding: 11px 11px 10px; font-size: 1rem; font-weight: 600; color: #3A2E26; white-space: nowrap; border-bottom: 2px solid transparent; }
+  .mnav a:hover { color: var(--acc); }
+  .mnav a[aria-current="page"] { color: #B5452F; border-bottom-color: #B5452F; }
+  .mnav a:last-child { margin-right: 20px; }
+
+  /* ☰ 전체 메뉴: 헤더 바로 아래로 펼침, 화면보다 길면 안에서 위아래로 밀어 보기 */
+  .mdrawer { display: block; position: absolute; left: 0; right: 0; top: 100%; z-index: 40; background: #fff; border-top: 1px solid #EFE6DA; box-shadow: 0 18px 30px rgba(37, 21, 11, .14);
+    max-height: calc(100svh - var(--hdr, 110px)); overflow-y: auto; overscroll-behavior: contain; padding: 6px 0 18px;
+    visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+  .mdrawer.open { visibility: visible; opacity: 1; transform: none; transition: opacity .2s, transform .2s; }
+  .md-g { padding: 12px 22px 12px; border-bottom: 1px solid #F2EBE1; }
+  .md-g:last-child { border-bottom: 0; }
+  .md-main { display: block; padding: 4px 0 6px; font-size: 1.125rem; font-weight: 800; color: #2A2420; }
+  .md-main[aria-current="page"] { color: #B5452F; }
+  .md-sub { display: block; padding: 6px 0 6px 14px; font-size: 1rem; font-weight: 400; color: #5A4C42; position: relative; }
+  .md-sub::before { content: ""; position: absolute; left: 2px; top: 50%; width: 5px; height: 1px; background: #C9B49C; }
+  .md-main:hover, .md-sub:hover { color: var(--acc); }
+}
+@media (max-width: 22.5em) {
+  .top { grid-template-columns: 82px minmax(0, 1fr) 82px; padding-left: 8px; padding-right: 8px; column-gap: 4px; }
+  .top .logo { --logo: 1.4rem; }
+  .top .logo-nm .logo-name { height: 24px; }
+}
+@media (orientation: landscape) and (max-height: 31.25em) { .mdrawer { max-height: calc(100svh - 20px); } }
+@media (max-width: 67.5em) {
+  .top { row-gap: 0; padding-top: 4px; }
+  .mnav { margin-top: 4px; padding-right: 20px; }
+  .mnav a:first-child { margin-left: auto; }
+  .mnav a:last-child { margin-right: auto; }
+}
+
+/* ── v1.69 휴대폰 헤더: 집 모양 아이콘 30% 크게 · 가로 메뉴는 손가락으로 좌우로 밀어 보기 ── */
+@media (max-width: 67.5em) {
+  .hhome { width: 48px; height: 48px; margin-left: -4px; }
+  .hhome svg { width: 33px; height: 33px; stroke-width: 1.8; }
+  .mnav { touch-action: pan-x pan-y; overscroll-behavior-x: contain; scroll-snap-type: none; cursor: grab; }
+}
+
+/* ── v1.69 휴대폰 홈 큰 사진: 양 끝에 테두리 없는 화살표, 문장은 아래 가운데(글씨 1px 작게), 장 수는 맨 아래 동그란 점 ── */
+@media (max-width: 47.5em) {
+  .slide { justify-content: center; text-align: center; }
+  .cap { margin: 0 auto; max-width: 100%; padding: 24px 46px 46px; }
+  .cap .kh { align-items: center; }
+  .slide .cap h2 { font-size: calc(1.75rem - 1px); }
+  .slide .cap p { font-size: calc(1.125rem - 1px); }
+  .slide .cap .k { font-size: calc(1rem - 1px); }
+  .slide .cap em { font-size: calc(1rem - 1px); }
+  .sl-ctrl { position: absolute; inset: 0; transform: none; display: block; pointer-events: none; }
+  .sl-ctrl .sl-prev, .sl-ctrl .sl-next { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 64px; border: 0; border-radius: 0; background: none; pointer-events: auto; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .55)); }
+  .sl-ctrl .sl-prev { left: 2px; }
+  .sl-ctrl .sl-next { right: 2px; }
+  .sl-ctrl .sl-prev:hover, .sl-ctrl .sl-next:hover { background: none; }
+  .sl-ctrl svg { width: 30px; height: 30px; stroke-width: 2.2; }
+  .sl-dots { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); gap: 8px; pointer-events: auto; }
+  .sl-dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, .5); }
+  .sl-dots button[aria-selected="true"] { width: 8px; background: #fff; }
+}
+
+/* ── v1.69 휴대폰 하단: 진성사 마크 · '대한불교조계종 / 본각산 진성사' 로고는 빼고 글씨 안내만 ── */
+@media (max-width: 47.5em) { .foot .f-logo { display: none; } }
+
+/* ── v1.69 맨 위 알림 줄: 긴 알림은 왼쪽으로 밀려 들어가며 뒷글자까지 보임 (js/common.js) · 휴대폰에서 기도 접수는 오른쪽 끝에 ── */
+.tk-t { flex: none; display: inline-block; white-space: nowrap; }
+.tk-list a.long { text-overflow: clip; }
+.tk-list a.run .tk-t { animation: tk-slide var(--tk-dur, 4s) linear forwards; }
+@keyframes tk-slide { from { transform: translateX(0); } to { transform: translateX(var(--tk-shift, 0)); } }
+@media (prefers-reduced-motion: reduce) { .tk-list a.run .tk-t { animation: none; } }
+@media (max-width: 67.5em) {
+  .util-in { padding-right: 0; }
+  .util-links .u-pray { padding-right: 12px; }
+}

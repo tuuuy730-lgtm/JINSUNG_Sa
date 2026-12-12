@@ -212,3 +212,22 @@
 #yearly .year .mo { font-size: .8125rem; padding: 3px 9px; margin-right: 4px; }
 #yearly .year .pick { font-size: .75rem; padding: 3px 8px; }
 @media (min-width: 64em) { #yearly .year > div { padding: 18px 16px 20px; } }
+
+/* 휴대폰: 안의 메뉴 둥근 버튼을 한 줄로 (글씨·여백을 조금 줄이고, 그래도 넘치면 옆으로 밀어 보기) */
+@media (max-width: 37.5em) {
+  .tn-tabs { flex-wrap: nowrap; justify-content: flex-start; gap: 6px; padding: 9px 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tn-tabs::-webkit-scrollbar { display: none; }
+  .tn-tabs a { flex: none; padding: 5px 11px; font-size: .875rem; white-space: nowrap; }
+  .tn-tabs a:first-child { margin-left: auto; }
+  .tn-tabs a:last-child { margin-right: auto; }
+}
+
+/* 휴대폰 · 작은 태블릿: 연중 행사 카드를 [왼쪽 사진 | 오른쪽 날짜 · 이름 · 설명]으로 (사진 옆 빈자리 없이) */
+@media (max-width: 47.5em) {
+  #yearly .year { gap: 12px; }
+  #yearly .year > div { padding: 14px 16px 14px calc(16px + 92px + 14px); min-height: calc(28px + 92px * 72 / 97); }
+  #yearly .year .yt { position: absolute; left: 16px; top: 16px; width: 92px; margin: 0; }
+  #yearly .year h3 { margin: 4px 0 4px; font-size: 1.125rem; }
+  #yearly .year p { font-size: .9375rem; line-height: 1.6; }
+  #yearly .year .mo, #yearly .year .pick { margin-bottom: 2px; }
+}

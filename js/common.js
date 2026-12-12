@@ -61,20 +61,40 @@
         </nav>
       </div>`;
     top.before(util);
-    const items = util.querySelectorAll('.tk-list a');
+    const items = [...util.querySelectorAll('.tk-list a')];
+    // 글이 칸보다 길면(휴대폰): 1초 머문 뒤 왼쪽으로 천천히 밀려 들어가며 뒷글자까지 보여 주고, 다 보이면 잠시 쉬었다가 다음 알림으로
+    items.forEach(a => { a.innerHTML = `<span class="tk-t">${a.innerHTML}</span>`; });
+    const SPEED = 40;   // 1초에 밀리는 거리(px)
+    const prep = a => {
+      a.classList.remove('run', 'long');
+      const over = a.firstChild.scrollWidth - a.clientWidth;
+      if (over <= 2) return 4000;
+      const dur = over / SPEED * 1000;
+      a.classList.add('long');
+      a.style.setProperty('--tk-shift', -over - 4 + 'px');
+      a.style.setProperty('--tk-dur', dur + 'ms');
+      setTimeout(() => { if (a.classList.contains('on')) a.classList.add('run'); }, 1000);
+      return 1000 + dur + 1800;
+    };
     let cur = 0;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(() => {
-        items[cur].classList.remove('on');
+      const next = () => {
+        items[cur].classList.remove('on', 'run');
         cur = (cur + 1) % items.length;
         items[cur].classList.add('on');
-      }, 4000);
+        setTimeout(next, prep(items[cur]));
+      };
+      const start = () => setTimeout(next, prep(items[cur]));
+      if (document.fonts) document.fonts.ready.then(start); else start();
     }
   }
 
   // ── 상단 메뉴 ──
   if (top) {
     top.innerHTML = `
+      <a class="hhome" href="../index.html" aria-label="처음 화면(인트로)으로" title="처음 화면으로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.75v-5.5h3.5V20h4.75V9.5"/></svg>
+      </a>
       <a class="logo" href="home.html" title="홈으로">
         <img class="logo-mark" src="../images/mark-symbol.png" alt=""><span class="logo-txt"><small class="logo-jong">대한불교조계종</small><span class="logo-nm"><em>본각산</em> <strong><img class="logo-name" src="../images/logo-name.png" alt="진성사"></strong></span></span>
       </a>
@@ -99,20 +119,47 @@
         <input type="search" name="q" placeholder="검색어를 입력하세요" aria-label="사이트 검색어" autocomplete="off">
         <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
       </form>
-      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mdrawer">
         <span></span><span></span><span></span>
-      </button>`;
+      </button>
+      <nav class="mnav" aria-label="주 메뉴 (가로 한 줄)">
+        ${MENU.map(([href, name]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
+      </nav>
+      <div class="mdrawer" id="mdrawer" aria-label="전체 메뉴">
+        ${MENU.map(([href, name, subs]) => `
+        <div class="md-g">
+          <a class="md-main" href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>
+          ${subs.map(([id, label]) => `<a class="md-sub" href="${href}#${id}">${label}</a>`).join('')}
+        </div>`).join('')}
+      </div>`;
 
     const qNow = new URLSearchParams(location.search).get('q');
     if (here === 'search.html' && qNow) top.querySelector('.hsearch input').value = qNow;   // 검색 결과 화면에서는 검색어를 그대로 보여 줌
     const burger = top.querySelector('#burger');
     const nav = top.querySelector('#nav');
+    // ☰ 단추: 휴대폰·태블릿에서 전체 메뉴(큰 메뉴 굵게 · 그 아래 세부 메뉴)를 세로로 펼침
+    const drawer = top.querySelector('#mdrawer');
     const setOpen = open => {
-      nav.classList.toggle('open', open);
+      drawer.classList.toggle('open', open);
+      top.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', open);
       burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
     };
-    burger.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    burger.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+    drawer.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) { setOpen(false); burger.focus(); } });
+    matchMedia('(min-width: 67.5625em)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+    // 가로 한 줄 메뉴: 지금 페이지 메뉴가 보이도록 옆으로 밀어 둠
+    // 가로 한 줄 메뉴: 손가락은 기본으로 밀리고, 마우스로도 끌어서 좌우로 넘길 수 있게
+    const mnav = top.querySelector('.mnav');
+    let dragX = null, dragL = 0, moved = false;
+    mnav.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dragX = e.clientX; dragL = mnav.scrollLeft; moved = false; });
+    addEventListener('pointermove', e => { if (dragX === null) return; const d = e.clientX - dragX; if (Math.abs(d) > 4) moved = true; mnav.scrollLeft = dragL - d; });
+    addEventListener('pointerup', () => { dragX = null; });
+    mnav.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    mnav.addEventListener('dragstart', e => e.preventDefault());
+    const curM = top.querySelector('.mnav a[aria-current="page"]');
+    if (curM) { const m = curM.parentElement; m.scrollLeft = curM.offsetLeft - (m.clientWidth - curM.offsetWidth) / 2; }
     nav.addEventListener('click', e => {
       const a = e.target.closest('a');
       if (!a) return;
