@@ -256,3 +256,6 @@
 .dp-days button.on { background: #A1444D; color: #fff; font-weight: 700; }
 .dp-days button[disabled] { color: #CFC6BA; cursor: default; }
 .dp-days button:focus-visible, .dp-nav:focus-visible { outline: 2px solid #2E5E8A; outline-offset: 1px; }
+
+/* v1.80 모든 신청서의 접수 단추: 그림자 없음 */
+.bf-submit, #apply .bf-submit, .bf-submit:hover, #apply .bf-submit:hover, .bf-submit:focus { box-shadow: none !important; }

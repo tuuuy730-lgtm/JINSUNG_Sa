@@ -246,3 +246,34 @@ dialog.tp-dlg { width: min(820px, calc(100vw - 24px)); }
   .tp-dlg dt { gap: 6px; }
 }
 .tp-dlg dl { align-items: start; }
+
+/* v1.80 프로그램 표시(1박 2일 · 주말 / 체험형 등): 바탕색 없이 글자 색만, 둘 사이는 세로 줄로 구분 — 카드와 팝업창 똑같이 */
+.tp-tags { align-items: center; gap: 0; }
+.tp-tags .mo, .tp-tags i, .tp-dlg .tp-tags .mo, .tp-dlg .tp-tags i { padding: 0; border-radius: 0; background: none; font-size: .9375rem; font-weight: 700; color: var(--c-ink); }
+.tp-tags i, .tp-dlg .tp-tags i { font-weight: 600; opacity: .85; }
+.tp-tags .mo + i::before { content: ""; display: inline-block; width: 1px; height: 12px; margin: 0 10px; vertical-align: -1px; background: currentColor; opacity: .45; }
+
+/* ── v1.80 산사 체험 화면: 카드 · 사진 · 글자 칸 · 입력 칸 · 단추의 사각 모서리를 모두 최소(4px 안팎)로 ── */
+.tp-card, .tp-dlg, .tp-dlg .dl-pic, .tp-dlg dl, .dlg-btns a, .prog-open, .tp-info > div, .tr-use, .dp .plan,
+.ap-steps li, .ap-kit > div, #apply .bform, #apply .bf-submit, .md-tip, .mn-cards > div, .kind > span, .kind .kt,
+#apply .bf-field input, #apply .bf-field textarea, .tr-pic, .tr-pic img, .md-pic, .md-pic img { border-radius: 4px !important; }
+.mn-top i { border-radius: 3px; }
+
+/* 신청 순서 STEP 01~04: 색 바탕 대신 숫자 글자에 색, 오른쪽 화살표 없애고 글자 가운데 정렬 */
+.ap-steps li { align-items: center; text-align: center; }
+.ap-steps i { align-self: center; padding: 0; border-radius: 0; background: none; color: var(--c); font-size: .9375rem; letter-spacing: .06em; }
+.ap-steps b { justify-content: center; }
+.ap-steps li b::after, .ap-steps li:not(:last-child) b::after { content: none !important; }
+
+/* 꼭 챙길 것 · 있으면 좋은 것 · 사찰에서 드리는 것: 위쪽 굵은 색 줄 없애고 글자 가운데 정렬 */
+.ap-kit > div { border-top: 1px solid #E8DCCB; text-align: center; }
+.ap-kit h3 { justify-content: center; }
+.ap-kit li { padding-left: 0; }
+.ap-kit li::before { position: static; display: inline-block; margin: 0 8px 0 0; vertical-align: .2em; }
+.md-steps i { border-radius: 3px; }   /* 명상 순서 번호 상자도 모서리 최소 */
+/* 준비물 · 접수 방법 카드 목록: 목록 묶음을 카드 가운데에 두고 줄은 왼쪽으로 가지런히 (좌우 여백 대칭, 점이 들쭉날쭉하지 않게) */
+.ap-kit ul { width: fit-content; max-width: 100%; margin: 0 auto; text-align: left; }
+.ap-kit li { padding-left: 16px; text-indent: 0; }
+.ap-kit li::before { position: absolute; left: 2px; top: .85em; margin: 0; }
+.ap-kit > div { display: flex; flex-direction: column; align-items: center; }
+.ap-kit > div > :not(ul):not(h3) { align-self: center; }

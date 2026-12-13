@@ -1144,7 +1144,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .util-links .u-big[aria-pressed="true"] { color: #A1444D; }
 .util-links .u-big[aria-pressed="true"] .aplus { background: #A1444D; border-color: #A1444D; color: #fff; }
 @media (max-width: 67.5em) { .util-links .u-tel, .util-links .u-way { display: none; } }
-.util-links .u-way { color: #1D5E6E; }   /* 오시는 길: 파랑 */
+/* 오시는 길: 처음 화면과 같은 색 (v1.80에서 파랑 없앰) */
 @media (max-width: 67.5em) { .util-links .u-way { display: flex; } }
 .util-links .u-big .aplus { border-color: #D9762B; color: #D9762B; }   /* A+ 칸: 주황 */
 .util-links .u-big[aria-pressed="true"] .aplus { background: #D9762B; border-color: #D9762B; color: #fff; }
@@ -1183,4 +1183,105 @@ body { word-break: keep-all; overflow-wrap: break-word; }
    (오른쪽 단추 묶음이 왼쪽 메뉴 단추보다 넓어서, 화면 가운데에 두면 오른쪽으로 치우쳐 보였음) ── */
 @media (max-width: 47.5em) {
   .top { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+
+/* ── v1.80 홈 '주요 법회 및 사찰 일정': 모든 화면에서 날짜 뒤 바탕색 없앰, 동지 팥죽 나눔 줄만 팥죽색 글씨 ── */
+.mcal li b, .mcal li.hl b,
+.mcal li.c1 b, .mcal li.c2 b, .mcal li.c3 b, .mcal li.c4 b,
+.mcal li:nth-child(n) b { background: none; color: #2A2420; padding-left: 0; padding-right: 0; border-radius: 0; text-align: left; }
+.mcal li.hl, .mcal li.hl b { color: #8E2B25; font-weight: 800; }
+
+/* ── v1.80 홈 알림 팝업(pop-v2): 위에 사진, 아주 살짝 둥근 사각형, 안쪽 테두리선·모서리 문양 없음
+   내용은 제목 · 일시 · 자세히 보기 · 오늘 하루 보지 않기만 ── */
+.popup.pop-v2 { width: min(320px, calc(100vw - 40px)); border: 0; border-radius: 6px; background: #FBF8F3; box-shadow: 0 16px 40px rgba(20, 14, 8, .28); overflow: hidden; }
+.popup.pop-v2::before { display: none; }
+.pop-v2 .pop-img { display: block; width: 100%; aspect-ratio: 350 / 146; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.pop-v2 .pop-body { padding: 18px 22px 14px; text-align: center; background: none; }
+.pop-v2 .pop-body h2 { margin: 0 0 8px; font-family: var(--sans); font-size: 1.375rem; font-weight: 800; line-height: 1.3; color: #8E2B25; text-align: center; }
+.pop-v2 .pop-body dl { display: block; margin: 0 0 14px; padding: 0; background: none; font-size: 1rem; text-align: center; }
+.pop-v2 .pop-body dt { display: inline; color: #8E2B25; font-weight: 700; }
+.pop-v2 .pop-body dt::before { content: none; }
+.pop-v2 .pop-body dt::after { content: ": "; }
+.pop-v2 .pop-body dd { display: inline; color: #2A2420; }
+.pop-v2 .pop-body dd::after { content: none; }
+.pop-v2 .pop-go { display: block; padding: 9px 14px; border-radius: 4px; background: #8E2B25; box-shadow: none; color: #fff; font-size: 1rem; font-weight: 700; text-align: center; }
+.pop-v2 .pop-go:hover { background: #A3362F; }
+.pop-v2 .pop-foot { padding: 8px 16px 10px; border-top: 1px solid #EDE4D6; font-size: .875rem; color: #5E4E43; }
+.pop-v2 .pop-foot button:hover { color: #8E2B25; }
+@media (max-width: 47.5em) {
+  .popup.pop-v2 { width: min(300px, calc(100vw - 40px)); }
+  .pop-v2 .pop-body { padding: 12px 18px 10px; }
+  .pop-v2 .pop-body h2 { font-size: 1.25rem; margin-bottom: 4px; }
+  .pop-v2 .pop-body dl { margin-bottom: 10px; font-size: .9375rem; }
+  .pop-v2 .pop-go { padding: 7px 12px; }
+}
+.mcal-head strong { color: #8E2B25; }   /* '주요 법회 및 사찰 일정' 제목도 팥죽색 */
+.mcal li { gap: 20px; }                 /* 날짜와 기도 이름 사이 간격 넓힘 */
+
+/* ── v1.80 알림 팝업 액자 스타일 (붙여 준 시안): 크림색 카드 안에 사진을 여백 두고 넣고, 바깥은 가는 테두리 한 줄 ──
+   내용: 제목 · 일시 · 장소 · 접수 · 자세히 보기 · 오늘 하루 보지 않기 */
+.popup.pop-v2 { width: min(340px, calc(100vw - 40px)); padding: 12px 12px 0; border: 1px solid #E6DAC4; border-radius: 6px; background: #FBF8F1; }
+.pop-v2 .pop-img { border-radius: 3px; aspect-ratio: 349 / 196; }
+.pop-v2 .pop-body { padding: 16px 8px 14px; }
+.pop-v2 .pop-body h2 { margin-bottom: 12px; }
+.pop-v2 .pop-body dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0 0 16px; padding: 12px 14px; border-top: 1px solid #EADFCB; border-bottom: 1px solid #EADFCB; text-align: left; line-height: 1.5; }
+.pop-v2 .pop-body dt::after { content: none; }
+.pop-v2 .pop-body dd { display: block; }
+.pop-v2 .pop-foot { margin: 0 -12px; padding: 8px 18px 10px; }
+@media (max-width: 47.5em) {
+  .popup.pop-v2 { width: min(320px, calc(100vw - 32px)); padding: 10px 10px 0; }
+  .pop-v2 .pop-img { aspect-ratio: 349 / 160; }
+  .pop-v2 .pop-body { padding: 12px 4px 10px; }
+  .pop-v2 .pop-body h2 { margin-bottom: 8px; }
+  .pop-v2 .pop-body dl { padding: 8px 10px; margin-bottom: 10px; gap: 2px 10px; }
+  .pop-v2 .pop-foot { margin: 0 -10px; }
+}
+
+/* ── v1.80 홈 카드 모서리: 모든 카드를 아주 살짝만 둥글게(4px), 카드 안 사진은 2px ── */
+.quick a[class^="q"], .news-feat, .stay-card, .media-main, .media-side, .ms-card, .visit-card, .popup.pop-v2 { border-radius: 4px; }
+.news-feat figure, .stay-card figure, .stay-card img, #season figure, .media-main .play, .ms-card img, .pop-v2 .pop-img { border-radius: 2px; }
+.media-side .ms-card, .media-side a { border-radius: 4px; }
+.media-side .ms-card > img { border-radius: 2px; }
+.stay-card figure.duo img:first-child { border-radius: 2px 0 0 2px; }
+
+/* ── v1.80 머리말 '종무소 전화' 단추: 아이보리 바탕 + 금색 테두리, 그림자 없음 ── */
+.hcall { background: #FBF6EA; border: 1.5px solid #C9A24D; box-shadow: none; color: #4A3A2A; }
+.hcall:hover { background: #F5ECD6; border-color: #B48A33; box-shadow: none; }
+
+/* ── v1.80 홈 바로가기 카드 6개: 굵은 색 줄 없애고 모두 얇은 금색 테두리 한 줄 ── */
+.quick a, .quick a:nth-child(3), .quick a:nth-child(-n+3), .quick a:last-child { border: 1px solid #C9A24D; }
+
+/* ── v1.80 법문 & 미디어 오른쪽 카드(온라인 법당 · 불사 신청 · 법문 목록): 배경 50% 투명 ── */
+.media-side .ms-card { background: rgba(252, 249, 242, .5); }
+
+
+/* ── v1.80 법회·행사 · 사찰 소식 · 기도 · 불사 첫 화면(ev-hero): 단추와 사진 모서리 최소, 단추는 연하고 단아한 베이지 ── */
+.ev-hero .eh-btn { border-radius: 3px; background: #EADCC9; border: 1px solid #CDB08C; box-shadow: none; color: #4A3426; }
+.ev-hero .eh-btn:hover { background: #E1CFB7; border-color: #BF9F78; color: #3A281C; }
+.ev-hero .eh-pic { border-radius: 4px; }
+.ev-hero .eh-pic figcaption { border-radius: 3px; }
+.ev-hero .nh-pin { border-radius: 3px; }   /* 사찰 소식 주요 공지 칸도 같은 모서리 */
+
+/* ── v1.80 모든 메뉴 화면의 사진 모서리 최소(4px): 예불 사진, 연중 행사 사진, 불사·기도·템플스테이 큰 사진, 명상, 창건설화, 가상 사찰 ── */
+.yb-pic, .yb-pic img, #yearly img.yt, .tr-pic, .tr-pic img, .bs-pic, .bs-pic img, .vr-pic, .vr-pic img,
+.md-pic, .md-pic img, .story-pic, .story-pic img { border-radius: 4px !important; }
+.ev-hero .eh-btn span { display: none; }   /* 첫 화면 단추의 → 화살표 없앰 (법회·행사 · 기도 · 불사 같게) */
+
+/* v1.80 "전체 일정 크게 보기" 단추: 신청서 접수 단추와 같은 주황, 그림자 없음 */
+.mcal-more { background: #CF5D36; border: 0; color: #fff; box-shadow: none !important; text-shadow: none; border-radius: 4px; }
+.mcal-more:hover { background: #AE4529; color: #fff; }
+/* 헤더 "종무소 전화" 단추: 사찰 소식 '주요 공지' 칸과 같은 연한 살구색 */
+.hcall { background: #FCEBDD; border: 1px solid #F2CFB4; color: #5A4A3E; box-shadow: none; }
+.hcall:hover { background: #F9E0CC; border-color: #EBC0A0; color: #2A2420; }
+/* 처음 화면 사찰 소식 큰 글: 흰 카드 없이 사진과 글만 */
+.news-feat { padding: 0; background: none; border-radius: 0; box-shadow: none; }
+.news-feat figure, .news-feat img { border-radius: 4px; }
+.news-feat div { padding: 14px 0 0; }
+.news-feat h3 { margin-bottom: 0; }
+/* PC: 왼쪽 사진+제목 높이를 오른쪽 공지 목록(더보기 단추까지)과 맞춤 */
+@media (min-width: 56.3125em) {
+  .news-grid { align-items: stretch; }
+  .news-feat { display: flex; flex-direction: column; }
+  .news-feat figure { flex: 1 1 0; min-height: 220px; }
+  .news-feat img { height: 100%; aspect-ratio: auto; }
 }

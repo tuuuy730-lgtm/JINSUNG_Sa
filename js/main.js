@@ -133,7 +133,8 @@
     let c = 0;
     box.querySelector('ul').innerHTML = items.map(([d, e]) => {
       const cls = 'c' + (c++ % 4 + 1);   // 날짜 색: 노랑 → 청록 → 분홍 → 초록 순서로 되풀이
-      return `<li class="${cls}" title="${esc(e[1])}"><b>${d.getMonth() + 1}월 ${S.pad(d.getDate())}일 (${WD[d.getDay()]})</b><span>${esc(e[0])}</span></li>`;
+      const hl = e[0].includes("팥죽") ? " hl" : "";   // 동지 팥죽 나눔 줄만 팥죽색 글씨로 강조
+      return `<li class="${cls}${hl}" title="${esc(e[1])}"><b>${d.getMonth() + 1}월 ${S.pad(d.getDate())}일 (${WD[d.getDay()]})</b><span>${esc(e[0])}</span></li>`;
     }).join('');
   }
 }

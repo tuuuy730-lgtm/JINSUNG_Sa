@@ -330,3 +330,9 @@
 
 /* v1.78 모바일: 창건설화 마지막 문장("스님이 마시던 샘은…")은 줄을 바꾸지 않고 앞 문장에 이어서 */
 @media (max-width: 47.5em) { #story .pc-br { display: none; } }
+
+/* v1.80 가람 배치 카드: 모서리 최소(4px), 사진 위 번호 없앰 (오른쪽 큰 사진도 같은 모서리) */
+.g-cards li, .g-pic { border-radius: 4px; }
+.g-cards li > em { display: none; }
+.g-pic img { border-radius: 4px; }   /* 단풍 든 진성사 앞마당 사진 모서리도 최소 */
+#greet .photo-slot img { border-radius: 4px; }   /* 주지 스님 사진 모서리 최소 */

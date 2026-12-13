@@ -116,3 +116,8 @@
   .tn-tabs a:first-child { margin-left: auto; }
   .tn-tabs a:last-child { margin-right: auto; }
 }
+
+/* v1.80 소식 목록 종류 표시(공지 · 행사 · 사찰 소식): 바탕색 없이 글자 색만 (제목 줄이 가지런하도록 폭은 같게) */
+.c-notice { --tc: #2F7A75; } .c-event { --tc: #C0504D; } .c-news { --tc: #B8741F; }
+.nb-tag { min-width: 4.6em; padding: 3px 0; border-radius: 0; background: none; color: var(--tc); justify-content: flex-start; }
+.nb-tag svg { fill: var(--tc); stroke: var(--tc); }
