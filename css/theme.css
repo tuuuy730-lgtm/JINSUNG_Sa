@@ -46,6 +46,25 @@
   content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid rgba(37, 21, 11, .2);
 }
 .util-links .u-pray:hover, .util-links .u-vr:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* 큰글씨 보기 단추 (맨 위 띠 오른쪽 끝). 켜면 html에 .big → 사이트 글씨 전체가 12.5% 커짐(rem 단위라 함께 커짐) */
+html.big { font-size: 112.5%; }
+html.big body { text-wrap: pretty; }   /* 큰글씨일 때 마지막 줄에 낱말 하나만 외롭게 남지 않게 줄을 고르게 나눔 */
+html.big :is(h1, h2, h3, h4, figcaption b, .lead) { text-wrap: balance; }   /* 제목은 두 줄이 되면 길이를 비슷하게 */
+.nw { white-space: nowrap; }   /* 이 묶음은 줄이 바뀌어도 함께 다음 줄로 (예: 오전 10시) */
+.util-links .u-big { position: relative; display: flex; align-items: center; gap: 1px; margin: 0; padding: 0 0 0 14px; border: 0; background: none; font: inherit; font-weight: 600; color: #2A2622; cursor: pointer; white-space: nowrap; }
+.util-links .u-big::before { content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid rgba(37, 21, 11, .2); }
+.util-links .u-big span { font-size: .75em; font-family: var(--serif); }
+.util-links .u-big b { font-size: 1.05em; font-family: var(--serif); margin-right: 6px; }
+.util-links .u-big em { font-style: normal; }
+.util-links .u-big:hover em { text-decoration: underline; text-underline-offset: 4px; }
+.util-links .u-big[aria-pressed="true"] { color: #A1444D; }
+.util-links .u-big[aria-pressed="true"] b { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 67.5em) { .util-links .u-big { padding-right: 12px; } }
+@media (max-width: 47.5em) {
+  .util-links .u-big { padding: 0 14px 0 12px; }
+  .util-links .u-big em { display: none; }
+  .util-links .u-big b { margin-right: 0; }
+}
 
 /* ── 상단 메뉴: 넓은 PC에서는 로고를 가운데, 메뉴를 그 아래 한 줄로 ── */
 .top { background: rgba(251, 248, 244, .97); border-bottom: 1px solid var(--line); }
@@ -248,6 +267,8 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .totop { background: var(--ink); width: 62px; height: 62px; border-radius: 50%; }   /* 맨 위로 버튼: 예전(52px)의 1.2배, 동그라미 */
 .totop svg { width: 29px; height: 29px; }
 .totop:hover { background: var(--acc); }
+.totop.show { opacity: .8; }   /* 살짝 비쳐 보이게(20% 투명), 마우스를 올리면 또렷하게 */
+.totop.show:hover, .totop.show:focus-visible { opacity: 1; }
 
 /* ── 스크롤하면 내용이 아래에서 부드럽게 떠오름 (js/common.js가 .rv를 붙임) ── */
 .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
@@ -787,7 +808,7 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .news-feat h3 { font-size: 1.125rem; font-weight: 800; margin-bottom: 6px; }
 .news-feat p { font-size: .9375rem; line-height: 1.6; color: #6B5E52; }
 .nt-bar { border-bottom: 1px solid #E6DCCB; align-items: center; }
-.nt-bar button { position: relative; padding: 10px 0; margin: 0 18px -1px 0; font-size: 1rem; }
+.nt-bar button { position: relative; padding: 10px 0; margin: 0 18px -1px 0; font-size: 1.0625rem; }   /* 소식 종류 글씨: 16px → 17px */
 .nt-bar button + button { padding-left: 19px; }
 .nt-bar button + button::before { content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid #D8CCBA; }
 .nt-bar button[aria-selected="true"] { box-shadow: inset 0 -2px 0 #B5652E; }
@@ -803,8 +824,8 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .stay-card figure { display: flex; gap: 6px; border-radius: 8px; overflow: hidden; aspect-ratio: 1.85 / 1; }
 .stay-card figure img { flex: 1; min-width: 0; height: 100%; aspect-ratio: auto; object-fit: cover; }
 .stay-card figure.duo img:first-child { border-radius: 8px 0 0 8px; }
-.stay-card h3 { margin: 14px 6px 6px; font-size: 1.0625rem; font-weight: 800; }
-.stay-card p { margin: 0 6px 6px; font-size: .875rem; color: #6B5E52; }
+.stay-card h3 { margin: 14px 6px 6px; font-size: 1.125rem; font-weight: 800; }
+.stay-card p { margin: 0 6px 6px; font-size: .9375rem; color: #6B5E52; }
 .hs-stay .hs-btn { border-radius: 6px; }
 
 /* ── 법문 & 미디어 (참고 시안): 법당 사진 위 금빛→초록 그라데이션 ── */
@@ -1021,3 +1042,12 @@ body { word-break: keep-all; overflow-wrap: break-word; }
   .pt-tabs a:first-child { margin-left: auto; }
   .pt-tabs a:last-child { margin-right: auto; }
 }
+
+/* ── 홈 바로가기 6칸: 아이콘 높이를 같게 하고, 글씨는 한 줄(좁으면 뜻이 이어지는 곳에서 두 줄)로 칸 가운데에 ── */
+.quick svg, .quick a:last-child svg { height: 58px; }
+.quick a { justify-content: flex-start; }
+.quick .q-t { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 2.7em; text-align: center; line-height: 1.35; word-break: keep-all; }
+@media (max-width: 47.5em) { .quick svg, .quick a:last-child svg { height: 46px; } }
+/* 템플스테이 아이콘: 가로로 넓은 그림이라 같은 높이면 커 보임 → 조금 줄여 다른 아이콘과 크기를 맞춤 (자리 높이는 그대로) */
+.quick .q5 img { height: 48px; margin: 5px 0; }
+@media (max-width: 47.5em) { .quick .q5 img { height: 38px; margin: 4px 0; } }

@@ -20,7 +20,7 @@
     { src: 'images/사찰_겨울_법당문.jpg',     name: '눈 내린 겨울 법당',   o: '50% 50%' },
     { src: 'images/lanterns.jpg',    name: '연등 밝힌 밤',       o: '50% 40%' },
     { src: 'images/dasil.jpg',       name: '다실 운수실',        o: '55% 55%' },
-    { src: 'images/intro-clean.jpg', name: '본각산 진성사',      o: '62% 52%' }, // 대웅전
+    { src: 'images/대웅전_한자현판_전경.jpg', name: '본각산 진성사',      o: '62% 52%' }, // 대웅전
   ];
   const STAY = 6000;   // 사진 한 장이 4초 온전히 보인 뒤 2초 교차 = 6초 간격 (밀리초)
   const FADE = 2000;   // 두 사진이 겹쳐 바뀌는 시간: 2초

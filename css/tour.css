@@ -214,3 +214,15 @@
   .al-main figcaption { flex-direction: column; align-items: center; gap: 4px; text-align: center; }
   .al-main figcaption span { text-wrap: balance; }
 }
+/* 작은 화면: 전각 이름 옆 한자는 숨겨 카드 높이를 고르게 (이름은 한 줄, 설명은 같은 줄 수만큼 자리) */
+@media (max-width: 47.5em) {
+  .hc-t h3 small { display: none; }
+  .hc-t h3 { white-space: nowrap; }
+  .hc-t > p { min-height: 4.8em; }
+}
+@media (max-width: 30em) { .hc-t > p { min-height: 3.2em; } }
+/* 휴대폰 · 좁은 화면: 주요 전각 본문 글과 짧은 정보 줄도 가운데 정렬 */
+@media (max-width: 47.5em) {
+  #main .mag-txt p, #main .mag-txt .facts li { text-align: center; }
+  #main .mag-txt .facts, .mag-col.l .facts, .mag-col.r .facts { justify-content: center; }
+}

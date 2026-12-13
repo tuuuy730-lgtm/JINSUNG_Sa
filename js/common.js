@@ -1,6 +1,8 @@
 // 진성사 모든 페이지 공통: 맨 위 알림 띠, 상단 메뉴(펼침 메뉴), 하단 정보, 맨 위로 버튼, 페이지 안 탭 표시
 // 메뉴를 바꾸고 싶으면 아래 MENU 목록만 고치면 모든 페이지에 함께 적용된다.
 {
+  // 큰글씨 보기: 한 번 켜 두면 다른 페이지·다음 방문에도 유지
+  try { if (localStorage.getItem("bigText") === "1") document.documentElement.classList.add("big"); } catch (e) {}
   // [주소, 메뉴 이름, [마우스를 올리면 나오는 하위 목록: [#구역, 이름], ...]]
   const MENU = [
     ['about.html',  '사찰 소개', [
@@ -27,7 +29,7 @@
     'about.html':  ['본래의 나를 찾는 절', '각운 스님의 물음에서 시작된<br>천 년의 이야기를 소개합니다', '사찰_가을_단풍.jpg'],
     'tour.html':   ['산길 따라 만나는 전각', '각운샘에서 산신각까지<br>오르는 순서대로 둘러봅니다', '일주문_가을.jpg'],
     'events.html': ['함께 올리는 법회', '정기 법회와 연중 행사,<br>하루 세 번의 예불 시간', '법당_공양물_법회.jpg'],
-    'news.html':   ['진성사의 오늘', '공지와 행사, 절 안팎의 소식을<br>여러분과 함께 나눕니다', 'valley.jpg'],
+    'news.html':   ['진성사의 오늘', '공지와 행사, 절&nbsp;안팎의 소식을<br>여러분과 함께 나눕니다', 'valley.jpg'],
     'stay.html':   ['하룻밤, 산사에 머물다', '템플스테이와 숲길 명상으로<br>나에게 묻는 시간', 'dasil.jpg'],
     'vr.html':     ['화면으로 오르는 진성사', '산에 오르기 어려운 분을 위한<br>3D 가상 사찰', 'iljumun.jpg'],
     'pray.html':   ['마음을 모아 올리는 기도', '가족의 평안을 비는 기도와<br>소원을 담은 연등', 'lanterns.jpg'],
@@ -58,9 +60,18 @@
           <a href="about.html#way">오시는 길</a>
           <a class="u-pray" href="pray.html#prayer">기도 접수</a>
           <a class="u-vr" href="vr.html">가상 사찰</a>
+          <button type="button" class="u-big" aria-label="큰글씨 보기" aria-pressed="false" title="글씨를 크게 봅니다"><span aria-hidden="true">가</span><b aria-hidden="true">가</b><em>큰글씨</em></button>
         </nav>
       </div>`;
     top.before(util);
+    const big = util.querySelector(".u-big");
+    const showBig = on => { big.setAttribute("aria-pressed", on); big.title = on ? "원래 글씨 크기로 봅니다" : "글씨를 크게 봅니다"; };
+    showBig(document.documentElement.classList.contains("big"));
+    big.addEventListener("click", () => {
+      const on = document.documentElement.classList.toggle("big");
+      showBig(on);
+      try { localStorage.setItem("bigText", on ? "1" : "0"); } catch (e) {}
+    });
     const items = [...util.querySelectorAll('.tk-list a')];
     // 글이 칸보다 길면(휴대폰): 1초 머문 뒤 왼쪽으로 천천히 밀려 들어가며 뒷글자까지 보여 주고, 다 보이면 잠시 쉬었다가 다음 알림으로
     items.forEach(a => { a.innerHTML = `<span class="tk-t">${a.innerHTML}</span>`; });

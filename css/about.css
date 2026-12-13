@@ -50,36 +50,8 @@
 }
 
 /* ── 3) 역사: 시기별 카드. 시기 색 = 홈 '주요 법회 행사' 날짜의 파스텔 색 ── */
-.e1 { --bg: #F6E4B8; --fg: #6E4B0E; --bd: #E4C885; }   /* 고려: 노랑 */
-.e2 { --bg: #D3E8EA; --fg: #1B4F5C; --bd: #9FC8CF; }   /* 조선: 청록 */
-.e3 { --bg: #F6D6DB; --fg: #8A2E3E; --bd: #E3A7B2; }   /* 근대: 분홍 */
-.e4 { --bg: #D8EAD6; --fg: #24502E; --bd: #A6CCA2; }   /* 현대: 연두 */
-.era-key { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 34px; padding: 0; }
-.era-key li { display: flex; align-items: center; gap: 7px; font-size: .9375rem; font-weight: 600; color: var(--fg); }
-.era-key li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--bg); border: 1.5px solid var(--bd); }
 
-.hist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 36px; }
-.hist li { position: relative; display: flex; align-items: center; gap: 14px; padding: 32px 20px 20px; background: #F9F7F0; border: 1.5px solid var(--bd); border-radius: 10px; box-shadow: 0 3px 10px rgba(80, 60, 40, .08); }
-.hist li.w2 { grid-column: span 2; }
-.hist .tag { position: absolute; left: -1.5px; top: -15px; padding: 3px 13px; border-radius: 8px; background: var(--bg); color: var(--fg); border: 1.5px solid var(--bd); font-weight: 700; font-size: 1rem; white-space: nowrap; }
-.hist .ic { width: 44px; height: auto; flex: none; align-self: flex-start; margin-top: 2px; }
-.hist .art { width: 96px; height: auto; flex: none; margin-left: auto; }
-.hist .tx { min-width: 0; }
-.hist .tx b { display: block; font-size: 1.125rem; color: #2A2420; margin-bottom: 4px; }
-.hist .tx span { display: block; font-size: 1rem; line-height: 1.6; color: #5A4A3E; word-break: keep-all; }
-/* 카드를 잇는 가는 줄: 같은 줄은 가로로, 줄이 바뀌면 왼쪽에서 세로로 */
-.hist li:not(.rs)::before { content: ""; position: absolute; right: 100%; top: 50%; width: 36px; height: 1.5px; background: #D6C8B2; }
-.hist li.rs:not(:first-child)::after { content: ""; position: absolute; left: 30px; bottom: 100%; width: 1.5px; height: 34px; background: #D6C8B2; }
 .hist-note { margin: 28px 0 0; padding: 7px 14px; font-size: .9375rem; color: #6A5A4E; background: #F1EADF; border: 1px solid #E3D8C6; border-radius: 6px; }
-@media (max-width: 62em) {
-  .hist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hist li::before, .hist li::after { content: none !important; }
-}
-@media (max-width: 40em) {
-  .hist { grid-template-columns: minmax(0, 1fr); }
-  .hist li.w2 { grid-column: auto; }
-  .hist .art { width: 72px; }
-}
 
 /* ── 4) 가람 배치: 오르는 방향 줄 + 색 테두리 카드 8장 + 가을 사진 ── */
 .k1 { --k: #E09A2C; } .k2 { --k: #1D4E63; } .k3 { --k: #D0394F; }
@@ -115,7 +87,6 @@
 }
 #greet .letter > p { word-break: keep-all; }
 @media (max-width: 47.5em) { #greet .g-box br { display: none; } #greet .photo-slot img { aspect-ratio: 4 / 5; } }
-@media (max-width: 40em) { .hist .art { display: none; } }
 
 /* ── 수정: 연꽃 띠 정리 ──
    창건 설화·역사·가람 배치·찾아오시는 길 제목 밑 연꽃 띠는 없앰, 주지스님 인사말은 제목 위로 옮김 */
@@ -138,10 +109,6 @@
 .seal i { font-style: normal; display: block; }
 #greet figcaption .seal { width: 26px; height: 26px; padding: 2px; border-width: 1.5px; border-radius: 5px; font-size: .56rem; }
 
-/* 역사 카드: 새로 그린 또렷한 아이콘, 칸 안 위아래 여백을 같게 하고 내용은 가운데 */
-.hist li { padding: 30px 20px; align-items: center; }
-.hist .ic { align-self: center; margin-top: 0; width: 46px; }
-.hist .art { width: 104px; }
 
 /* 가람 배치 카드 색: 1~4번, 5~8번이 같은 순서(주황·남색·진홍·초록)로 되풀이 */
 .k4 { --k: #2F7A4C; }
@@ -159,25 +126,6 @@
 /* ── 5) 찾아오시는 길 ── */
 #way { background: #F7F2EA; }
 .pill.teal { background: #1E5A6B; color: #fff; }
-/* 걷는 길: 위는 '총 도보' 괄호선, 아래는 '1.6km' 괄호선 (첫 원~마지막 원 사이) */
-.w-route { position: relative; padding: 44px 0 46px; margin: 0 0 30px; }
-.w-route::before, .w-route::after { content: ""; position: absolute; left: 10%; right: 10%; height: 18px; border: 1.5px solid #D9CDB8; }
-.w-route::before { top: 15px; border-bottom: 0; border-radius: 6px 6px 0 0; }
-.w-route::after { bottom: 13px; border-top: 0; border-radius: 0 0 6px 6px; }
-.w-total, .w-dist { position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; white-space: nowrap; }
-.w-total { top: 0; padding: 4px 16px; background: #FBF7EF; border: 1.5px solid #D9CDB8; border-radius: 8px; font-weight: 700; font-size: 1rem; color: #2A2420; }
-.w-dist { bottom: 0; padding: 2px 12px; background: #F7F2EA; font-size: .9375rem; color: #5A4A3E; }
-.w-route ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.w-route li { position: relative; text-align: center; }
-.w-route i { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 auto 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #F7F2EA, 0 0 0 4.5px var(--c); }
-.w-route i svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.w-route b { display: block; font-size: 1.125rem; font-weight: 700; color: #2A2420; }
-.w-route li > span { font-size: .9375rem; color: #5A4A3E; }
-/* 앞 원에서 이 원까지 이어지는 화살표(앞 단계 색)와 걸리는 시간 */
-.w-route li[data-t]::before { content: ""; position: absolute; top: 13px; right: calc(50% + 26px); width: calc(100% - 52px); height: 10px; background: var(--pc);
-  clip-path: polygon(0 4px, calc(100% - 10px) 4px, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, calc(100% - 10px) 6px, 0 6px); }
-.w-route li[data-t]::after { content: attr(data-t); position: absolute; top: 26px; right: calc(50% + 26px); width: calc(100% - 52px); text-align: center; font-size: .9375rem; color: #5A4A3E; }
-.r1 { --c: #2C5F7A; } .r2 { --c: #3E8E5E; --pc: #2C5F7A; } .r3 { --c: #E3A33A; --pc: #3E8E5E; } .r4 { --c: #D0394F; --pc: #E3A33A; } .r5 { --c: #9C2F28; --pc: #D0394F; }
 /* 교통 안내 카드: 위쪽 굵은 색 띠, 색 아이콘, 색 점 목록 */
 .w-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .w-cards > div { background: #fff; border: 1.5px solid var(--c); border-top: 5px solid var(--c); border-radius: 10px; padding: 18px 22px 20px; box-shadow: 0 3px 10px rgba(60, 40, 20, .06); }
@@ -196,38 +144,175 @@
 .w-call { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 20px; background: #F1E8D9; border-top: 1px solid #E4D7C2; font-size: 1.0625rem; color: #2A2420; text-align: center; word-break: keep-all; }
 .w-call svg { width: 20px; height: 20px; fill: #A0662F; flex: none; }
 @media (max-width: 47.5em) {
-  .w-route { padding: 46px 0 0; }
-  .w-route::before, .w-route::after, .w-dist { display: none; }
-  .w-route ol { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .w-route li { display: flex; align-items: center; gap: 12px; text-align: left; }
-  .w-route i { margin: 0; flex: none; }
-  .w-route li[data-t]::before { display: none; }
-  .w-route li[data-t]::after { position: static; width: auto; margin-left: auto; }
   .w-cards { grid-template-columns: minmax(0, 1fr); }
 }
-.w-route li > span { display: block; line-height: 1.4; }
-.w-route b { line-height: 1.4; }
-.w-route i svg { width: 22px; height: 22px; }
 .w-cards li { line-height: 1.6; }
-@media (max-width: 47.5em) { .w-route li[data-t]::after { display: none; } }
-
-/* 휴대폰: 사진 아래 「본래의 명목을 찾는다.」 제목과 편지 글을 좌우 여백 가운데로 (맨 아래 서명 · 도장 줄은 그대로) */
+/* 휴대폰: 사진 아래 「본래의 명목을 찾는다.」 제목과 편지 글을 좌우 여백 가운데로 (맨 아래 서명 · 도장 줄도 가운데) */
 @media (max-width: 47.5em) {
   #greet .letter-title { text-align: center; }
   #greet .letter-title img { margin: 0 auto; }
   #greet .letter > p:not(.sign), #greet .g-box p { text-align: center; }
+  #greet .letter .sign { justify-content: center; text-align: center; flex-wrap: wrap; }
   #greet .g-box { padding: 18px 20px; }
 }
 
-/* 태블릿 · 휴대폰: 가람 배치 카드 [왼쪽 사진 | 번호 · 이름 / 설명] 으로 촘촘하게 (사진 옆 번호만 있던 빈 줄 없앰) */
-@media (max-width: 62em) {
-  .g-cards li { grid-template-columns: 86px auto minmax(0, 1fr); grid-template-areas: "p n t" "p d d"; column-gap: 0; align-items: center; align-content: center; padding: 12px 14px; }
-  .g-cards img { width: 72px; height: 72px; margin-right: 14px; align-self: center; }
-  .g-cards em { align-self: center; margin-right: 8px; }
-  .g-cards b { margin-top: 0; font-size: 1.125rem; align-self: center; }
-  .g-cards span { align-self: start; font-size: .875rem; line-height: 1.5; }
-}
-/* 휴대폰: 찾아오시는 길 (주차장 → 대웅전) 순서 목록을 화면 가운데로 */
+/* 가람 배치 카드: [위 큰 사진(왼쪽 위 번호 딱지) / 가운데 이름 / 설명] 사진 카드 4칸 × 2줄 */
+.g-cards li { display: flex; flex-direction: column; align-items: stretch; padding: 0; text-align: center; background: #fff; border: 1px solid #E6DCCD; border-top: 3px solid var(--k); border-radius: 10px; overflow: hidden; }
+.g-cards img { order: -1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; margin: 0; }
+.g-cards em { position: absolute; top: 11px; left: 8px; z-index: 1; margin: 0; padding: 3px 7px; border-radius: 5px; font-size: .8125rem; line-height: 1.3; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.g-cards b { margin: 12px 12px 0; font-size: 1.1875rem; line-height: 1.35; }
+.g-cards span { margin: 6px 14px 16px; font-size: .9063rem; line-height: 1.55; }
+.g-cards li:not(:nth-child(4n+1))::before { top: 38%; }
+@media (max-width: 62em) { .g-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
 @media (max-width: 47.5em) {
-  .w-route ol { width: fit-content; margin: 0 auto; }
+  .g-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .g-cards b { margin-top: 10px; font-size: 1.0625rem; }
+  .g-cards span { margin: 4px 10px 14px; font-size: .8438rem; }
+}
+
+/* ── 찾아오시는 길: [주차장] → [계곡길] → … → [대웅전] → 도보 약 35분 (둥근 상자 + 화살표) ── */
+.w-path { list-style: none; margin: 0 0 30px; padding: 18px 20px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 0; background: #F3EBDD; border-radius: 12px; }
+.w-path li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 92px; padding: 8px 16px; background: #FBF7EF; border: 1.5px solid #C9AE8A; border-radius: 10px; text-align: center; line-height: 1.35; }
+.w-path li + li { margin-left: 46px; }
+.w-path li + li::before { content: ""; position: absolute; right: calc(100% + 10px); top: 50%; width: 26px; height: 10px; margin-top: -5px; background: #A0764E;
+  clip-path: polygon(0 4px, calc(100% - 9px) 4px, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, calc(100% - 9px) 6px, 0 6px); }
+.w-path b { font-size: 1.0625rem; font-weight: 700; color: #3A2A1E; }
+.w-path span { font-size: .875rem; color: #7A6450; }
+.w-path .w-sum { min-width: 0; padding: 0 4px; background: none; border: 0; }
+.w-path .w-sum b { font-size: 1.125rem; color: #2A2420; }
+/* 교통 안내 카드: 연한 색 바탕 상자, 가운데 아이콘 · 제목 · 글 (자가용 주황 · 대중교통 파랑 · 등산로 빨강) */
+.w-cards { gap: 20px; }
+.w-cards > div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 22px 22px; background: var(--bg); border: 1.5px solid var(--bd); border-radius: 12px; box-shadow: 0 3px 10px rgba(60, 40, 20, .05); }
+.w-cards .c1 { --c: #E0952A; --bg: #FDF4E4; --bd: #F0D3A2; }
+.w-cards .c2 { --c: #2E6A9A; --bg: #EAF2F8; --bd: #BCD3E4; }
+.w-cards .c3 { --c: #C8403A; --bg: #FCEDEC; --bd: #EFC2BF; }
+.w-cards h3 { flex-direction: column; gap: 10px; margin: 0 0 12px; font-size: 1.25rem; }
+.w-cards h3 svg { width: 40px; height: 40px; stroke-width: 1.9; }
+.w-cards li { padding-left: 0; margin: 3px 0; font-size: 1rem; color: #4A3C30; }
+.w-cards li::before { content: none; }
+@media (max-width: 47.5em) {
+  .w-path { flex-direction: column; padding: 18px 16px; gap: 0; }
+  .w-path li { width: min(100%, 220px); }
+  .w-path li + li { margin: 30px 0 0; }
+  .w-path li + li::before { right: auto; left: 50%; top: -24px; width: 10px; height: 20px; margin: 0 0 0 -5px;
+    clip-path: polygon(4px 0, 6px 0, 6px calc(100% - 8px), 100% calc(100% - 8px), 50% 100%, 0 calc(100% - 8px), 4px calc(100% - 8px)); }
+  .w-path .w-sum { flex-direction: row; gap: 6px; }
+}
+
+/* 가람 배치: 카드 윗줄 색 띠 없앰 / 오른쪽 단풍 사진은 흰 바탕 없이 사진만, 아래 설명은 바탕 없이 한 줄 (사진+글 높이 = 왼쪽 카드 두 줄 높이) */
+.g-cards li { border-top: 1px solid #E6DCCD; }
+.g-pic { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.g-pic img { border-radius: 10px; box-shadow: 0 6px 18px rgba(60, 40, 20, .12); }
+.g-pic figcaption { flex: none; padding: 10px 2px 0; font-size: .875rem; line-height: 1.4; color: #6A5A4E; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 75em) { .g-pic figcaption { white-space: normal; } }
+/* 교통 안내 카드 제목: 설명 글과 같은 글씨체(본고딕) · 색을 칠한 그림 아이콘 */
+.w-cards h3 { font-family: var(--sans); font-weight: 700; }
+.w-cards h3 svg.w-ic { width: 72px; height: 72px; padding: 10px; color: var(--c); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; background: #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--bd); }   /* 가는 선 아이콘 + 하얀 동그라미 */
+.w-ic .t { fill: currentColor; fill-opacity: .14; }   /* 몸체만 옅게 색을 채움 */
+.w-ic .w { fill: #fff; }
+/* 아이콘 색은 카드 색과 따로, 뜻에 맞게: 자가용 짙은 남색(차) · 대중교통 초록(군내버스) · 등산로 흙갈색(산길) */
+.w-cards .c1 h3 svg.w-ic { color: #34495E; }
+.w-cards .c2 h3 svg.w-ic { color: #2E8B57; }
+.w-cards .c3 h3 svg.w-ic { color: #8A5A2B; }
+.w-ic .d { stroke-dasharray: 2.2 2.4; }
+
+/* 창건 설화 (PC): 왼쪽 글과 오른쪽 그림(아래 설명 포함)의 위·아래 끝을 맞춤. 그림이 글 높이만큼 늘어남 */
+@media (min-width: 56.0625em) {
+  #story .story-grid { align-items: stretch; }
+  #story .story-body > :first-child { margin-top: 0; }
+  #story .story-body > :last-child { margin-bottom: 0; }
+  #story .story-pic { display: flex; flex-direction: column; }
+  #story .story-pic img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; object-position: 50% 45%; }
+  #story .story-pic figcaption { flex: none; padding-top: 10px; line-height: 1.4; }
+}
+
+/* ── 찾아오시는 길 (새 배치): 흰 상자 한 줄 길 안내 + 흰 카드 3개, 모든 글 가운데 정렬 ── */
+.w-path { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; margin: 0 0 22px; padding: 18px 24px; background: #fff; border: 1px solid #E6DCCD; border-radius: 12px; box-shadow: 0 3px 10px rgba(60, 40, 20, .05); text-align: center; }
+.w-path ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 0; }
+.w-path li { position: relative; display: block; min-width: 0; padding: 0; background: none; border: 0; border-radius: 0; font-size: 1.125rem; font-weight: 700; color: #2A2420; line-height: 1.5; }
+.w-path li + li { margin: 0; padding-left: 52px; }
+.w-path li + li::before { content: "→"; position: absolute; left: 0; top: 0; width: 52px; height: auto; margin: 0; background: none; clip-path: none; text-align: center; font-weight: 500; color: #A0764E; }
+.w-path li[data-t]::after { content: attr(data-t); position: absolute; left: 0; top: -1.05em; width: 52px; text-align: center; font-size: .75rem; font-weight: 500; color: #9A8A7A; }
+.w-path .w-sum { font-size: 1.0625rem; font-weight: 600; color: #7A6450; }
+.w-cards { gap: 18px; }
+.w-cards > div { padding: 22px 20px 20px; background: #fff; border: 1px solid #E6DCCD; border-radius: 12px; box-shadow: 0 3px 10px rgba(60, 40, 20, .05); text-align: center; align-items: center; }
+.w-cards h3 { align-items: center; gap: 8px; }
+.w-cards h3 svg.w-ic { width: 44px; height: 44px; padding: 0; background: none; border-radius: 0; box-shadow: none; stroke-width: 1.8; }
+.w-cards .c1 h3 svg.w-ic { color: #B5403A; }   /* 자가용: 붉은 차 */
+.w-cards .c2 h3 svg.w-ic { color: #2E7D8C; }   /* 대중교통: 청록 버스 */
+.w-cards .c3 h3 svg.w-ic { color: #3E8E5E; }   /* 등산로: 초록 숲길 */
+.w-cards li { text-align: center; }
+@media (max-width: 47.5em) {
+  .w-path { flex-direction: row; padding: 22px 14px 16px; }
+  .w-path ol { flex-direction: row; }
+  .w-path li { width: auto; font-size: 1rem; }
+  .w-path li + li { margin: 0; padding-left: 40px; }
+  .w-path li + li::before, .w-path li[data-t]::after { width: 40px; }
+  .w-path li + li::before { top: 0; left: 0; clip-path: none; height: auto; margin: 0; }
+}
+@media (max-width: 47.5em) {
+  .w-path ol { row-gap: 20px; padding-top: 6px; }
+  .w-path li + li { padding-left: 36px; }
+  .w-path li + li::before, .w-path li[data-t]::after { width: 36px; }
+  .w-path .w-sum { margin-top: 4px; }
+}
+.w-cards h3 svg.w-ic { width: 50px; height: 50px; }
+/* 교통 안내 아이콘: 붙여 준 시안처럼 색을 꽉 채운 그림(자가용 빨강 · 대중교통 파랑 · 등산로 초록) */
+.w-cards h3 svg.w-ic.w-fill { width: 46px; height: 46px; fill: currentColor; stroke: none; }
+.w-cards .c1 h3 svg.w-fill { color: #B23A32; }
+.w-cards .c2 h3 svg.w-fill { color: #2F6F8F; }
+.w-cards .c3 h3 svg.w-fill { color: #2F7A4C; }
+/* 걷는 길: 단계 사이 화살표를 가로로 더 길게 (글자 화살표 대신 선 화살표) */
+.w-path li + li { padding-left: 74px; }
+.w-path li + li::before { content: ""; left: 12px; top: calc(.75em - 4px); width: 50px; height: 9px; background: #A0764E;
+  clip-path: polygon(0 3.6px, calc(100% - 9px) 3.6px, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, calc(100% - 9px) 5.4px, 0 5.4px); }
+.w-path li[data-t]::after { width: 74px; }
+.w-path .w-sum { margin-left: 10px; }
+@media (max-width: 47.5em) {
+  .w-path li + li { padding-left: 50px; }
+  .w-path li + li::before { left: 7px; width: 36px; }
+  .w-path li[data-t]::after { width: 50px; }
+  .w-path .w-sum { margin-left: 0; }
+}
+/* 진성사의 역사: 세로 타임라인 (왼쪽 연도 · 빨간 줄과 점 · 오른쪽 흰 카드와 그림) */
+.tl { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; }
+.tl li { position: relative; display: grid; grid-template-columns: 116px 48px minmax(0, 1fr); align-items: center; padding: 9px 0; }
+.tl li::before { content: ""; position: absolute; left: 139px; top: 0; bottom: 0; width: 2px; background: #C9837A; }
+.tl li:first-child::before { top: 50%; }
+.tl li:last-child::before { bottom: 50%; }
+.tl li::after { content: ""; position: absolute; left: 134px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #B23A32; box-shadow: 0 0 0 3px #F6EFE4; }
+.tl li:first-child::after { left: 131px; width: 18px; height: 18px; margin-top: -9px; box-shadow: 0 0 0 4px rgba(178, 58, 50, .18), 0 0 0 9px rgba(178, 58, 50, .08); }
+.tl-d { grid-column: 1; text-align: right; font-weight: 700; font-size: 1.0625rem; color: #2A2420; line-height: 1.3; }
+.tl-d small { display: block; font-size: .8125rem; font-weight: 400; color: #8A7A6A; }
+.tl-c { grid-column: 3; display: flex; align-items: center; gap: 20px; min-height: 92px; padding: 16px 24px; background: #fff; border: 1px solid #ECE3D6; border-radius: 10px; box-shadow: 0 3px 10px rgba(60, 40, 20, .05); }
+.tl-c .tx { min-width: 0; }
+.tl-c .tx b { display: block; line-height: 1.45; font-size: 1.125rem; color: #2A2420; margin-bottom: 4px; }
+.tl-c .tx > span { display: block; font-size: 1rem; line-height: 1.6; color: #5A4A3E; word-break: keep-all; }
+.tl-art { flex: none; width: 96px; height: 60px; object-fit: contain; margin-left: auto; }
+@media (max-width: 47.5em) {
+  .tl li { grid-template-columns: 64px 30px minmax(0, 1fr); padding: 7px 0; }
+  .tl li::before { left: 78px; }
+  .tl li::after { left: 73px; }
+  .tl li:first-child::after { left: 70px; }
+  .tl-d { font-size: .9375rem; }
+  .tl-d small { font-size: .75rem; }
+  .tl-c { gap: 12px; min-height: 0; padding: 14px 16px; }
+  .tl-c .tx b { font-size: 1.0625rem; }
+  .tl-c .tx > span { font-size: .9375rem; }
+  .tl-c { position: relative; }
+  .tl-c .tx b { padding-right: 52px; min-height: 36px; }
+  .tl-art { position: absolute; top: 12px; right: 12px; width: 48px; height: 36px; }
+}
+#history .hist-note { max-width: 1000px; margin: 28px auto 0; }
+/* 걷는 길 · 휴대폰과 좁은 화면 전용: 지하철 노선도처럼 한 줄 (선 위 점 = 장소, 이름은 점 아래, 걸리는 시간은 구간 위) */
+@media (max-width: 47.5em) {
+  .w-path { padding: 16px 10px 14px; }
+  .w-path ol { position: relative; z-index: 0; flex: 1 1 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 16px 0 0; }
+  .w-path ol li, .w-path ol li + li { padding: 24px 0 0; margin: 0; font-size: .9375rem; line-height: 1.3; text-align: center; white-space: nowrap;
+    background: radial-gradient(circle at 50% 9px, #fff 0 3px, #A0764E 3.5px 7px, transparent 7.5px) no-repeat; }
+  .w-path ol li:last-child { background-image: radial-gradient(circle at 50% 9px, #fff 0 3px, #B23A32 3.5px 8px, transparent 8.5px); color: #B23A32; }
+  .w-path ol li + li::before { content: ""; position: absolute; z-index: -1; left: -50%; top: 8px; width: 100%; height: 3px; margin: 0; background: #C9AE8A; clip-path: none; }
+  .w-path ol li[data-t]::after { left: -50%; top: -13px; width: 100%; font-size: .75rem; line-height: 1; }
+  .w-path .w-sum { flex: 1 1 100%; margin: 12px 0 0; font-size: .9375rem; }
+  .w-path ol { max-width: 520px; margin: 0 auto; }
 }

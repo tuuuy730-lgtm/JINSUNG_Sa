@@ -16,7 +16,7 @@ body {
 }
 body::before {
   content: ""; position: fixed; inset: -40px; z-index: -1;
-  background: url("../images/intro-clean.jpg") center / cover no-repeat;
+  background: url("../images/대웅전_한자현판_전경.jpg") center / cover no-repeat;
   filter: blur(28px) brightness(.5);
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
