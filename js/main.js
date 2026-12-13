@@ -42,13 +42,31 @@
     const KEY = 'jinseongsa-popup-hide-until';
     let until = 0;
     try { until = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
-    if (Date.now() > until) pop.hidden = false;
+    // data-until="2026-12-22" : 팝업에 적힌 행사 날짜. 그날이 지나면(다음 날 0시부터) 팝업을 더 이상 띄우지 않음
+    const endDay = pop.dataset.until ? new Date(pop.dataset.until + "T23:59:59") : null;
+    const over = endDay && Date.now() > endDay.getTime();
+    if (!over && Date.now() > until) pop.hidden = false;
     document.getElementById('popClose').addEventListener('click', () => {
       if (document.getElementById('popToday').checked) {
         try { localStorage.setItem(KEY, Date.now() + 24 * 60 * 60 * 1000); } catch (e) {}
       }
       pop.hidden = true;
     });
+    // 팝업 자리 계산
+    //  · 넓은 PC 화면(--pop-top): 큰 사진의 위아래 가운데
+    //  · 모바일·작은 화면(--pop-top-s): 큰 사진 아래 끝에 조금 걸치게, 오른쪽에 (화면 밖으로 나가면 화면 안으로 올림)
+    const slider = document.querySelector('.slider');
+    const centerPop = () => {
+      if (!slider || pop.hidden) return;
+      const s = slider.getBoundingClientRect(), y = window.scrollY, h = pop.offsetHeight;
+      pop.style.setProperty('--pop-top', Math.max(s.top + y + (s.height - h) / 2, 0) + 'px');
+      const hdr = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
+      const low = Math.min(s.bottom + y - 32, window.innerHeight - h - 12);
+      pop.style.setProperty('--pop-top-s', Math.max(low, hdr + 8, 8) + 'px');
+    };
+    centerPop();
+    addEventListener('load', centerPop);
+    addEventListener('resize', centerPop);
   }
 }
 

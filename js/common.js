@@ -68,14 +68,13 @@
       <div class="util-in">
         <div class="ticker" aria-live="off">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h12a2.5 2.5 0 0 1 2.5 2.5V10h-17z" style="fill:currentColor"/><path d="M8 3v4M16 3v4"/></svg>
-          <div class="tk-list">${NOTICES.map(([h, t], i) => `<a href="${h}"${i ? '' : ' class="on"'}>${t}</a>`).join('')}</div>
+          <div class="tk-list">${NOTICES.map(([h, t], i) => `<a href="${h}"${i ? '' : ' class="on"'}>${t.replace(/^(\d+월 \d+일\([^)]+\))\s*/, '<b class="tk-d">$1</b> ')}</a>`).join('')}</div>
         </div>
         <nav class="util-links" aria-label="바로가기">
-          <a href="../index.html">처음 화면</a>
-          <a href="about.html#way">오시는 길</a>
-          <a class="u-pray" href="pray.html#prayer">기도 접수</a>
-          <a class="u-vr" href="vr.html">가상 사찰</a>
-          <button type="button" class="u-big" aria-label="큰글씨 보기" aria-pressed="false" title="글씨를 크게 봅니다"><span aria-hidden="true">가</span><b aria-hidden="true">가</b><em>큰글씨</em></button>
+          <a class="u-home" href="../index.html">처음 화면</a>
+          <a class="u-way" href="about.html#way">오시는 길</a>
+          <a class="u-pray" href="pray.html#apply">기도 접수</a>
+          <button type="button" class="u-big" aria-pressed="false" title="글씨를 크게 봅니다"><em>큰글씨</em><i class="aplus" aria-hidden="true">A+</i></button>
         </nav>
       </div>`;
     top.before(util);
@@ -141,17 +140,25 @@
         }).join('')}
       </nav>
       <a class="hcall" href="tel:055-000-0000">종무소 전화: 055-000-0000</a>
+      <div class="mright">
+        <a class="mcall" href="tel:055-000-0000" aria-label="전화상담: 종무소 055-000-0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg><span>전화상담</span></a>
+        <button type="button" class="mbig" aria-pressed="false" title="글씨를 크게 봅니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>큰글씨</span></button>
+      </div>
       <form class="hsearch" action="search.html" role="search">
         <input type="search" name="q" placeholder="검색어를 입력하세요" aria-label="사이트 검색어" autocomplete="off">
         <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
       </form>
       <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mdrawer">
-        <span></span><span></span><span></span>
+        <span></span><span></span><span></span><em class="b-lb" aria-hidden="true">메뉴</em>
       </button>
       <nav class="mnav" aria-label="주 메뉴 (가로 한 줄)">
         ${MENU.map(([href, name]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
       </nav>
       <div class="mdrawer" id="mdrawer" aria-label="전체 메뉴">
+        <form class="md-search" action="search.html" role="search">
+          <input type="search" name="q" placeholder="검색어를 입력하세요" aria-label="사이트 검색어" autocomplete="off">
+          <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
+        </form>
         ${MENU.map(([href, name, subs]) => `
         <div class="md-g">
           <a class="md-main" href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>
@@ -161,6 +168,18 @@
 
     const qNow = new URLSearchParams(location.search).get('q');
     if (here === 'search.html' && qNow) top.querySelector('.hsearch input').value = qNow;   // 검색 결과 화면에서는 검색어를 그대로 보여 줌
+    // 휴대폰 머리글: 큰글씨 단추(맨 위 띠의 큰글씨와 같은 일), 알림 줄은 머리글 밑으로
+    const mbig = top.querySelector('.mbig');
+    const uBig = document.querySelector('.util .u-big');
+    const syncBig = () => { const on = document.documentElement.classList.contains('big'); mbig.setAttribute('aria-pressed', on); mbig.title = on ? '원래 글씨 크기로 봅니다' : '글씨를 크게 봅니다'; };
+    syncBig();
+    mbig.addEventListener('click', () => { if (uBig) uBig.click(); syncBig(); });
+    if (uBig) uBig.addEventListener('click', syncBig);
+    const utilBar = document.querySelector('.util');
+    const phone = matchMedia('(max-width: 47.5em)');
+    const placeUtil = () => { if (utilBar) (phone.matches ? top.after(utilBar) : top.before(utilBar)); };
+    placeUtil();
+    phone.addEventListener('change', placeUtil);
     const burger = top.querySelector('#burger');
     const nav = top.querySelector('#nav');
     // ☰ 단추: 휴대폰·태블릿에서 전체 메뉴(큰 메뉴 굵게 · 그 아래 세부 메뉴)를 세로로 펼침

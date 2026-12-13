@@ -1059,3 +1059,109 @@ body { word-break: keep-all; overflow-wrap: break-word; }
   .slide .cap p { white-space: nowrap; }
   .slide .cap p br { display: none; }
 }
+/* 홈 템플스테이 카드 글: 넓은 화면·한 줄 카드에서는 쉼표 뒤 줄바꿈, 카드 3개가 좁게 놓일 때는 줄바꿈을 풀고 줄 길이를 고르게 */
+.stay-card p { word-break: keep-all; }
+@media (min-width: 47.5625em) and (max-width: 74.9375em) { .stay-card p .sbr { display: none; } .stay-card p { text-wrap: balance; } }
+
+/* ── v1.77 휴대폰 머리글: [☰] [로고] … [전화] [큰글씨], 그 밑에 알림 한 줄 (가로 메뉴 줄 · 집 · 돋보기는 뺌, 검색은 ☰ 메뉴 안) ── */
+.mcall, .mbig, .md-search { display: none; }
+@media (max-width: 47.5em) {
+  .top { grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: 6px; padding: 8px 12px; }
+  .top .hhome, .top .hsearch, .top .mnav { display: none !important; }
+  .top .burger { grid-column: 1; grid-row: 1; justify-self: start; width: 40px; height: 40px; padding: 11px 9px; border: 0; background: none; }
+  .top .logo { grid-column: 2; grid-row: 1; justify-self: start; margin-left: 2px; }
+  .top .mcall { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: #A0632E; }
+  .top .mcall svg { width: 22px; height: 22px; fill: currentColor; }
+  .top .mbig { grid-column: 4; grid-row: 1; display: block; padding: 7px 10px; border: 1px solid #E3D7C2; border-radius: 8px; background: #fff; font: 700 .9375rem/1.2 var(--sans); color: #3A2E26; cursor: pointer; white-space: nowrap; }
+  .top .mbig[aria-pressed="true"] { border-color: #A0632E; background: #F7EFE3; color: #8A4E1E; }
+  .top .mcall:hover, .top .mbig:hover { color: #A1444D; }
+  /* 알림 줄: 머리글 밑, 가운데 한 줄 (바로가기 · 큰글씨는 숨김) */
+  .util .util-links { display: none; }
+  .util .util-in { justify-content: center; min-height: 36px; padding: 0 14px; }
+  .util .ticker { justify-content: center; }
+  .util { border-top: 1px solid rgba(37, 21, 11, .08); }
+  /* ☰ 메뉴 맨 위 검색 칸 */
+  .md-search { display: flex; gap: 6px; margin: 0 0 8px; }
+  .md-search input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #DCCFB9; border-radius: 8px; font: inherit; font-size: 1.0625rem; }
+  .md-search button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #DCCFB9; border-radius: 8px; background: #F7F3EA; cursor: pointer; }
+  .md-search svg { width: 22px; height: 22px; fill: none; stroke: #5A4535; stroke-width: 2; stroke-linecap: round; }
+}
+@media (max-width: 47.5em) { .mdrawer .md-search { margin: 14px 20px 6px; } }
+
+/* ── v1.77 휴대폰 머리글 (붙여 준 시안): [☰ 메뉴] · 가운데 로고(대한불교조계종 / 진성사) · [전화상담] [큰글씨], 알림 줄 날짜는 분홍 동그란 칸 ── */
+.mright, .b-lb { display: none; }
+.tk-d { font-weight: inherit; }
+@media (max-width: 47.5em) {
+  .top { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 6px; padding: 8px 10px; }
+  .top .burger { grid-column: 1; justify-self: start; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 46px; height: 52px; padding: 0; border: 0; background: none; }
+  .top .burger span { width: 24px; height: 2.5px; margin: 0 0 4.5px; border-radius: 2px; background: #2E5E8A; }
+  .top .burger span:nth-child(3) { margin-bottom: 0; }
+  .top.menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .top.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .top .b-lb { display: block; margin-top: 5px; font-style: normal; font-size: .75rem; font-weight: 600; line-height: 1; color: #3A2E26; }
+  .top .logo { grid-column: 2; justify-self: center; margin: 0; gap: 7px; }
+  .top .logo-txt { flex-direction: column; align-items: center; gap: 2px; }
+  .top .logo .logo-jong { display: block; font-size: .75rem; line-height: 1.1; color: #A1444D; }
+  .top .logo-nm em { display: none; }
+  .top .mright { grid-column: 3; grid-row: 1; justify-self: end; display: flex; gap: 6px; }
+  .top .mcall, .top .mbig { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 54px; height: 52px; padding: 0; border-radius: 10px; font: 700 .75rem/1 var(--sans); color: #2A2420; cursor: pointer; }
+  .top .mcall { border: 1px solid #E3D7C2; background: #fff; }
+  .top .mcall svg { width: 21px; height: 21px; fill: #2E5E8A; }
+  .top .mbig { border: 1px solid #E8A92E; background: #F5B93F; }
+  .top .mbig svg { width: 22px; height: 22px; fill: none; stroke: #3A2E26; stroke-width: 2; stroke-linecap: round; }
+  .top .mbig[aria-pressed="true"] { border-color: #B97A12; background: #E39E1F; color: #2A2420; }
+  .top .mcall:hover { border-color: #2E5E8A; color: #2A2420; }
+  .top .mbig:hover { color: #2A2420; filter: brightness(1.04); }
+  /* 알림 줄: 달력 아이콘 대신 날짜를 분홍 칸에, 가운데 정렬 */
+  .util { background: rgba(244, 236, 226, .7);   /* 알림 줄 배경: 30% 투명 */ }
+  .util .ticker svg { display: none; }
+  .util .tk-list a { justify-content: center; }
+  .tk-d { display: inline-block; margin-right: 10px; padding: 0 10px 0 0; border-right: 1.5px solid currentColor; border-radius: 0; background: none; color: inherit; font-weight: 700; line-height: 1.1; }   /* 날짜: 색 없이, 요일 뒤에 세로 줄 */
+}
+@media (max-width: 22.5em) {
+  .top .mcall, .top .mbig { width: 48px; }
+  .top .logo-mark { height: 34px; }
+}
+@media (max-width: 47.5em) { .util .tk-list a { justify-content: safe center; } }   /* 알림이 칸보다 길면 앞부분이 잘리지 않게 왼쪽부터 */
+@media (max-width: 23.75em) {
+  .top { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 4px; padding-left: 6px; padding-right: 8px; }
+  .top .burger { width: 40px; }
+  .top .logo { gap: 5px; }
+  .top .logo-mark { height: 32px; width: auto; }
+  .top .logo-nm .logo-name { height: 21px; }
+  .top .logo .logo-jong { font-size: .6875rem; }
+  .top .mright { gap: 4px; }
+  .top .mcall, .top .mbig { width: 48px; height: 48px; font-size: .6875rem; }
+}
+
+/* ── v1.77 PC 맨 위 바로가기: 처음 화면 | 오시는 길(파랑) | 기도·불사 접수(연지색) | 큰글씨 보기 A+ ── */
+.util-links > a, .util-links > .u-big { position: relative; display: flex; align-items: center; padding: 0 14px; background: none; font-weight: 600; color: #2A2622; white-space: nowrap; }
+.util-links > :last-child { padding-right: 0; }
+.util-links > * + *::before { content: ""; position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px; border-left: 1px solid rgba(37, 21, 11, .2); }
+.util-links > a:hover, .util-links .u-big:hover em { color: #A1444D; text-decoration: underline; text-underline-offset: 4px; }
+.util-links .u-pray { color: #A1444D; }
+.util-links .u-big .aplus { display: inline-grid; place-items: center; min-width: 24px; height: 19px; margin-left: 6px; padding: 0 4px; border: 1.5px solid currentColor; border-radius: 5px; font: 800 .75rem/1 var(--sans); font-style: normal; letter-spacing: 0; }
+.util-links .u-big[aria-pressed="true"] { color: #A1444D; }
+.util-links .u-big[aria-pressed="true"] .aplus { background: #A1444D; border-color: #A1444D; color: #fff; }
+@media (max-width: 67.5em) { .util-links .u-tel, .util-links .u-way { display: none; } }
+.util-links .u-way { color: #1D5E6E; }   /* 오시는 길: 파랑 */
+@media (max-width: 67.5em) { .util-links .u-way { display: flex; } }
+.util-links .u-big .aplus { border-color: #D9762B; color: #D9762B; }   /* A+ 칸: 주황 */
+.util-links .u-big[aria-pressed="true"] .aplus { background: #D9762B; border-color: #D9762B; color: #fff; }
+
+/* ── v1.77 홈 큰 사진 (붙여 준 시안): 알림 카드는 사진 왼쪽에 위아래 가운데(위치는 js/main.js가 계산), 사진 문장은 카드 오른쪽 아래 ── */
+@media (min-width: 79em) {
+  .popup { left: max(3vw, 24px); right: auto; top: var(--pop-top, calc(var(--hdr, 64px) + 40px)); bottom: auto; }
+  .slide { align-items: flex-end; }
+  .cap { margin-left: 0; padding: 40px 32px 64px calc(max(3vw, 24px) + 330px + 56px); max-width: none; }
+  .slide .cap p { white-space: normal; max-width: 34em; }
+  .slide .cap p br { display: inline; }
+}
+
+/* ── v1.77 모바일·작은 화면(큰 사진 옆 일정표가 없는 화면): 알림 카드는 큰 사진 아래 끝에 걸쳐 오른쪽에 (위치는 js/main.js가 계산) ── */
+@media (max-width: 78.9375em) {
+  .popup { left: auto; right: 12px; top: var(--pop-top-s, auto); bottom: auto; transform: none; max-height: calc(100svh - 24px); overflow-y: auto; }
+}
+@media (max-width: 47.5em) {
+  .popup { width: min(340px, calc(100vw - 40px)); }
+}
