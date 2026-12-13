@@ -1178,3 +1178,9 @@ body { word-break: keep-all; overflow-wrap: break-word; }
   .nt-bar button { margin-right: 12px; font-size: 1rem; }
   .nt-bar button + button { padding-left: 13px; }
 }
+
+/* ── v1.79 모바일 머리말: 로고를 화면 가운데가 아니라 "메뉴 단추 ~ 전화상담·큰글씨 단추" 사이 빈 공간의 가운데에
+   (오른쪽 단추 묶음이 왼쪽 메뉴 단추보다 넓어서, 화면 가운데에 두면 오른쪽으로 치우쳐 보였음) ── */
+@media (max-width: 47.5em) {
+  .top { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
