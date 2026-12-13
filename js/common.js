@@ -142,7 +142,7 @@
       <a class="hcall" href="tel:055-000-0000">종무소 전화: 055-000-0000</a>
       <div class="mright">
         <a class="mcall" href="tel:055-000-0000" aria-label="전화상담: 종무소 055-000-0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg><span>전화상담</span></a>
-        <button type="button" class="mbig" aria-pressed="false" title="글씨를 크게 봅니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>큰글씨</span></button>
+        <button type="button" class="mbig" aria-pressed="false" title="글씨를 크게 봅니다"><b class="mbig-ga" aria-hidden="true">가</b><span>큰글씨</span></button>
       </div>
       <form class="hsearch" action="search.html" role="search">
         <input type="search" name="q" placeholder="검색어를 입력하세요" aria-label="사이트 검색어" autocomplete="off">
