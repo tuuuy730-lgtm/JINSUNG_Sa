@@ -23,8 +23,8 @@
 
   // 불사 카드 왼쪽 그림 (선으로 그린 기와지붕 전각 · 앉은 불상)
   const ICONS = {
-    giwa: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 7h14"/><path d="M13 7c-1 5-5 8-10 8.5 2 1 4 1.5 6 1.2h22c2 .3 4-.2 6-1.2-5-.5-9-3.5-10-8.5"/><path d="M15 8.5l-1 6M20 8v7M25 8.5l1 6"/><path d="M7 20h26"/><path d="M9 16.7V34M31 16.7V34"/><path d="M15 34V24h10v10M20 24v10"/><path d="M5 34h30"/></svg>',
-    gwaneum: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="4.5" r="1.6"/><path d="M16 11c0-3 1.8-5 4-5s4 2 4 5-1.8 5-4 5-4-2-4-5z"/><path d="M18 16v1.5M22 16v1.5"/><path d="M18 17.5c-4 .5-6 3-6.5 7l-.5 4M22 17.5c4 .5 6 3 6.5 7l.5 4"/><path d="M15.5 27c2.5 1.5 6.5 1.5 9 0"/><path d="M7 33c1-3.5 6-5 13-5s12 1.5 13 5c-1 2.5-6 3.5-13 3.5S8 35.5 7 33z"/><path d="M12 32.5c4 1.5 12 1.5 16 0"/></svg>',
+    giwa: '<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gw-a" x1="0" x2="1"><stop offset="0" stop-color="#2F343A"/><stop offset=".35" stop-color="#555C64"/><stop offset=".55" stop-color="#6B727B"/><stop offset=".8" stop-color="#4A5058"/><stop offset="1" stop-color="#2C3036"/></linearGradient></defs><path d="M7 41.5Q24 45.5 41 41.5L41 43.6Q24 47.6 7 43.6Z" fill="#23272C" stroke="#15181B" stroke-width=".8" stroke-linejoin="round"/><path d="M9.5 6.5Q24 3.6 38.5 6.5L41 41.5Q24 45.5 7 41.5Z" fill="url(#gw-a)" stroke="#1A1D21" stroke-width=".9" stroke-linejoin="round"/><path d="M9.5 6.5Q24 3.6 38.5 6.5Q24 10 9.5 6.5Z" fill="#9AA1A9" stroke="#1A1D21" stroke-width=".7" stroke-linejoin="round"/><path d="M13 10l-.9 28.5M35 10l.9 28.5" stroke="#262A2F" stroke-width=".5" opacity=".5"/><g fill="#FFFFFF" font-family="Noto Serif KR, Nanum Myeongjo, Batang, serif" font-weight="700" font-size="8.4" text-anchor="middle"><text x="29.2" y="18">家</text><text x="29.2" y="27.4">內</text><text x="29.2" y="36.8">平</text><text x="18.8" y="18">安</text><text x="18.8" y="27.4">吉</text><text x="18.8" y="36.8">祥</text></g></svg>',
+    gwaneum: '<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".4" stop-color="#E9BC58"/><stop offset="1" stop-color="#A8721E"/></linearGradient><linearGradient id="gn-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D19A3C"/><stop offset="1" stop-color="#8A5814"/></linearGradient><radialGradient id="gn-h" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset=".75" stop-color="#E8B654" stop-opacity=".75"/><stop offset="1" stop-color="#C98F2E" stop-opacity=".9"/></radialGradient></defs><g stroke="#7E5112" stroke-width=".75" stroke-linejoin="round" stroke-linecap="round"><path d="M24 2.5c8 0 13 6 13 13.5 0 4.5-2 8.2-5 10.6 3.5 2.4 5.6 6.2 5.6 10.4H10.4c0-4.2 2.1-8 5.6-10.4-3-2.4-5-6.1-5-10.6C11 8.5 16 2.5 24 2.5z" fill="url(#gn-h)" stroke="#B9852E" stroke-width=".6"/><circle cx="24" cy="14" r="7.3" fill="#F6D27A" opacity=".8" stroke="none"/><path d="M24 19.6c-6.2 0-10.2 3.6-11.2 9.8l-1.2 5.4h24.8l-1.2-5.4c-1-6.2-5-9.8-11.2-9.8z" fill="url(#gn-g)"/><path d="M19.8 10.4 20.4 6.6l1.7 1.9L24 4.4l1.9 4.1 1.7-1.9.6 3.8z" fill="url(#gn-d)"/><circle cx="24" cy="7.6" r=".95" fill="#FFF0B8" stroke-width=".45"/><path d="M20.4 12.6c-.9 0-1.2 1.2-1 2.6.2 1.4.5 2.6 1 3.4M27.6 12.6c.9 0 1.2 1.2 1 2.6-.2 1.4-.5 2.6-1 3.4" fill="#E9BC58" stroke-width=".6"/><path d="M24 9.6c-2.3 0-3.8 1.9-3.8 4.6 0 3 1.6 5.4 3.8 5.4s3.8-2.4 3.8-5.4c0-2.7-1.5-4.6-3.8-4.6z" fill="url(#gn-g)"/><path d="M20.3 11.2c1.1-1.2 6.3-1.2 7.4 0" fill="none" stroke="#7E5112" stroke-width=".55"/><circle cx="24" cy="12.1" r=".38" fill="#7E5112" stroke="none"/><path d="M21.3 13.1q1.1-.6 2.1-.1M24.6 13q1-.5 2.1.1" fill="none" stroke-width=".42"/><path d="M21.5 14.5q.95.45 1.9 0M24.6 14.5q.95.45 1.9 0" fill="none" stroke-width=".48"/><path d="M24 14.6l-.35 1.9h.7" fill="none" stroke-width=".38"/><path d="M23.25 17.45q.75.35 1.5 0" fill="none" stroke-width=".45"/><path d="M22.5 19.3h3v1.2h-3z" fill="#D9A64A" stroke-width=".4"/><path d="M19.3 20.6c-1.4 3-1.7 6.6-.9 9.6M28.7 20.6c1.4 3 1.7 6.6.9 9.6" stroke="#A8721E" stroke-width=".7" fill="none"/><path d="M21 20.6q3 3.2 6 0" stroke="#FFF0B8" stroke-width=".85" fill="none"/><circle cx="24" cy="22.9" r=".8" fill="#FFF0B8" stroke-width=".4"/><path d="M15.4 25.5c1.6 1.2 2.4 3.4 2.6 5.6M32.6 25.5c-1.6 1.2-2.4 3.4-2.6 5.6" stroke="#A8721E" stroke-width=".55" fill="none" opacity=".8"/><ellipse cx="24" cy="30.6" rx="4.4" ry="1.9" fill="#F9DD94" stroke-width=".6"/><path d="M10.8 34.6c2.6-2.4 23.8-2.4 26.4 0-.8 2.1-25.6 2.1-26.4 0z" fill="url(#gn-d)"/><path d="M7.2 39.2Q7.2 36 10 35.85 Q12.8 36 12.8 39.2Z" fill="url(#gn-g)" stroke-width=".6"/><path d="M12 39.2Q12 36 14.8 34.6 Q17.6 36 17.6 39.2Z" fill="#F3CD72" stroke-width=".6"/><path d="M16.8 39.2Q16.8 36 19.6 33.85 Q22.4 36 22.4 39.2Z" fill="url(#gn-g)" stroke-width=".6"/><path d="M21.6 39.2Q21.6 36 24.4 33.6 Q27.2 36 27.2 39.2Z" fill="#F3CD72" stroke-width=".6"/><path d="M26.4 39.2Q26.4 36 29.2 33.85 Q32 36 32 39.2Z" fill="url(#gn-g)" stroke-width=".6"/><path d="M31.2 39.2Q31.2 36 34 34.6 Q36.8 36 36.8 39.2Z" fill="#F3CD72" stroke-width=".6"/><path d="M36 39.2Q36 36 38.8 35.85 Q41.6 36 41.6 39.2Z" fill="url(#gn-g)" stroke-width=".6"/><path d="M8 38.3c3.5 2.4 28.5 2.4 32 0-.6 2.2-3 3.4-16 3.4S8.6 40.5 8 38.3z" fill="url(#gn-d)"/><rect x="11.5" y="41.6" width="25" height="3.4" rx="1.2" fill="#8A5814"/></g></svg>',
   };
 
   // 불사 고르는 칸 (라디오 단추를 카드 모양으로: 그림 · 이름 · 단위당 금액 · 고르면 오른쪽 위 체크)
@@ -93,26 +93,22 @@
     }
     btn.disabled = false; btn.innerHTML = btnText;
 
-    done.innerHTML = `
-      <h3>불사 접수가 되었습니다</h3>
-      <p class="no">접수 번호 <b>${no}</b></p>
-      <dl>
-        <dt>불사</dt><dd>${esc(name)} ${n}${u}</dd>
-        <dt>동참금</dt><dd>${won(n * price)}</dd>
-        <dt>동참자</dt><dd>${names.map(esc).join('<br>')}</dd>
-        ${f.wish.value.trim() ? `<dt>발원</dt><dd>${esc(f.wish.value.trim())}</dd>` : ''}
-        <dt>신청인</dt><dd>${esc(f.name.value.trim())} · ${esc(f.tel.value.trim())}</dd>
-        ${f.area.value.trim() ? `<dt>사는 곳</dt><dd>${esc(f.area.value.trim())}</dd>` : ''}
-      </dl>
-      <p>종무소에서 1~2일 안에 확인 전화를 드리고 동참금 보내실 곳을 안내해 드립니다. 궁금한 점은 종무소(055-000-0000)로 연락해 주세요.</p>
-      <button type="button" class="btn" id="bf-again">다른 불사 접수하기</button>`;
-    form.hidden = true;
-    done.hidden = false;
-    done.focus();
-    document.getElementById('bf-again').addEventListener('click', () => {
-      form.reset(); update(); error.textContent = '';
-      done.hidden = true; form.hidden = false;
-      form.querySelector('input[name="kind"]').focus();
+    const wish = f.wish.value.trim(), area = f.area.value.trim();
+    window.JS_APPLY.showDone(form, done, {
+      title: '불사 접수가 완료되었습니다',
+      thanks: '불사에 동참해 주셔서 감사합니다. 정성껏 축원하겠습니다.',
+      no,
+      rows: [
+        ['불사 선택', `${name} ${n}${u}`],
+        ['동참금', won(n * price)],
+        ['동참자', names.join('\n')],
+        ...(wish ? [['발원', wish]] : []),
+        ['신청인', `${f.name.value.trim()} · ${f.tel.value.trim()}`],
+        ...(area ? [['사는 곳', area]] : []),
+      ],
+      after: ['종무소에서 1~2일 안에 확인 전화를 드립니다.', '동참금 보내실 곳은 그때 안내해 드립니다.'],
+      again: '추가로 접수하기',
+      onAgain: () => { form.reset(); update(); error.textContent = ''; form.querySelector('input[name="kind"]').focus(); },
     });
   });
 }

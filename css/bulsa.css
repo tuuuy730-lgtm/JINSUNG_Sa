@@ -26,7 +26,7 @@
 .bs-card { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: start; padding: 24px 26px; background: #fff; border: 1px solid #ECE3D6; border-top: 4px solid var(--c); border-radius: 14px; box-shadow: 0 6px 20px rgba(80, 50, 20, .06); color: inherit; transition: transform .2s, box-shadow .2s; }
 .bs-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(80, 50, 20, .12); text-decoration: none; color: inherit; }
 .bs-ic { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--c-soft); }
-.bs-ic svg { width: 40px; height: 40px; fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bs-ic svg { width: 40px; height: 40px; fill: none; stroke: var(--c-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .bs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .bs-tags .mo, .bs-tags i { padding: 3px 11px; border-radius: 999px; font-family: var(--sans); font-size: .8125rem; font-weight: 700; font-style: normal; }
 .bs-tags .mo { background: var(--c); color: #fff; }
@@ -62,3 +62,8 @@
 .bs-pic figcaption { margin-top: 10px; font-size: .875rem; color: #7A6A5E; }
 
 .eh-desc br.keep { display: inline; }   /* 불사 첫 화면: 휴대폰에서도 두 문장을 줄을 나눠 보여 줌 */
+.bs-ic svg .f { fill: var(--c-ink); fill-opacity: .14; stroke: none; }   /* 아이콘 안 옅은 색 면 (지붕 · 광배 · 연꽃대좌) */
+/* 색을 칠한 그림 아이콘 (기와 한 장 · 금동관음상): 선 없이 그림 그대로 */
+.bs-ic svg.ill { width: 54px; height: 54px; fill: none; stroke: none; }
+@media (max-width: 37.5em) { .bs-ic svg.ill { width: 42px; height: 42px; } }
+#gwaneum .bs-facts { background: #FBF8F4; border-color: #E6D6C4; }   /* 금동관음불 구역은 바탕이 비슷해서, 기와불사 구역 바탕색으로 카드처럼 보이게 */

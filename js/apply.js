@@ -27,7 +27,35 @@
   // 받침이 있으면 "을", 없으면 "를" (예: 이름을, 날짜를)
   const josa = w => { const c = w.charCodeAt(w.length - 1); return w + ((c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28) ? "을" : "를"); };
 
-  window.JS_APPLY = { esc, makeNo, send, FAIL, telOk };
+  // 접수 완료 화면 (세 신청서가 함께 씀)
+  // o = { title, thanks, no, rows: [[이름, 값], …], after: [안내 줄, …], again: 단추 글자, onAgain: 다시 쓰기 }
+  const showDone = (form, done, o) => {
+    const head = form.previousElementSibling;   // 신청서 위 제목 (있으면 완료 화면 동안 숨김)
+    const hasHead = head && head.classList.contains('bf-head');
+    const rows = o.rows.map(([k, v], i) =>
+      `<div><dt>${esc(k)}${i ? '' : '<i class="bd-mark" aria-hidden="true"></i>'}</dt><dd>${esc(v).replace(/\n/g, '<br>')}</dd></div>`).join('');
+    const after = [...o.after, '궁금한 점은 종무소(055-000-0000)로 연락해 주세요.'].map(s => `<li>${esc(s).replace("(055-000-0000)로", "<span class=\"nw\">(055-000-0000)로</span>")}</li>`).join('');
+    done.innerHTML = `
+      <div class="bd-head"><h3><i class="bd-ok" aria-hidden="true"></i>${esc(o.title)}</h3><p>${esc(o.thanks)}</p></div>
+      <div class="bd-card">
+        <div class="bd-no"><span class="bd-pill">접수 완료</span><small>접수 번호</small><b>${esc(o.no)}</b></div>
+        <dl class="bd-list">${rows}</dl>
+        <ul class="bd-next">${after}</ul>
+        <div class="bd-btns"><button type="button" class="bd-again">${esc(o.again)}</button><a class="bd-home" href="../index.html">홈으로 이동</a></div>
+      </div>`;
+    form.hidden = true;
+    if (hasHead) head.hidden = true;
+    done.hidden = false;
+    done.focus();
+    done.scrollIntoView({ block: 'start' });
+    done.querySelector('.bd-again').addEventListener('click', () => {
+      done.hidden = true; form.hidden = false;
+      if (hasHead) head.hidden = false;
+      o.onAgain();
+    });
+  };
+
+  window.JS_APPLY = { esc, makeNo, send, FAIL, telOk, showDone };
 
   // ── 기도 접수 · 템플스테이 신청서: <form data-apply="prayer|stay" data-no="PR|TS"> ──
   // 칸마다 data-label 이 확인 화면과 저장 내용의 이름이 됨. 신청인 이름(name) · 연락처(tel) · 사는 곳(area)은 따로 저장.
@@ -79,20 +107,14 @@
       }
       btn.disabled = false; btn.innerHTML = btnText;
 
-      const rows = Object.entries(detail).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v).replace(/\n/g, '<br>')}</dd>`).join('');
-      done.innerHTML = `
-        <h3>${esc(form.dataset.title || '접수가 되었습니다')}</h3>
-        <p class="no">접수 번호 <b>${no}</b></p>
-        <dl>${rows}<dt>신청인</dt><dd>${esc(row.name)} · ${esc(row.phone)}</dd>${row.area ? `<dt>사는 곳</dt><dd>${esc(row.area)}</dd>` : ''}</dl>
-        <p>${esc(form.dataset.after || '종무소에서 1~2일 안에 확인 전화를 드립니다.')} 궁금한 점은 종무소(055-000-0000)로 연락해 주세요.</p>
-        <button type="button" class="btn bf-again">다른 신청하기</button>`;
-      form.hidden = true;
-      done.hidden = false;
-      done.focus();
-      done.querySelector('.bf-again').addEventListener('click', () => {
-        form.reset(); error.textContent = '';
-        done.hidden = true; form.hidden = false;
-        form.querySelector('input, textarea').focus();
+      showDone(form, done, {
+        title: form.dataset.title || '접수가 완료되었습니다',
+        thanks: form.dataset.thanks || '',
+        no,
+        rows: [...Object.entries(detail), ['신청인', `${row.name} · ${row.phone}`], ...(row.area ? [['사는 곳', row.area]] : [])],
+        after: (form.dataset.after || '종무소에서 1~2일 안에 확인 전화를 드립니다.').split('|'),
+        again: form.dataset.again || '추가로 접수하기',
+        onAgain: () => { form.reset(); error.textContent = ''; form.querySelector('input, textarea').focus(); },
       });
     });
   });

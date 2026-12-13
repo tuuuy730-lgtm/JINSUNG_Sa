@@ -267,7 +267,7 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .totop { background: var(--ink); width: 62px; height: 62px; border-radius: 50%; }   /* 맨 위로 버튼: 예전(52px)의 1.2배, 동그라미 */
 .totop svg { width: 29px; height: 29px; }
 .totop:hover { background: var(--acc); }
-.totop.show { opacity: .8; }   /* 살짝 비쳐 보이게(20% 투명), 마우스를 올리면 또렷하게 */
+.totop.show { opacity: .9; }   /* 살짝 비쳐 보이게(10% 투명), 마우스를 올리면 또렷하게 */
 .totop.show:hover, .totop.show:focus-visible { opacity: 1; }
 
 /* ── 스크롤하면 내용이 아래에서 부드럽게 떠오름 (js/common.js가 .rv를 붙임) ── */
@@ -732,7 +732,7 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .mcal-yebul { padding: 8px 0; }
 
 /* ── v1.65 '진성사' 글씨를 을지로체로 (배달의민족 무료 글꼴, 글씨 그림 크기) ── */
-.logo-nm .logo-name { height: 34px; }
+.logo-nm .logo-name { height: 32px; }
 .f-logo .f-name { height: 31px; vertical-align: -8px; }
 
 /* 동지 알림 카드: 문단 사이 간격을 각각 1.5배로 (표시↓ 8→12, 제목↓ 4→6, 설명↓ 8→12, 일시·장소·접수 줄 사이 2→3, 단추 위 12→18) */
@@ -862,8 +862,8 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .visit-card .visit-txt { padding: clamp(22px, 3vw, 34px); align-self: center; }
 .visit-card .visit-txt h2 { font-size: 1.5rem; margin-bottom: 16px; }
 .visit-card .visit-txt ul { margin-bottom: 18px; }
-.visit-card .visit-txt li { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; border: 0; font-size: .9375rem; color: #3A2E25; }
-.visit-card .visit-txt li svg { flex: none; width: 16px; height: 16px; margin-top: 4px; fill: #A0632E; }
+.visit-card .visit-txt li { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; border: 0; font-size: 1rem; color: #3A2E25; }
+.visit-card .visit-txt li svg { flex: none; width: 17px; height: 17px; margin-top: 4px; fill: #A0632E; }
 .visit-card .visit-links { gap: 0; font-size: .875rem; }
 .visit-card .visit-links a { font-weight: 500; color: #7A6A5C; }
 .visit-card .visit-links a + a::before { content: "|"; margin: 0 12px; color: #CBBFAE; }
@@ -883,7 +883,7 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .f-logo img { height: 46px; }
 .f-logo small { font-size: .75rem; }
 .f-logo em { font-size: .875rem; }
-.f-logo .f-name { height: 25px; vertical-align: -6px; }
+.f-logo .f-name { height: 23px; vertical-align: -5px; }
 .f-info p { margin: 3px 0; font-size: .8125rem; color: rgba(243, 235, 229, .72); }
 .f-info b { font-size: .9375rem; color: #F3EBE5; }
 .f-info i { margin: 0 10px; opacity: .3; }
@@ -898,7 +898,7 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 .f-sns svg { width: 15px; height: 15px; fill: #F3EBE5; }
 .f-copy { font-size: .75rem; color: rgba(243, 235, 229, .55); }
 @media (max-width: 56.25em) { .f-top { flex-direction: column; align-items: flex-start; gap: 14px; } .f-logo { border-right: 0; padding-right: 0; margin-right: 0; } .f-sns { margin-right: 0; } }
-.visit-card .visit-links { font-size: .9375rem; }
+.visit-card .visit-links { font-size: 1rem; }
 .visit-card .visit-links a { color: #3A2E25; font-weight: 600; }
 .visit-card .visit-links a + a::before { color: #A89A88; }
 
@@ -915,7 +915,7 @@ dialog.dlg { border-top: 2px solid var(--acc); }
   .hhome svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .top .logo { grid-column: 2; grid-row: 1; justify-self: center; --logo: 1.6rem; gap: 8px; }
   .top .logo-nm em { font-size: .95rem; }
-  .top .logo-nm .logo-name { height: 27px; }
+  .top .logo-nm .logo-name { height: 25px; }
   .top .logo .logo-jong { font-size: .75rem; }
   .top .hsearch { grid-column: 3; grid-row: 1; justify-self: start; margin: 0; }
   .top .hsearch button { width: 40px; height: 40px; }
@@ -950,7 +950,7 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 @media (max-width: 22.5em) {
   .top { grid-template-columns: 82px minmax(0, 1fr) 82px; padding-left: 8px; padding-right: 8px; column-gap: 4px; }
   .top .logo { --logo: 1.4rem; }
-  .top .logo-nm .logo-name { height: 24px; }
+  .top .logo-nm .logo-name { height: 22px; }
 }
 @media (orientation: landscape) and (max-height: 31.25em) { .mdrawer { max-height: calc(100svh - 20px); } }
 @media (max-width: 67.5em) {

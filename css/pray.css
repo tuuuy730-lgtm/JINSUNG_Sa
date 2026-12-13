@@ -106,3 +106,8 @@
 @media (max-width: 37.5em) { .eh-nav { width: 40px; height: 50px; margin-top: -25px; } .eh-nav.prev { left: 2px; } .eh-nav.next { right: 2px; } }
 @media (max-width: 37.5em) { .eh-pic figcaption { left: 12px; bottom: 12px; padding: 8px 12px; } .eh-pic figcaption small { font-size: .75rem; } .eh-pic figcaption b { font-size: 1rem; } .eh-pic figcaption span { font-size: .8125rem; } .eh-dots { right: 12px; bottom: 12px; } }   /* 휴대폰: 사진 위 카드를 작게 해서 < 단추와 겹치지 않게 */
 .eh-pic figcaption { background: rgba(255, 252, 245, .75); }   /* 사진 위 카드를 20% 더 비치게 (.95 → .75) */
+/* 온라인 접수 카드의 "온라인 기도 접수 →": 둥근 파스텔 바탕 단추로 눈에 띄게 */
+.ap-kit li.ap-go { padding-left: 0; margin-top: 8px; }
+.ap-kit li.ap-go::before { display: none; }
+.ap-go a { display: inline-block; padding: 4px 16px; border: 1px solid #EBD29A; border-radius: 8px; background: #FBF0D6; color: #7A4E10; font-weight: 700; line-height: 1.9; text-decoration: none; transition: background .2s, border-color .2s; }
+.ap-go a:hover, .ap-go a:focus-visible { background: #F6E1AE; border-color: #D9B35C; }
