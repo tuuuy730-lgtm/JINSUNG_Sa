@@ -137,3 +137,16 @@
     }).join('');
   }
 }
+
+// ── 메뉴가 세 줄 단추(☰)로 바뀌는 화면(모바일·태블릿): 분홍 '기도 및 불사 접수' 아이콘은
+//    기도 신청서 · 불사 신청서를 나란히 고르는 쪽(apply.html)으로 바로 감. PC는 원래대로 기도 안내로 감.
+{
+  const q3 = document.querySelector('a.q3');
+  if (q3) {
+    const pcHref = q3.getAttribute('href');
+    const mq = matchMedia('(max-width: 67.5em)');
+    const set = () => q3.setAttribute('href', mq.matches ? 'apply.html' : pcHref);
+    set();
+    mq.addEventListener('change', set);
+  }
+}

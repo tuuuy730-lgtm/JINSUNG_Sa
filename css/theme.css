@@ -1165,3 +1165,16 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 @media (max-width: 47.5em) {
   .popup { width: min(340px, calc(100vw - 40px)); }
 }
+
+/* ── v1.78 모바일: 사찰 소식 · 법회·행사 큰 제목을 한 줄로 (화면 폭에 맞춰 글씨 크기 줄임) ── */
+@media (max-width: 47.5em) {
+  .eh-txt h1.h1-one { white-space: nowrap; font-size: min(2.125rem, 6.9vw); letter-spacing: -.01em; }
+  .ev-hero:not(.nw-hero) .eh-txt h1.h1-one { font-size: min(2.125rem, 6.1vw); }
+}
+
+/* ── v1.78 홈 소식 탭: 작은 휴대폰에서 "공지사항"이 "공지사/항"처럼 갈라지지 않게 ── */
+.nt-bar button { white-space: nowrap; }
+@media (max-width: 22.5em) {
+  .nt-bar button { margin-right: 12px; font-size: 1rem; }
+  .nt-bar button + button { padding-left: 13px; }
+}

@@ -67,3 +67,8 @@
 .bs-ic svg.ill { width: 54px; height: 54px; fill: none; stroke: none; }
 @media (max-width: 37.5em) { .bs-ic svg.ill { width: 42px; height: 42px; } }
 #gwaneum .bs-facts { background: #FBF8F4; border-color: #E6D6C4; }   /* 금동관음불 구역은 바탕이 비슷해서, 기와불사 구역 바탕색으로 카드처럼 보이게 */
+
+/* v1.78 모바일: "관세음보살을 함께 모십니다" 제목이 한 줄에 들어가도록 글씨를 화면 폭에 맞춤 */
+@media (max-width: 47.5em) {
+  .bs-in .tr-txt h3 { font-size: min(1.5rem, 6.3vw); }
+}

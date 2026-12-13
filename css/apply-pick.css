@@ -1,0 +1,38 @@
+/* 현재 위치 줄 (css/policy.css와 같음) */
+.tour-nav { background: #fff; border-bottom: 1px solid #E8DCCB; }
+.tour-nav > .wrap { padding-left: 20px; padding-right: 20px; }
+.tn-crumb { margin: 0; padding: 7px 0; font-size: .875rem; color: #7A6A5E; }
+.tn-crumb a { color: #7A6A5E; }
+.tn-crumb a:hover { color: var(--acc); }
+.tn-crumb i { font-style: normal; margin: 0 9px; color: #B3A594; }
+.tn-crumb b { color: #2A2420; font-weight: 600; }
+
+/* 기도·불사 접수 고르기 (pages/apply.html): 기도 신청서 · 불사 신청서 카드 두 개를 나란히 */
+.ap-pick { padding: 44px 0 72px; background: #FBF7F1; text-align: center; }
+.ap-tag { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: .875rem; letter-spacing: .12em; }
+.ap-tag b { color: #1D5E6E; font-weight: 700; }
+.ap-tag i { width: 1px; height: 12px; background: #D8CCBA; }
+.ap-tag span { color: #C98A1E; font-weight: 700; letter-spacing: 0; }
+.ap-pick h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.3; color: #2A2420; word-break: keep-all; }
+.ap-lead { margin: 0 0 28px; color: #6E625A; }
+.ap-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; margin: 0 auto; }
+.ap-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 12px 20px; border: 1px solid var(--line-c); border-top: 4px solid var(--ink-c); border-radius: 14px; background: #fff; color: #2A2420; text-decoration: none; box-shadow: 0 6px 18px rgba(42, 36, 32, .06); transition: transform .2s, box-shadow .2s; }
+.ap-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(42, 36, 32, .12); }
+.ap-card:focus-visible { outline: 3px solid #2E5E8A; outline-offset: 3px; }
+.ap-pray { --ink-c: #C9506A; --soft-c: #FBE7EC; --line-c: #F0CFD7; }
+.ap-bulsa { --ink-c: #2E6A86; --soft-c: #E6F0F4; --line-c: #CBDDE5; }
+.ap-ic { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--soft-c); }
+.ap-ic svg { width: 50px; height: 50px; }
+.ap-card strong { margin-top: 4px; font-size: 1.25rem; font-weight: 700; }
+.ap-d { font-size: .9375rem; line-height: 1.5; color: #6E625A; word-break: keep-all; }
+.ap-go { margin-top: 6px; padding: 9px 16px; border-radius: 999px; background: var(--ink-c); color: #fff; font-size: .9375rem; font-weight: 700; }
+.ap-call { margin: 26px 0 0; color: #6E625A; }
+.ap-call a { color: #2E5E8A; font-weight: 700; }
+@media (max-width: 22.5em) {
+  .ap-cards { gap: 10px; }
+  .ap-card { padding: 20px 8px 16px; }
+  .ap-card strong { font-size: 1.125rem; }
+  .ap-go { padding: 8px 12px; }
+}
+.ap-pick .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+.ap-call a { white-space: nowrap; }

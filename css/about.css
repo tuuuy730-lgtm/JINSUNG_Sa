@@ -327,3 +327,6 @@
 /* 주지스님 인사말만: 얇은 줄 대신 연꽃 띠 (제목 위에 있던 것을 제목 밑으로) */
 #greet .greet-head h2::before { content: none !important; }
 #greet .greet-head h2::after { content: "" !important; display: block; width: 100%; min-width: 160px; height: auto; aspect-ratio: 1033 / 69; margin: 14px auto 0; background: url(../images/title-line-acc.png) center / contain no-repeat; }
+
+/* v1.78 모바일: 창건설화 마지막 문장("스님이 마시던 샘은…")은 줄을 바꾸지 않고 앞 문장에 이어서 */
+@media (max-width: 47.5em) { #story .pc-br { display: none; } }

@@ -36,7 +36,7 @@
       `<div><dt>${esc(k)}${i ? '' : '<i class="bd-mark" aria-hidden="true"></i>'}</dt><dd>${esc(v).replace(/\n/g, '<br>')}</dd></div>`).join('');
     const after = [...o.after, '궁금한 점은 종무소(055-000-0000)로 연락해 주세요.'].map(s => `<li>${esc(s).replace("(055-000-0000)로", "<span class=\"nw\">(055-000-0000)로</span>")}</li>`).join('');
     done.innerHTML = `
-      <div class="bd-head"><h3><i class="bd-ok" aria-hidden="true"></i>${esc(o.title)}</h3><p>${esc(o.thanks)}</p></div>
+      <div class="bd-head"><h3><i class="bd-ok" aria-hidden="true"></i>${esc(o.title)}</h3><p>${esc(o.thanks).split(/(?<=\.)\s+/).map(s => `<span class="bd-s">${s}</span>`).join(" ")}</p></div>
       <div class="bd-card">
         <div class="bd-no"><span class="bd-pill">접수 완료</span><small>접수 번호</small><b>${esc(o.no)}</b></div>
         <dl class="bd-list">${rows}</dl>
@@ -57,6 +57,90 @@
 
   window.JS_APPLY = { esc, makeNo, send, FAIL, telOk, showDone };
 
+  // ── 날짜 고르기 달력: 칸을 누르면 아래에 달력이 열리고, 날짜를 누르면 "2026-12-19 (토)"로 들어감 ──
+  //    글자로 직접 적는 방법은 없음(칸은 읽기 전용). 오늘보다 앞 날짜는 누를 수 없음.
+  function makeCalendar(input) {
+    const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+    const pad = n => String(n).padStart(2, '0');
+    const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    input.type = 'text';
+    input.readOnly = true;
+    input.inputMode = 'none';
+    input.autocomplete = 'off';
+    input.placeholder = '날짜를 골라 주세요';
+    input.classList.add('dp-in');
+    input.setAttribute('aria-haspopup', 'dialog');
+    input.setAttribute('aria-expanded', 'false');
+
+    const box = input.closest('.bf-field') || input.parentElement;
+    box.classList.add('dp-wrap');
+    const cal = document.createElement('div');
+    cal.className = 'dp-cal';
+    cal.setAttribute('role', 'dialog');
+    cal.setAttribute('aria-label', '날짜 고르기');
+    cal.hidden = true;
+    box.appendChild(cal);
+
+    let view = new Date();   // 지금 보고 있는 달
+    const draw = () => {
+      const y = view.getFullYear(), m = view.getMonth();
+      const min = input.min, picked = input.value.slice(0, 10), today = ymd(new Date());
+      const first = new Date(y, m, 1).getDay(), last = new Date(y, m + 1, 0).getDate();
+      const noPrev = ymd(new Date(y, m, 0)) < min;   // 지난달은 모두 지난 날짜
+      let cells = '';
+      for (let i = 0; i < first; i++) cells += '<span></span>';
+      for (let d = 1; d <= last; d++) {
+        const v = `${y}-${pad(m + 1)}-${pad(d)}`, wd = (first + d - 1) % 7;
+        const cls = [v === picked && 'on', v === today && 'today', wd === 0 && 'sun', wd === 6 && 'sat'].filter(Boolean).join(' ');
+        cells += `<button type="button" data-v="${v}"${cls ? ` class="${cls}"` : ''}${v < min ? ' disabled' : ''} aria-label="${m + 1}월 ${d}일 ${DAYS[wd]}요일"${v === picked ? ' aria-pressed="true"' : ''}>${d}</button>`;
+      }
+      cal.innerHTML = `<div class="dp-top"><button type="button" class="dp-nav" data-go="-1" aria-label="이전 달"${noPrev ? ' disabled' : ''}>‹</button><strong>${y}년 ${m + 1}월</strong><button type="button" class="dp-nav" data-go="1" aria-label="다음 달">›</button></div>`
+        + `<div class="dp-wk">${DAYS.map(d => `<span>${d}</span>`).join('')}</div><div class="dp-days">${cells}</div>`;
+    };
+    const open = byKey => {
+      const p = input.value.slice(0, 10);
+      view = p ? new Date(p + 'T00:00') : new Date();
+      view.setDate(1);
+      draw();
+      cal.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      if (byKey) (cal.querySelector('.dp-days .on') || cal.querySelector('.dp-days .today:not([disabled])') || cal.querySelector('.dp-days button:not([disabled])'))?.focus();
+    };
+    const close = back => {
+      if (cal.hidden) return;
+      cal.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      if (back) input.focus();
+    };
+    input.addEventListener('click', e => { e.preventDefault(); cal.hidden ? open() : close(); });
+    input.addEventListener('keydown', e => { if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); open(true); } });
+    // 라벨을 눌러도 달력이 열리지 않고 칸에만 커서가 가도록, 달력 안 누름은 라벨로 안 넘김
+    cal.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      const b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      if (b.dataset.go) { view.setMonth(view.getMonth() + Number(b.dataset.go)); draw(); cal.querySelector(`[data-go="${b.dataset.go}"]`)?.focus(); return; }
+      const d = new Date(b.dataset.v + 'T00:00');
+      input.value = `${b.dataset.v} (${DAYS[d.getDay()]})`;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      close(true);
+    });
+    cal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+      const b = e.target.closest('.dp-days button');
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (!b || !step) return;
+      e.preventDefault();
+      const d = new Date(b.dataset.v + 'T00:00'); d.setDate(d.getDate() + step);
+      const v = ymd(d);
+      if (v < input.min) return;
+      if (d.getMonth() !== view.getMonth()) { view = new Date(d.getFullYear(), d.getMonth(), 1); draw(); }
+      cal.querySelector(`[data-v="${v}"]`)?.focus();
+    });
+    document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) close(); });
+    cal.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget) && e.relatedTarget) close(); });
+  }
+
   // ── 기도 접수 · 템플스테이 신청서: <form data-apply="prayer|stay" data-no="PR|TS"> ──
   // 칸마다 data-label 이 확인 화면과 저장 내용의 이름이 됨. 신청인 이름(name) · 연락처(tel) · 사는 곳(area)은 따로 저장.
   document.querySelectorAll('form[data-apply]').forEach(form => {
@@ -68,6 +152,7 @@
     if (dateInput) {   // 오늘보다 앞 날짜는 고를 수 없게
       const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
       dateInput.min = t.toISOString().slice(0, 10);
+      makeCalendar(dateInput);   // 휴대폰 기본 달력(날짜 직접 적는 연필 칸 있음) 대신 사이트 달력
     }
 
     form.addEventListener('submit', async e => {
@@ -78,7 +163,7 @@
         if (!el.value.trim()) { msg = `${josa(el.dataset.label || "필수 칸")} 적어 주세요.`; el.focus(); break; }
       }
       if (!msg && !telOk(f.tel.value)) { msg = '연락처를 바르게 적어 주세요. 예) 010-1234-5678'; f.tel.focus(); }
-      if (!msg && dateInput && dateInput.value && dateInput.value < dateInput.min) { msg = '오늘 이후 날짜를 골라 주세요.'; dateInput.focus(); }
+      if (!msg && dateInput && dateInput.value && dateInput.value.slice(0, 10) < dateInput.min) { msg = '오늘 이후 날짜를 골라 주세요.'; dateInput.focus(); }
       error.textContent = msg;
       if (msg) return;
 
