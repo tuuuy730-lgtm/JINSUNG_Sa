@@ -784,12 +784,6 @@ dialog.dlg { border-top: 2px solid var(--acc); }
 /* 큰 사진 작은 문장: PC는 두 줄로 나눠 보여 주고, 휴대폰은 화면 폭에 맞게 자연스럽게 줄바꿈 */
 @media (max-width: 56.25em) { .cap p br { display: none; } }
 
-/* 긴 한 문장(동지·가상 사찰): 넓은 PC 화면에서는 한 줄로, 팝업과 겹치지 않게 살짝 작게 */
-@media (min-width: 90em) {
-  .cap:has(p.one) { max-width: none; }
-  .slide .cap p.one { white-space: nowrap; font-size: 1.03rem; letter-spacing: -.02em; }
-}
-
 /* 큰 사진 버튼: 투명 바탕 + 금색 테두리·금색 글씨 (삼각형 없이) */
 .slide .cap em { background: transparent; border: 1px solid #D9A94E; color: #E9BE6A; border-radius: 0; padding: 9px 26px; font-weight: 400; letter-spacing: .04em; box-shadow: none; text-shadow: none; }
 .slide .cap em::before { display: none; }
@@ -1051,3 +1045,17 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 /* 템플스테이 아이콘: 가로로 넓은 그림이라 같은 높이면 커 보임 → 조금 줄여 다른 아이콘과 크기를 맞춤 (자리 높이는 그대로) */
 .quick .q5 img { height: 48px; margin: 5px 0; }
 @media (max-width: 47.5em) { .quick .q5 img { height: 38px; margin: 4px 0; } }
+/* 본문 바로가기: 평소엔 화면 밖, 키보드로 고르면 왼쪽 위에 나타남 */
+.skip { position: absolute; z-index: 1000; left: 12px; top: -80px; padding: 10px 18px; border-radius: 8px; background: #2F4A3A; color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); transition: top .15s; }
+.skip:focus { top: 12px; color: #fff; outline: 3px solid #E6C27E; outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.f-links a b { font-weight: 700; }   /* 개인정보처리방침은 법에 따라 눈에 잘 띄게 굵게 */
+.f-sns[hidden] { display: none !important; }   /* SNS 바로가기: 계정이 생길 때까지 숨김 */
+/* 큰 사진 글씨: 아래 바로가기 첫 칸(오시는 길 / 버스)의 왼쪽 테두리와 같은 위치에서 시작 (바로가기 줄의 왼쪽 여백과 같은 값) */
+@media (min-width: 47.5625em) { .cap { margin-left: 0; padding-left: max(5vw, 16px); } }
+/* 넓은 화면(PC): 큰 사진 제목 밑 작은 문장은 줄을 나누지 않고 한 줄로 */
+@media (min-width: 75em) {
+  .cap { max-width: calc(100% - max(5vw, 16px) - 24px); }
+  .slide .cap p { white-space: nowrap; }
+  .slide .cap p br { display: none; }
+}

@@ -44,6 +44,21 @@
   ];
   const here = decodeURIComponent(location.pathname.split('/').pop() || 'home.html');
 
+  // ── 본문 바로가기: 평소엔 숨어 있다가 키보드 Tab을 누르면 맨 위에 나타남 (메뉴를 건너뛰고 본문 첫 부분으로) ──
+  {
+    const head = document.querySelector('header.top');
+    let main = document.querySelector('main') || document.querySelector('header.top ~ section, header.top ~ .tour-nav ~ section');
+    if (head && main) {
+      if (!main.id) main.id = 'content';
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+      const skip = document.createElement('a');
+      skip.className = 'skip';
+      skip.href = '#' + main.id;
+      skip.textContent = '본문 바로가기';
+      document.body.prepend(skip);
+    }
+  }
+
   // ── 맨 위 알림 띠 (헤더 위, 스크롤하면 함께 올라감) ──
   const top = document.querySelector('header.top');
   if (top) {
@@ -309,8 +324,8 @@
           </div>
         </div>
         <div class="f-bot">
-          <nav class="f-links" aria-label="하단 바로가기"><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="about.html#way">오시는 길</a><a href="bulsa.html">불사 안내</a></nav>
-          <span class="f-sns">
+          <nav class="f-links" aria-label="하단 바로가기"><a href="privacy.html"><b>개인정보처리방침</b></a><a href="terms.html">이용약관</a><a href="about.html#way">오시는 길</a><a href="bulsa.html">불사 안내</a></nav>
+          <span class="f-sns" hidden><!-- SNS 계정이 생기면 hidden 을 지우고 각 href="#" 에 주소를 넣으면 다시 보임 -->
             <a href="#" aria-label="유튜브"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
             <a href="#" aria-label="카카오톡 채널"><svg viewBox="0 0 24 24"><path d="M12 4C6.5 4 2 7.5 2 11.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6 4.1-2.7c.7.1 1.4.2 2.2.2 5.5 0 10-3.5 10-7.8S17.5 4 12 4z"/></svg></a>
             <a href="#" aria-label="인스타그램"><svg viewBox="0 0 24 24"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 2A2.5 2.5 0 0 0 5 7.5v9A2.5 2.5 0 0 0 7.5 19h9a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 16.5 5zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.6-3.4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>

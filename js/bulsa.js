@@ -1,6 +1,6 @@
 // 진성사 불사 접수 (pages/bulsa.html)
 // 불사 종류를 고르고 수량·동참자·연락처를 적으면 합계를 계산하고, 접수 내용을 확인 화면으로 보여 준다.
-// 시안이라 접수 내용을 실제로 보내지는 않는다. (보내려면 아래 submit 부분에서 서버나 이메일로 전송하도록 바꾸면 됨)
+// 접수 내용은 js/apply.js 로 Supabase 의 jinseong_requests 표에 저장된다. (표 만들기: sql/01_create_requests.sql)
 {
   // 불사 목록: 새 불사를 더하려면 여기에 한 줄 더하면 접수 칸에도 자동으로 나타남
   // [값, 이름, 단위, 단위당 동참금, 발원 칸 이름]
@@ -58,7 +58,7 @@
     if (r) { r.checked = true; update(); }
   }));
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const f = form.elements;
     const tel = f.tel.value.replace(/[^0-9]/g, '');
@@ -73,6 +73,26 @@
     const d = new Date();
     const no = `BS-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
     const names = f.names.value.trim().split(/\n+/).map(s => s.trim()).filter(Boolean);
+
+    // Supabase 에 저장 (js/apply.js). 실패하면 안내 문구를 보여 주고 신청서는 그대로 둠
+    const btn = form.querySelector('.bf-submit');
+    const btnText = btn.innerHTML;
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    try {
+      if (!(f.website && f.website.value)) {   // 사람 눈에 안 보이는 칸이 채워져 있으면 로봇이므로 보낸 척만 함
+        await window.JS_APPLY.send({
+          kind: 'bulsa', req_no: no, name: f.name.value.trim(), phone: f.tel.value.trim(), area: f.area.value.trim() || null,
+          detail: { '불사': `${name} ${n}${u}`, '동참금': won(n * price), '동참자': names.join('\n'), ...(f.wish.value.trim() ? { '발원': f.wish.value.trim() } : {}) },
+        });
+      }
+    } catch (err) {
+      console.warn('[진성사]', err);
+      error.textContent = window.JS_APPLY ? window.JS_APPLY.FAIL : '신청서를 보내지 못했습니다.';
+      btn.disabled = false; btn.innerHTML = btnText;
+      return;
+    }
+    btn.disabled = false; btn.innerHTML = btnText;
+
     done.innerHTML = `
       <h3>불사 접수가 되었습니다</h3>
       <p class="no">접수 번호 <b>${no}</b></p>
