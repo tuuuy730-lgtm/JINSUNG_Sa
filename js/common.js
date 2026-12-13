@@ -26,7 +26,7 @@
   const PANEL = {
     'about.html':  ['본래의 나를 찾는 절', '각운 스님의 물음에서 시작된<br>천 년의 이야기를 소개합니다', '사찰_가을_단풍.jpg'],
     'tour.html':   ['산길 따라 만나는 전각', '각운샘에서 산신각까지<br>오르는 순서대로 둘러봅니다', '일주문_가을.jpg'],
-    'events.html': ['함께 올리는 법회', '정기 법회와 연중 행사,<br>하루 세 번의 예불 시간', 'lanterns.jpg'],
+    'events.html': ['함께 올리는 법회', '정기 법회와 연중 행사,<br>하루 세 번의 예불 시간', '법당_공양물_법회.jpg'],
     'news.html':   ['진성사의 오늘', '공지와 행사, 절 안팎의 소식을<br>여러분과 함께 나눕니다', 'valley.jpg'],
     'stay.html':   ['하룻밤, 산사에 머물다', '템플스테이와 숲길 명상으로<br>나에게 묻는 시간', 'dasil.jpg'],
     'vr.html':     ['화면으로 오르는 진성사', '산에 오르기 어려운 분을 위한<br>3D 가상 사찰', 'iljumun.jpg'],
@@ -190,7 +190,7 @@
       let i = list.findIndex(x => x.src === src);
       if (i < 0) {
         const fc = im.closest('figure')?.querySelector('figcaption');
-        list.push({ src, cap: (fc ? fc.textContent : im.alt).trim() });
+        list.push({ src, cap: (fc ? (fc.children.length ? [...fc.children].map(c => c.textContent.trim()).join(' ') : fc.textContent) : im.alt).trim() });   // 캡션 안 줄(small·b·span)은 띄어 붙임
         i = list.length - 1;
       }
       im.classList.add('zoomable');
@@ -422,4 +422,31 @@ document.querySelectorAll('.tn-tabs[data-spy]').forEach(bar => {
     if (a) set(a);
   }), { rootMargin: '-45% 0px -50% 0px' });
   tabs.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+});
+
+/* ── 첫 화면 사진 여러 장(.eh-slides, 기도·참여): 6초마다 저절로 넘김, < > 단추·손가락 밀기로 넘김, 마우스를 올리면 잠시 멈춤 ── */
+document.querySelectorAll('.eh-slides').forEach(box => {
+  const slides = [...box.querySelectorAll('.eh-slide')];
+  const dots = [...box.querySelectorAll('.eh-dots i')];
+  if (slides.length < 2) return;
+  let cur = 0, timer = null;
+  const show = n => {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => { s.classList.toggle('on', i === cur); s.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); });
+    dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = () => { clearInterval(timer); if (!still) timer = setInterval(() => show(cur + 1), 6000); };
+  box.querySelector('.eh-nav.prev')?.addEventListener('click', () => { show(cur - 1); play(); });
+  box.querySelector('.eh-nav.next')?.addEventListener('click', () => { show(cur + 1); play(); });
+  box.addEventListener('mouseenter', () => clearInterval(timer));
+  box.addEventListener('mouseleave', play);
+  let x0 = null;
+  box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); play(); }
+  });
+  show(0); play();
 });

@@ -76,3 +76,33 @@
 #lantern .ln-m { display: none; }
 @media (max-width: 62em) { #lantern .lanterns { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 37.5em) { #lantern .lanterns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 6px; } #lantern .ln-m { display: block; } #lantern .lantern p, #lantern .lantern small { font-size: .875rem; word-break: keep-all; } }
+#lantern .lantern svg { width: 64px; height: 73px; }   /* 연꽃 연등을 조금 크게 */
+
+/* 첫 화면 사진 두 장 넘기기: 겹쳐 두고 스르르 바뀜(살짝 커졌다 제자리) · 양옆 < > 단추 · 아래 점 */
+.eh-slides { display: grid; }
+.eh-slide { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; }
+.eh-slide.on { opacity: 1; visibility: visible; transition: opacity .9s ease, visibility 0s; }
+.eh-slide img { transform: scale(1.06); transition: transform 6s ease-out; }
+.eh-slide.on img { transform: scale(1); }
+.eh-slide figcaption { opacity: 0; transform: translateY(8px); transition: opacity .5s .4s, transform .5s .4s; }
+.eh-slide.on figcaption { opacity: 1; transform: none; }
+.eh-nav { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 42px; height: 42px; margin-top: -21px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 252, 245, .85); box-shadow: 0 4px 12px rgba(0, 0, 0, .2); cursor: pointer; transition: background .2s, transform .2s; }
+.eh-nav:hover { background: #fff; transform: scale(1.08); }
+.eh-nav:focus-visible { outline: 2px solid #C8863A; outline-offset: 2px; }
+.eh-nav svg { width: 20px; height: 20px; fill: none; stroke: #4A3A2E; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.eh-nav.prev { left: 14px; }
+.eh-nav.next { right: 14px; }
+.eh-dots { position: absolute; right: 18px; bottom: 18px; z-index: 2; display: flex; gap: 6px; }
+.eh-dots i { width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .6); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: width .3s, background .3s; }
+.eh-dots i.on { width: 22px; background: #fff; }
+@media (max-width: 37.5em) { .eh-nav { width: 36px; height: 36px; margin-top: -18px; } .eh-nav.prev { left: 10px; } .eh-nav.next { right: 10px; } }
+@media (prefers-reduced-motion: reduce) { .eh-slide, .eh-slide img, .eh-slide figcaption { transition: none; } }
+/* < > 단추: 동그란 바탕·테두리 없이 하얀 기호만 (사진 위에서 잘 보이게 그림자만 살짝) */
+.eh-nav { width: 44px; height: 56px; margin-top: -28px; background: none; box-shadow: none; border-radius: 0; }
+.eh-nav:hover { background: none; transform: scale(1.15); }
+.eh-nav svg { width: 40px; height: 40px; stroke: #fff; stroke-width: 2.2; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .55)); }
+.eh-nav.prev { left: 6px; }
+.eh-nav.next { right: 6px; }
+@media (max-width: 37.5em) { .eh-nav { width: 40px; height: 50px; margin-top: -25px; } .eh-nav.prev { left: 2px; } .eh-nav.next { right: 2px; } }
+@media (max-width: 37.5em) { .eh-pic figcaption { left: 12px; bottom: 12px; padding: 8px 12px; } .eh-pic figcaption small { font-size: .75rem; } .eh-pic figcaption b { font-size: 1rem; } .eh-pic figcaption span { font-size: .8125rem; } .eh-dots { right: 12px; bottom: 12px; } }   /* 휴대폰: 사진 위 카드를 작게 해서 < 단추와 겹치지 않게 */
+.eh-pic figcaption { background: rgba(255, 252, 245, .75); }   /* 사진 위 카드를 20% 더 비치게 (.95 → .75) */
