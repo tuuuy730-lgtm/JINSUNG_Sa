@@ -189,13 +189,19 @@
     const nav = top.querySelector('#nav');
     // ☰ 단추: 휴대폰·태블릿에서 전체 메뉴(큰 메뉴 굵게 · 그 아래 세부 메뉴)를 세로로 펼침
     const drawer = top.querySelector('#mdrawer');
+    // 메뉴가 열리면 아래 화면을 살짝 어둡게 덮음 (누르면 메뉴 닫힘)
+    const dim = document.createElement('div');
+    dim.className = 'mdim';
+    document.body.appendChild(dim);
     const setOpen = open => {
       drawer.classList.toggle('open', open);
+      dim.classList.toggle('on', open);
       top.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', open);
       burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
     };
     burger.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+    dim.addEventListener('click', () => setOpen(false));
     drawer.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
     // 큰 메뉴(대표 메뉴)만 보이고, 누르면 그 메뉴의 작은 메뉴가 아래로 펼쳐짐 (한 번에 하나만)
     const mdMains = [...drawer.querySelectorAll('button.md-main')];   // 나의 동참 내역(a.md-link)은 펼침 없이 바로 이동
