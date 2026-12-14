@@ -1320,3 +1320,8 @@ body { word-break: keep-all; overflow-wrap: break-word; }
   .top.menu-open { z-index: 60; }
   .top.menu-open + .util { visibility: hidden; }
 }
+/* ☰ 메뉴 맨 아래: 나의 동참 내역 바로가기 */
+.md-my { display: none; }
+@media (max-width: 67.5em) {
+  .md-my { display: flex; justify-content: space-between; align-items: center; margin: 10px 22px 0; padding: 13px 16px; border: 1px solid #C9A24D; border-radius: 4px; background: #FBF6EA; font-size: 1.0625rem; font-weight: 700; color: #2A2420; }
+}

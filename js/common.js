@@ -74,6 +74,7 @@
           <a class="u-home" href="../index.html">처음 화면</a>
           <a class="u-way" href="about.html#way">오시는 길</a>
           <a class="u-pray" href="pray.html#apply">기도 접수</a>
+          <a class="u-my" href="my.html">동참 내역</a>
           <button type="button" class="u-big" aria-pressed="false" title="글씨를 크게 봅니다"><em>큰글씨</em><i class="aplus" aria-hidden="true">A+</i></button>
         </nav>
       </div>`;
@@ -167,6 +168,7 @@
             ${subs.map(([id, label]) => `<a class="md-sub" href="${href}#${id}">${label}</a>`).join('')}
           </div>
         </div>`).join('')}
+        <a class="md-my" href="my.html">나의 동참 내역 <span aria-hidden="true">›</span></a>
       </div>`;
 
     const qNow = new URLSearchParams(location.search).get('q');
@@ -356,7 +358,7 @@
           </div>
         </div>
         <div class="f-bot">
-          <nav class="f-links" aria-label="하단 바로가기"><a href="privacy.html"><b>개인정보처리방침</b></a><a href="terms.html">이용약관</a><a href="about.html#way">오시는 길</a><a href="bulsa.html">불사 안내</a></nav>
+          <nav class="f-links" aria-label="하단 바로가기"><a href="privacy.html"><b>개인정보처리방침</b></a><a href="terms.html">이용약관</a><a href="about.html#way">오시는 길</a><a href="bulsa.html">불사 안내</a><a href="my.html">나의 동참 내역</a></nav>
           <span class="f-sns" hidden><!-- SNS 계정이 생기면 hidden 을 지우고 각 href="#" 에 주소를 넣으면 다시 보임 -->
             <a href="#" aria-label="유튜브"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
             <a href="#" aria-label="카카오톡 채널"><svg viewBox="0 0 24 24"><path d="M12 4C6.5 4 2 7.5 2 11.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6 4.1-2.7c.7.1 1.4.2 2.2.2 5.5 0 10-3.5 10-7.8S17.5 4 12 4z"/></svg></a>

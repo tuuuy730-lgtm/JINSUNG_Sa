@@ -46,3 +46,5 @@
 .ap-call { display: flex; justify-content: center; align-items: center; gap: 12px; white-space: nowrap; }
 .ap-call i { width: 1px; height: 14px; background: #CDBFAE; }
 @media (max-width: 22.5em) { .ap-call { gap: 9px; font-size: .9375rem; } }
+.ap-my { margin: 14px 0 0; }
+.ap-my a { font-size: .9375rem; font-weight: 600; color: #1E6B66; text-decoration: underline; text-underline-offset: 3px; }

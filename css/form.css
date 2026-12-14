@@ -273,3 +273,6 @@
 .bf-field select:focus { outline: none; border-color: var(--or, #CC5A3A); box-shadow: 0 0 0 3px rgba(204, 90, 58, .12); }
 #apply .bf-field select { height: 34px; border-radius: 5px; }
 .bf-agree { margin-top: 16px; }
+/* 접수 완료 화면: 나의 동참 내역 안내 */
+.bd-my { margin: 14px 0 0; text-align: center; font-size: .9375rem; color: #5A4C42; word-break: keep-all; }
+.bd-my a { font-weight: 700; color: #1E6B66; text-decoration: underline; text-underline-offset: 3px; }

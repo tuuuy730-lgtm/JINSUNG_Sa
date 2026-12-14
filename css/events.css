@@ -259,3 +259,15 @@
 #yearly .year .pick { opacity: .9; }
 @media (min-width: 47.5625em) { #yearly .year .mo { margin-right: 10px; } }
 @media (max-width: 47.5em) { #yearly .year .pick { margin-top: 8px; } }
+
+/* ── v1.83 글자 크기 다듬기 (읽기 편하게 1~2px 크게) ── */
+/* 정기 법회 표: 본문 16→17, 법회 이름 17 굵게, 날짜 표시 15→16, 머리 줄 15→16 */
+.dtable .tbl { font-size: 1.0625rem; }
+.dtable .tbl thead th { font-size: 1rem; }
+.dtable .chip { font-size: 1rem; }
+/* 연중 행사 카드: 음력·양력 날짜 14→16 (바탕을 뺀 색 글씨라 조금 더 크게), 대표 행사 12→13 */
+#yearly .year .mo { font-size: 1rem; }
+#yearly .year .pick { font-size: .8125rem; }
+@media (max-width: 47.5em) { #yearly .year .mo { font-size: .875rem; } }   /* 휴대폰: 사진 아래 좁은 칸이라 13→14 */
+/* 예불 안내 작은 설명·알림 글 15→16 */
+.yb-sub, .yb-note p:last-child { font-size: 1rem; }
