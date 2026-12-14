@@ -1507,3 +1507,10 @@ body { word-break: keep-all; overflow-wrap: break-word; }
   60%     { filter: drop-shadow(0 0 12px rgba(255, 196, 70, .8)) brightness(1.18); }
 }
 .quick .q4.q-on svg { animation: q-glow 1.5s ease-in-out; }
+/* 홈 알림 팝업: 화면이 뜬 뒤 잠깐 있다가, 위쪽부터 아래로 스르륵 펼쳐지며 나타남 */
+@keyframes pop-reveal {
+  0%   { clip-path: inset(0 0 100% 0); opacity: .4; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+.popup:not([hidden]) { animation: pop-reveal 1.1s cubic-bezier(.25, .8, .3, 1) .6s backwards; }
+@media (prefers-reduced-motion: reduce) { .popup:not([hidden]) { animation: none; } }
