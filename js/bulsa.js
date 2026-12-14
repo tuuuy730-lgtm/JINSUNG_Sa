@@ -66,6 +66,7 @@
     if (!f.names.value.trim()) msg = '동참자(축원 받을 분)를 한 분 이상 적어 주세요.';
     else if (!f.name.value.trim()) msg = '신청인 이름을 적어 주세요.';
     else if (tel.length < 9 || tel.length > 11) msg = '연락처를 바르게 적어 주세요. 예) 010-1234-5678';
+    else if (f.agree && !f.agree.checked) { msg = '개인정보 수집·이용에 동의해 주세요.'; f.agree.focus(); }
     error.textContent = msg;
     if (msg) return;
 

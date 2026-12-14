@@ -159,10 +159,13 @@
           <input type="search" name="q" placeholder="검색어를 입력하세요" aria-label="사이트 검색어" autocomplete="off">
           <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
         </form>
-        ${MENU.map(([href, name, subs]) => `
-        <div class="md-g">
-          <a class="md-main" href="${href}"${href === here ? ' aria-current="page"' : ''}>${name}</a>
-          ${subs.map(([id, label]) => `<a class="md-sub" href="${href}#${id}">${label}</a>`).join('')}
+        ${MENU.map(([href, name, subs], i) => `
+        <div class="md-g${href === here ? ' cur' : ''}">
+          <button type="button" class="md-main" aria-expanded="false" aria-controls="md-s${i}"${href === here ? ' aria-current="page"' : ''}>${name}<i aria-hidden="true"></i></button>
+          <div class="md-subs" id="md-s${i}" hidden>
+            <a class="md-sub md-all" href="${href}">${name} 처음으로</a>
+            ${subs.map(([id, label]) => `<a class="md-sub" href="${href}#${id}">${label}</a>`).join('')}
+          </div>
         </div>`).join('')}
       </div>`;
 
@@ -192,6 +195,16 @@
     };
     burger.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
     drawer.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    // 큰 메뉴(대표 메뉴)만 보이고, 누르면 그 메뉴의 작은 메뉴가 아래로 펼쳐짐 (한 번에 하나만)
+    const mdMains = [...drawer.querySelectorAll('.md-main')];
+    const openGroup = btn => {
+      mdMains.forEach(b => {
+        const on = b === btn && b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', on);
+        b.nextElementSibling.hidden = !on;
+      });
+    };
+    mdMains.forEach(b => b.addEventListener('click', () => openGroup(b)));
     addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) { setOpen(false); burger.focus(); } });
     matchMedia('(min-width: 67.5625em)').addEventListener('change', e => { if (e.matches) setOpen(false); });
     // 가로 한 줄 메뉴: 지금 페이지 메뉴가 보이도록 옆으로 밀어 둠

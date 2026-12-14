@@ -155,15 +155,39 @@
       makeCalendar(dateInput);   // 휴대폰 기본 달력(날짜 직접 적는 연필 칸 있음) 대신 사이트 달력
     }
 
+    // 휴대폰에서는 짧은 예시 글(data-ph-m)로 바꿔 보여 줌 (칸이 좁아 뒷글자가 잘리지 않게)
+    const phone = matchMedia('(max-width: 47.5em)');
+    const phEls = [...form.querySelectorAll('[data-ph-m]')];
+    phEls.forEach(el => { el.dataset.phPc = el.placeholder; });
+    const syncPh = () => phEls.forEach(el => { el.placeholder = phone.matches ? el.dataset.phM : el.dataset.phPc; });
+    if (phEls.length) { syncPh(); phone.addEventListener('change', syncPh); }
+
+    // 특정 프로그램을 골랐을 때만 나타나는 칸 (예: 당일 체험 → 체험 고르기). 보일 때만 꼭 적어야 함
+    const extras = [...form.querySelectorAll('[data-show-kind]')];
+    const syncExtras = () => {
+      const k = form.querySelector('input[name="kind"]:checked');
+      extras.forEach(box => {
+        const on = !!k && k.value === box.dataset.showKind;
+        box.hidden = !on;
+        box.querySelectorAll('select, input').forEach(el => { el.required = on; if (!on) el.value = ''; });
+      });
+    };
+    if (extras.length) {
+      form.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', syncExtras));
+      form.addEventListener('reset', () => setTimeout(syncExtras));
+      syncExtras();
+    }
+
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const f = form.elements;
       let msg = '';
       for (const el of form.querySelectorAll('[required]')) {
-        if (!el.value.trim()) { msg = `${josa(el.dataset.label || "필수 칸")} 적어 주세요.`; el.focus(); break; }
+        if (!el.value.trim()) { msg = `${josa(el.dataset.label || "필수 칸")} ${el.tagName === 'SELECT' ? '골라' : '적어'} 주세요.`; el.focus(); break; }
       }
       if (!msg && !telOk(f.tel.value)) { msg = '연락처를 바르게 적어 주세요. 예) 010-1234-5678'; f.tel.focus(); }
       if (!msg && dateInput && dateInput.value && dateInput.value.slice(0, 10) < dateInput.min) { msg = '오늘 이후 날짜를 골라 주세요.'; dateInput.focus(); }
+      if (!msg && f.agree && !f.agree.checked) { msg = '개인정보 수집·이용에 동의해 주세요.'; f.agree.focus(); }
       error.textContent = msg;
       if (msg) return;
 

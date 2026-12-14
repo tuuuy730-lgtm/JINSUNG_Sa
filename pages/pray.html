@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../css/stay.css">
 <link rel="stylesheet" href="../css/pray.css">
 <link rel="stylesheet" href="../css/form.css">
+<link rel="stylesheet" href="../css/contrast.css">
 </head>
 <body>
 <header class="top"></header>
@@ -126,12 +127,12 @@
       <div class="bf-grid">
         <label class="bf-field bf-wide">
           <span>축원 받을 분 <em>*</em></span>
-          <textarea name="names" rows="3" maxlength="300" required data-label="축원 받을 분" placeholder="한 줄에 한 분씩, 이름과 태어난 해를 적어 주세요.&#10;예) 김지현 1972&#10;    박서준 2008"></textarea>
+          <textarea name="names" rows="3" maxlength="300" required data-label="축원 받을 분" placeholder="한 분씩 생년월일을 적어 주세요.&#10;예) 김지현 1975년 5월 5일"></textarea>
           <small class="bf-hint">※ 축원 카드 작성을 위해 정확히 기재해 주세요.</small>
         </label>
         <label class="bf-field bf-wide">
           <span>발원</span>
-          <input type="text" name="wish" maxlength="60" data-label="발원" placeholder="예) 가족 모두 건강하고 평안하기를">
+          <input type="text" name="wish" maxlength="60" data-label="발원" placeholder="예) 가족 모두 건강하고 평안하기를, 만수무강" data-ph-m="예) 가족 모두 건강하고 평안하기를">
         </label>
         <label class="bf-field">
           <span>신청인 이름 <em>*</em></span>
@@ -148,8 +149,8 @@
       </div>
       <input class="bf-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="bf-error" role="alert"></p>
+      <label class="bf-agree"><input type="checkbox" name="agree"><span>개인정보 수집·이용에 동의합니다. <a href="privacy.html" target="_blank">내용 보기</a></span></label>
       <button type="submit" class="btn bf-submit">기도 접수하기 →</button>
-      <p class="bf-agree-note">신청하시면 접수와 확인 연락을 위해 이름과 연락처를 모으는 것에 <span class="nw">동의하신 것으로 봅니다.</span> <a href="privacy.html">개인정보처리방침</a></p>
     </form>
     <div class="bf-done" hidden tabindex="-1"></div>
   </div>

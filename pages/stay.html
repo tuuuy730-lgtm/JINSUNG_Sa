@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../css/theme.css">
 <link rel="stylesheet" href="../css/stay.css">
 <link rel="stylesheet" href="../css/form.css">
+<link rel="stylesheet" href="../css/contrast.css">
 </head>
 <body>
 <header class="top"></header>
@@ -191,8 +192,8 @@
       <div class="plan c-green">
         <h3><b>DAY 02</b>둘째 날</h3>
         <ol>
-          <li><time>04:00</time><p>기상 · 새벽 예불</p></li>
-          <li><time>05:00</time><p>108배 · 염주 꿰기</p></li>
+          <li><time>04:30</time><p>기상 · 세면</p></li>
+          <li><time>05:00</time><p>새벽 예불 · 108배 · 염주 꿰기</p></li>
           <li><time>06:30</time><p>발우공양 (전통 아침 식사) <svg class="ic-bowl" viewBox="0 0 24 24" aria-hidden="true"><path class="rice" d="M4.2 11.2c.4-3.3 3.8-5.6 7.8-5.6s7.4 2.3 7.8 5.6z"/><path class="bowl" d="M2.8 11.2h18.4c-.3 4.4-4.3 7.6-9.2 7.6s-8.9-3.2-9.2-7.6z"/><rect class="bowl" x="8.6" y="18.4" width="6.8" height="2.1" rx=".8"/></svg></p></li>
           <li><time>08:00</time><p>울력<small>경내 함께 청소하기</small></p></li>
           <li><time>09:00</time><p>산신각 올라 능선 보며 좌선 <span aria-hidden="true">🧘</span></p></li>
@@ -243,6 +244,16 @@
           <label class="kind"><input type="radio" name="kind" value="당일 체험"><span><span class="kt"><b>당일 체험</b><small>1인 1만 원</small></span></span></label>
         </div>
       </fieldset>
+      <!-- '당일 체험'을 고르면 나타남: 셋 중 하나 고르기 (js/apply.js) -->
+      <label class="bf-field bf-day" data-show-kind="당일 체험" hidden>
+        <span>체험 고르기 <em>*</em></span>
+        <select name="dayprog" data-label="당일 체험 종류">
+          <option value="">체험을 하나 골라 주세요</option>
+          <option value="사찰 안내">사찰 안내 · 해설 봉사자와 경내 걷기</option>
+          <option value="다도">다도 · 차 우리는 법 배우기</option>
+          <option value="연꽃 등 만들기">연꽃 등 만들기 · 직접 만든 연등 가져가기</option>
+        </select>
+      </label>
       <div class="bf-grid">
         <label class="bf-field">
           <span>오실 날짜 <em>*</em></span>
@@ -267,8 +278,8 @@
       </div>
       <input class="bf-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="bf-error" role="alert"></p>
+      <label class="bf-agree"><input type="checkbox" name="agree"><span>개인정보 수집·이용에 동의합니다. <a href="privacy.html" target="_blank">내용 보기</a></span></label>
       <button type="submit" class="btn bf-submit">템플스테이 신청하기 →</button>
-      <p class="bf-agree-note">신청하시면 접수와 확인 연락을 위해 이름과 연락처를 모으는 것에 <span class="nw">동의하신 것으로 봅니다.</span> <a href="privacy.html">개인정보처리방침</a></p>
     </form>
     <div class="bf-done" hidden tabindex="-1"></div>
   </div>

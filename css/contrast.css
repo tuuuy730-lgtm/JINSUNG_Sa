@@ -1,0 +1,69 @@
+/* ── v1.82 글씨 명암 보정: 배경과 대비가 약한 글씨를 조금씩 진하게 (WCAG 4.5:1 기준) ──
+   모든 페이지에서 맨 마지막에 읽어서 앞의 색을 덮어씀. 색의 느낌은 그대로 두고 명도만 낮춤. */
+
+/* 색 묶음 글씨색: 금색 · 빨강 · 분홍 */
+.c-gold { --c-ink: #92580A; }
+.c-red  { --c-ink: #A03B27; }
+.c-pink { --c-ink: #A33446; }
+
+/* 영문 이름표 옆 주황 글씨 (법회·행사, 가상 사찰, 접수 등) */
+.eh-tag span, .vr-tag span, .pl-tag span, .ap-tag span { color: #A0600F; }
+/* 맨 위 띠 '큰글씨 A+' */
+.aplus { color: #B0531A; border-color: currentColor; }
+
+/* 첫 화면 사진 설명 작은 글씨 (✦ 주요 행사 등) */
+.eh-pic figcaption small, .eh-slide figcaption small { color: #95581A; }
+
+/* 작은 회갈색 보조 글씨 */
+.eyebrow, .sec-head .eyebrow, .tp-note, .tl-d small, .hc-t h3 small, .bs-card h3 small,
+li > p > small, .d em, .nt-list time { color: #685A4E; }
+.bs-pic figcaption, .photo-slot figcaption { color: #62554A; }
+.tn-crumb i, .pt-crumb i { color: #8E7E6E; }
+
+/* 둘러보기: 영문 제목 · 작은 한자 설명 (황토색) */
+.mag-txt .en, .mag-txt h3 small { color: #85591C; }
+/* 둘러보기 전각 번호(노랑): 같은 노랑 계열에서 조금 진하게 */
+.hc-t h3 em { color: #A6660C; }
+
+/* 접수 머리말 (PRAYER APPLICATION 등) */
+.bf-eyebrow b, .bf-eyebrow span { color: #86581F; }
+.bf-kind legend em { color: #B0452A; }
+
+/* 산사체험 STEP 01 (금색) · 명상 단계 숫자 바탕 */
+.ap-steps li.c-gold i { color: #A0600F; }
+.md-steps li.c-gold i { background: #A6660C; }
+/* 프로그램 표시(체험형 · 당일형 등): 흐리게 하지 않음 */
+.tp-tags i { opacity: 1; }
+
+/* 사찰 소식: 분류 단추 · 새 글 N · 쪽 번호 · 주요 공지 · 분류 표시 */
+.nb-filters button[aria-pressed="true"], .nb-new { background: #C04A40; border-color: #C04A40; }
+.nb-pager button.on { background: #C04A40; border-color: #C04A40; color: #fff; }
+.nh-pin b { color: #A63A30; }
+li.c-news { --tc: #96600F; }
+
+/* 법회·행사: 양력 표시 · 대표 행사 · 달력 일요일 · 팥죽 나눔 */
+.mo.solar { color: #9A5309; }
+#yearly .year .pick { background: #B53A2F; }
+.dc-grid .wd.sun { color: #AE3A2F; }
+.day .c-big small { opacity: 1; }
+
+/* 기도·불사 · 가상 사찰 안내 칸 굵은 글씨 */
+.md-tip b { color: #963524; }
+
+/* 처음 화면 '전체 일정 크게 보기' 단추 · 신청서 고르기 단추 */
+.mcal-more { background: #BA4E2A; }
+.mcal-more:hover { background: #A3431F; }
+.ap-card.ap-pray { --ink-c: #B3405A; }
+
+/* 아래 정보 띠 저작권 글씨 */
+.f-copy { color: rgba(243, 235, 229, .78); }
+
+/* 앞 규칙이 더 강해서 안 바뀐 곳은 꼭 적용 */
+.aplus { color: #B0531A !important; }
+p.eyebrow, .tr-txt h3 small, li > p > small, span.d > em { color: #685A4E !important; }
+.tn-crumb i, .pt-crumb i { color: #7E6E60 !important; }
+.day .c-big small { opacity: 1 !important; }
+.year .mo.solar, span.mo.solar { color: #9A5309 !important; }
+.bf-kind legend em, .bf-field > span > em { color: #B0452A !important; }
+.tr-chip, .vr-chip { color: #9C3A27 !important; }
+.tr-txt.c-gold .tr-chip, .bs-chip { color: #92580A !important; }
