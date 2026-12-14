@@ -271,3 +271,6 @@
 @media (max-width: 47.5em) { #yearly .year .mo { font-size: .875rem; } }   /* 휴대폰: 사진 아래 좁은 칸이라 13→14 */
 /* 예불 안내 작은 설명·알림 글 15→16 */
 .yb-sub, .yb-note p:last-child { font-size: 1rem; }
+
+/* 하루 일정 시각 숫자: 조금 얇게 (800 → 600) */
+.yb-list .t { font-weight: 500; }

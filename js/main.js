@@ -61,7 +61,10 @@
       const s = slider.getBoundingClientRect(), y = window.scrollY, h = pop.offsetHeight;
       pop.style.setProperty('--pop-top', Math.max(s.top + y + (s.height - h) / 2, 0) + 'px');
       const hdr = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
-      const low = Math.min(s.bottom + y - 32, window.innerHeight - h - 12);
+      // 휴대폰 아래 고정바(.tbar)가 보이면 그 위로 띄움 (닫기 줄이 가려지지 않게)
+      const tb = document.querySelector('.tbar');
+      const tbH = tb && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight : 0;
+      const low = Math.min(s.bottom + y - 32, window.innerHeight - h - 16 - tbH);
       pop.style.setProperty('--pop-top-s', Math.max(low, hdr + 8, 8) + 'px');
     };
     centerPop();

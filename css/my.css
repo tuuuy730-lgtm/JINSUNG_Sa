@@ -1,10 +1,6 @@
 /* 나의 동참 내역 (pages/my.html): 조회 칸 → 내역 카드. 모서리 최소, 그림자 없음, 색 글씨 */
-.my-page { padding: 44px 0 72px; background: #FBF7F1; }
-.my-page .wrap { max-width: 760px; }
-.my-page .ap-tag { display: flex; justify-content: center; }
-.my-page h1 { margin: 0 0 10px; text-align: center; font-size: clamp(1.625rem, 3vw, 2.25rem); color: #2A2420; }
-.my-lead { margin: 0 0 26px; text-align: center; color: #5A4C42; line-height: 1.7; word-break: keep-all; }
-.my-lead b { color: #2A2420; }
+.my-page { background: #FBF7F1; }
+.my-page .my-form, .my-page .my-result, .my-page .my-help { max-width: 594px; margin-left: auto; margin-right: auto; }
 
 /* 조회 칸 */
 .my-form { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 12px; padding: 22px; background: #fff; border: 1px solid #E6DAC4; border-radius: 4px; }
@@ -51,9 +47,6 @@
 .my-help p { margin: 0 0 8px; color: #5A4C42; }
 
 @media (max-width: 47.5em) {
-  .my-page { padding: 28px 0 56px; }
-  .my-page .wrap { padding-left: 16px; padding-right: 16px; }
-  .my-lead .pc-br { display: none; }
   .my-form { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
   .my-btn { width: 100%; }
   .my-card { padding: 16px; }
@@ -61,10 +54,6 @@
 }
 
 /* v1.83 다듬기: 이름표 앞 점, 제목 아래 여백, 입력 글씨 진하게, 카드 글자·간격 */
-.my-page .ap-tag b { display: inline-flex; align-items: center; gap: 8px; }
-.my-page .ap-tag b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1D5E6E; }
-.my-page h1 { margin-bottom: 18px; }
-.my-lead { margin-bottom: 40px; }
 .my-field input { color: #1A1410; font-weight: 500; }
 .mc-head { align-items: baseline; margin-bottom: 10px; }
 .mc-kind { font-size: 1.125rem; }
@@ -73,4 +62,15 @@
 .mc-list { gap: 12px; }
 .mc-list dd { line-height: 1.75; }
 .mc-note { margin-top: 16px; padding-top: 14px; }
-@media (max-width: 47.5em) { .my-lead { margin-bottom: 28px; } }
+
+
+/* 머리말: 불사 접수(stay.css .sec .sec-head)와 같은 모양·여백 */
+.my-page .sec-head { text-align: center; margin-bottom: clamp(30px, 4vw, 48px); }
+.my-page .sec-head .eyebrow { margin: 0 0 10px; font-family: var(--sans); font-size: .9375rem; font-weight: 500; letter-spacing: .14em; color: #8A7A6E; }
+.my-page .sec-head h2 { margin: 0 auto; width: fit-content; }
+.my-page .sec-head h2::after { content: "" !important; display: block !important; width: 100% !important; min-width: 0 !important; height: 1px !important; aspect-ratio: auto !important; margin: 22px auto 0 !important; background: #D9A98A !important; }
+.my-page .sec-head .sub { margin: 22px auto 0; max-width: none; }
+.my-page .sec-head .sub b { color: #2A2420; }
+@media (max-width: 47.5em) { .my-page .sec-head .pc-br { display: none; } }
+.my-page .my-help h2 { margin: 0 auto 6px; }
+.my-page .my-help h2::after { content: none !important; display: none !important; }

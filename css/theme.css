@@ -1349,3 +1349,25 @@ body { word-break: keep-all; overflow-wrap: break-word; }
   body.has-tbar { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }   /* 맨 아래 정보 띠가 바에 가리지 않게 */
   .totop { display: none !important; }                          /* 맨 위로는 바의 1번 칸이 대신함 */
 }
+/* 휴대폰: 금빛 띠 바로 아래 흐린 회색 줄(그림자처럼 보임) 없앰 */
+@media (max-width: 47.5em) { .util { border-top: 0; } }
+
+/* 오시는 길 카드: 그림자 없음 (테두리만) */
+.visit-card { box-shadow: none; }
+
+/* 하단(푸터) 줄맞춤: 왼쪽 끝(로고·바로가기)과 오른쪽 끝(사찰 안내·저작권)을 위아래 같게, 위아래 여백 같게 */
+.band.foot { padding-top: clamp(28px, 3vw, 40px); padding-bottom: clamp(28px, 3vw, 40px); }
+@media (min-width: 56.3125em) {
+  .f-top { justify-content: space-between; }
+  .f-logo { border-right: 0; padding-right: 0; margin-right: 0; }
+  .f-info { text-align: right; }
+}
+.f-top { padding-bottom: 22px; }
+.f-bot { padding-top: 20px; }
+.f-copy { font-weight: 400; }
+/* 휴대폰 하단: 바로가기 사이 '|' 대신 간격으로 (줄이 바뀔 때 줄 맨 앞에 '|'가 남지 않게) */
+@media (max-width: 47.5em) {
+  .f-links { gap: 8px 18px; }
+  .f-links a + a::before { content: none; }
+}
+.f-info span { white-space: nowrap; }   /* 항목 하나(예: 종무소 09:00–17:00)가 두 줄로 끊기지 않게 */

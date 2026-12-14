@@ -113,3 +113,13 @@
     });
   });
 }
+
+// 휴대폰에서는 짧은 예시 글(data-ph-m)로 바꿔 보여 줌 (기도 신청서와 같게, 칸이 좁아 뒷글자가 잘리지 않게)
+{
+  const form = document.getElementById('bulsa-form');
+  const phone = matchMedia('(max-width: 47.5em)');
+  const phEls = form ? [...form.querySelectorAll('[data-ph-m]')] : [];
+  phEls.forEach(el => { el.dataset.phPc = el.placeholder; });
+  const syncPh = () => phEls.forEach(el => { el.placeholder = phone.matches ? el.dataset.phM : el.dataset.phPc; });
+  if (phEls.length) { syncPh(); phone.addEventListener('change', syncPh); }
+}

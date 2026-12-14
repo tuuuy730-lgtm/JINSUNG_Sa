@@ -127,9 +127,8 @@
   .nw-hero .eh-desc { display: none; }               /* 긴 안내 문장 */
   .nw-hero .eh-lead { margin-bottom: 16px; }
   .nw-hero .nh-pin { margin-bottom: 4px; }
-  #list .sec-head { display: none; }                  /* 아래 'TEMPLE NEWS 사찰 소식' 머리말 */
+  #list { padding-top: 40px; }                       /* 맨 위 큰 머리말을 뺐으니 사찰 소식 머리말은 보이게 */
   #list .nb-filters { display: none; }                /* 분류 버튼은 맨 위 둥근 버튼과 같은 일이라 한 번만 */
-  #list { padding-top: 24px; }
   .nw-hero { padding-bottom: 24px; }
 }
 /* v1.82 공지 글 목록 글자 모두 1px 크게 */
@@ -138,3 +137,11 @@
 .nb-list time { font-size: 1rem; }
 .nb-list .body { font-size: 1rem; }
 @media (max-width: 47.5em) { .nb-list time { font-size: .9375rem; } }
+
+/* 분류 버튼: 누르면 글 목록 분류 글씨와 같은 색 바탕 (공지 초록 · 행사 빨강 · 사찰 소식 황토 노랑 · 전체 먹색) */
+.tn-tabs a[data-f="all"], .nb-filters button[data-f="all"] { --fc: #4A3426; }
+.tn-tabs a[data-f="notice"], .nb-filters button[data-f="notice"] { --fc: #2F7A75; }
+.tn-tabs a[data-f="event"], .nb-filters button[data-f="event"] { --fc: #C0504D; }
+.tn-tabs a[data-f="news"], .nb-filters button[data-f="news"] { --fc: #96600F; }
+.tn-tabs a[data-f]:hover, .nb-filters button[data-f]:hover { border-color: var(--fc); color: var(--fc); }
+.tn-tabs a[data-f].on, .nb-filters button[data-f][aria-pressed="true"] { background: var(--fc); border-color: var(--fc); color: #fff; }

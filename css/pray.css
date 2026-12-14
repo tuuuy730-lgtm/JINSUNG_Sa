@@ -159,3 +159,6 @@
 .pr-ways h3 { justify-content: flex-start; }
 .pr-ways ul { width: auto; margin: 0; }
 .pr-ways > div > :not(ul):not(h3) { align-self: flex-start; }
+
+/* v1.85 기도 접수 신청서 머리말: 불사 접수와 같은 모양 (회색 영문 이름표 · 제목 아래 선 · 안내 글), 위 체크리스트와 간격 */
+.pr-formhead { margin-top: clamp(64px, 8vw, 96px); scroll-margin-top: 20px; }

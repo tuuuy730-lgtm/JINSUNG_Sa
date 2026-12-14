@@ -354,7 +354,7 @@
           <a class="f-logo" href="home.html"><img src="../images/mark-cream.png" alt=""><span><small>대한불교조계종</small><b><em>본각산</em> <img class="f-name" src="../images/logo-name-cream.png" alt="진성사"></b></span></a>
           <div class="f-info">
             <p><b>대한불교조계종 진성사</b> <i>|</i> 주소 경상남도 본각산길 108</p>
-            <p>전화 055-000-0000 <i>|</i> 팩스 055-000-0001 <i>|</i> 종무소 09:00–17:00 <i>|</i> 산문 개방 06:00–18:00</p>
+            <p><span>전화 055-000-0000</span> <i>|</i> <span>팩스 055-000-0001</span> <i>|</i> <span>종무소 09:00–17:00</span> <i>|</i> <span>산문 개방 06:00–18:00</span></p>
           </div>
         </div>
         <div class="f-bot">
