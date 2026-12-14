@@ -384,6 +384,55 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  // ── 휴대폰 아래 고정 바로가기 (맨 위 띠의 바로가기가 숨는 화면에서만, css/theme.css .tbar) ──
+  //    순서: 홈(내리면 '맨 위로') · 공지사항 · 기도 접수(가운데, 가장 많이 씀) · 불사 접수 · 나의 내역
+  {
+    const IC = {
+      home: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15.5 16 5l13 10.5" fill="none" stroke="#6B3E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 14.2C8 13 11.5 9.5 16 5c4.5 4.5 8 8 13.5 9.2" fill="#8E4A2C" stroke="#5A3018" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 15h19v12.5h-19z" fill="#FBF3E2" stroke="#6B3E24" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.2 27.5v-6.8h5.6v6.8" fill="#C9862F" stroke="#6B3E24" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+      up: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#3A2A20"/><path d="M16 23V10M10.5 15.5 16 10l5.5 5.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      notice: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5h5.5l11-6v19l-11-6H5z" fill="#E8A33D" stroke="#8A5A1C" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 12.5h5.5v7H5z" fill="#C8463A" stroke="#8A2E25" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 19.5l1.8 6.5h3.4l-1.6-6.5" fill="#FBF3E2" stroke="#8A5A1C" stroke-width="1.6" stroke-linejoin="round"/><path d="M25 12.5c1.4 1 1.4 6 0 7M27.5 10c2.6 2 2.6 10 0 12" fill="none" stroke="#C8463A" stroke-width="1.8" stroke-linecap="round"/></svg>',
+      pray: '<svg viewBox="1 6 46 40" aria-hidden="true"><path d="M5 37.5c5 6.5 33 6.5 38 0-6 2.8-32 2.8-38 0z" fill="#9AAA5C" stroke="#5F6B33" stroke-width="1.6" stroke-linejoin="round"/><g fill="#F4A9B9" stroke="#C25570" stroke-width="1.6" stroke-linejoin="round"><path d="M24 38.5C12 40.5 2.5 36.5 1.8 27c9-3.2 19 .5 22.2 11.5z"/><path d="M24 38.5c12 2 21.5-2 22.2-11.5-9-3.2-19 .5-22.2 11.5z"/><path d="M24 38.5C12.5 38.5 6.5 30 8 16.5c10.5 1.5 16 10 16 22z"/><path d="M24 38.5c11.5 0 17.5-8.5 16-22-10.5 1.5-16 10-16 22z"/><path d="M24 11c10.5 5 12 19.5 0 27.5-12-8-10.5-22.5 0-27.5z" fill="#F7BFCB"/></g><path d="M24 39c-7 .3-12-3-13.5-9 6.5-1 11.8 2.5 13.5 9zM24 39c7 .3 12-3 13.5-9-6.5-1-11.8 2.5-13.5 9z" fill="#FBD3DC" stroke="#C25570" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+      bulsa: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 13.5C8 12.5 12 9 16 4c4 5 8 8.5 14 9.5" fill="#4E555D" stroke="#2A2E33" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 13.8c4 .6 8 .3 12.5-1.6 4.5 1.9 8.5 2.2 12.5 1.6" fill="none" stroke="#9AA1A9" stroke-width="1.6" stroke-linecap="round"/><path d="M7 15h18v3H7z" fill="#B23A2E" stroke="#6E2219" stroke-width="1.4"/><path d="M8.5 18h15v9.5h-15z" fill="#FBF3E2" stroke="#6B3E24" stroke-width="1.6"/><path d="M8.5 18v9.5M23.5 18v9.5" stroke="#B23A2E" stroke-width="2.4"/><path d="M13.5 27.5v-5.5h5v5.5" fill="#C9862F" stroke="#6B3E24" stroke-width="1.4"/><path d="M4.5 27.5h23" stroke="#6B3E24" stroke-width="1.8" stroke-linecap="round"/></svg>',
+      my: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="5" width="20" height="24" rx="2" fill="#B07A3E" stroke="#6B4520" stroke-width="1.6"/><rect x="8.5" y="8" width="15" height="18.5" rx="1" fill="#FFFDF7" stroke="#6B4520" stroke-width="1.2"/><rect x="12" y="3" width="8" height="4.5" rx="1.2" fill="#6B4520"/><path d="M11 13.5l1.6 1.6 2.8-3M11 19.5l1.6 1.6 2.8-3" fill="none" stroke="#2D7A4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 13.5h4M17.5 19.5h4" stroke="#8A7A6C" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    };
+    const ITEMS = [
+      ['home.html', 'home', '홈'],
+      ['news.html#notice', 'notice', '공지사항'],
+      ['pray.html#pray-online', 'pray', '기도 접수'],
+      ['bulsa.html#apply', 'bulsa', '불사 접수'],
+      ['my.html', 'my', '나의 내역'],
+    ];
+    const bar = document.createElement('nav');
+    bar.className = 'tbar';
+    bar.setAttribute('aria-label', '자주 쓰는 바로가기');
+    bar.innerHTML = ITEMS.map(([href, ic, label]) =>
+      `<a class="tb-${ic}" href="${href}"${href.split('#')[0] === here && ic !== 'home' ? ' aria-current="page"' : ''}><i>${IC[ic]}</i><span>${label}</span></a>`).join('');
+    document.body.appendChild(bar);
+    document.body.classList.add('has-tbar');
+    // 1번 칸: 화면 맨 위에서는 '홈', 아래로 내리면 '맨 위로'
+    const first = bar.querySelector('.tb-home');
+    let upMode = null;
+    const setFirst = () => {
+      const up = window.scrollY > 400;
+      if (up === upMode) return;
+      upMode = up;
+      first.querySelector('i').innerHTML = up ? IC.up : IC.home;
+      first.querySelector('span').textContent = up ? '맨 위로' : '홈';
+      first.classList.toggle('is-up', up);
+    };
+    window.addEventListener('scroll', setFirst, { passive: true });
+    setFirst();
+    first.addEventListener('click', e => {
+      if (!upMode) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    // 글을 적는 동안(휴대폰 키보드가 올라와 있을 때)은 바를 숨겨 입력 칸을 가리지 않게
+    const typing = el => el && el.matches && el.matches('input:not([type=radio]):not([type=checkbox]), textarea, select');
+    document.addEventListener('focusin', e => { if (typing(e.target)) bar.classList.add('typing'); });
+    document.addEventListener('focusout', e => { if (typing(e.target)) bar.classList.remove('typing'); });
+  }
+
   // ── 스크롤하면 구역 내용이 아래에서 부드럽게 떠오름 (theme.css의 .rv) ──
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const rvs = document.querySelectorAll('section.band > .wrap > *, section.hs > .wrap > *');

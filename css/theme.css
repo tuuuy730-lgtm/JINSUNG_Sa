@@ -1325,3 +1325,27 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 @media (max-width: 67.5em) {
   .md-my { display: flex; justify-content: space-between; align-items: center; margin: 10px 22px 0; padding: 13px 16px; border: 1px solid #C9A24D; border-radius: 4px; background: #FBF6EA; font-size: 1.0625rem; font-weight: 700; color: #2A2420; }
 }
+/* 휴대폰: ☰ 메뉴 줄 높이를 조금 줄여 작은 화면에서도 '나의 동참 내역'까지 한눈에 보이게 */
+@media (max-width: 47.5em) {
+  .md-main { padding-top: 12px; padding-bottom: 12px; }
+  .mdrawer .md-search { margin-top: 10px; margin-bottom: 4px; }
+  .md-my { margin-top: 8px; padding-top: 11px; padding-bottom: 11px; }
+}
+
+/* ── v1.84 휴대폰 아래 고정 바로가기 (맨 위 띠의 기도 접수·동참 내역이 숨는 화면에서만) ── */
+.tbar { display: none; }
+@media (max-width: 47.5em) {
+  .tbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #E6DAC4; box-shadow: 0 -4px 14px rgba(42, 30, 20, .06); }
+  .tbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; padding: 2px 0; border-radius: 4px; color: #3A2E26; text-decoration: none; }
+  .tbar a:active { background: #F7F1E6; }
+  .tbar i { display: grid; place-items: center; width: 30px; height: 30px; }
+  .tbar svg { width: 30px; height: 30px; }
+  .tbar span { font-size: .8125rem; font-weight: 700; line-height: 1.1; white-space: nowrap; letter-spacing: -.01em; }
+  .tbar .tb-pray span { color: #8E2B25; }                       /* 가운데 기도 접수는 팥죽색 글씨로 조금 더 눈에 띄게 */
+  .tbar a[aria-current="page"] span { color: #8E2B25; text-decoration: underline; text-underline-offset: 3px; }
+  .tbar.typing { display: none; }                               /* 글 적는 중에는 숨김 */
+  body:has(.top.menu-open) .tbar { display: none; }             /* ☰ 메뉴가 열려 있을 때도 숨김 */
+  body.has-tbar { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }   /* 맨 아래 정보 띠가 바에 가리지 않게 */
+  .totop { display: none !important; }                          /* 맨 위로는 바의 1번 칸이 대신함 */
+}
