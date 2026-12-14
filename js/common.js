@@ -176,7 +176,9 @@
     // 휴대폰 머리글: 큰글씨 단추(맨 위 띠의 큰글씨와 같은 일), 알림 줄은 머리글 밑으로
     const mbig = top.querySelector('.mbig');
     const uBig = document.querySelector('.util .u-big');
-    const syncBig = () => { const on = document.documentElement.classList.contains('big'); mbig.setAttribute('aria-pressed', on); mbig.title = on ? '원래 글씨 크기로 봅니다' : '글씨를 크게 봅니다'; };
+    const syncBig = () => { const on = document.documentElement.classList.contains('big'); mbig.setAttribute('aria-pressed', on); mbig.title = on ? '원래 글씨 크기로 봅니다' : '글씨를 크게 봅니다';
+      // 큰글씨가 켜져 있으면 단추를 '작은글씨'(작은 가)로, 꺼져 있으면 '큰글씨'(큰 가)로
+      mbig.classList.toggle('is-small', on); mbig.querySelector('span').textContent = on ? '작은글씨' : '큰글씨'; };
     syncBig();
     mbig.addEventListener('click', () => { if (uBig) uBig.click(); syncBig(); });
     if (uBig) uBig.addEventListener('click', syncBig);

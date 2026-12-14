@@ -1389,3 +1389,15 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 @media (max-width: 47.5em) {
   .popup { left: 50%; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
 }
+/* 홈 일정표 제목: '2026년 12월'과 같은 먹색 */
+.mcal-head strong { color: #2A2420; }
+/* 휴대폰: 홈 일정표 여백 30% 넉넉하게 */
+@media (max-width: 47.5em) {
+  .mcal { padding: 29px 26px; }
+  .mcal-head { padding-bottom: 13px; margin-bottom: 8px; }
+  .mcal li { padding-top: 9px; padding-bottom: 9px; }
+  .mcal-yebul { padding: 16px 0; margin: 6px 0; }
+}
+/* 휴대폰 큰글씨가 켜지면 단추는 '작은글씨' (가를 작게) */
+.top .mbig.is-small .mbig-ga { font-size: .875rem; line-height: 22px; }
+.top .mbig.is-small span { letter-spacing: -.04em; white-space: nowrap; }
