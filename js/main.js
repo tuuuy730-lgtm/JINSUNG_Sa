@@ -39,6 +39,23 @@
   // ── 알림 팝업: '오늘 하루 보지 않기'를 고르면 24시간 동안 안 보임 ──
   const pop = document.getElementById('popup');
   if (pop) {
+    // 팥죽 사진에 마우스를 올리면 그릇에서 김이 모락모락 (휴대폰은 사진을 누르면 몇 초 동안)
+    const pimg = pop.querySelector('.pop-img');
+    if (pimg && /팥죽/.test(pimg.getAttribute('src'))) {
+      const pic = document.createElement('div');
+      pic.className = 'pop-pic';
+      pimg.before(pic);
+      pic.append(pimg);
+      pic.insertAdjacentHTML('beforeend', '<span class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>');
+      let tm;
+      pic.addEventListener('mouseenter', () => pic.classList.add('is-steam'));
+      pic.addEventListener('mouseleave', () => pic.classList.remove('is-steam'));
+      pic.addEventListener('touchstart', () => {
+        pic.classList.add('is-steam');
+        clearTimeout(tm);
+        tm = setTimeout(() => pic.classList.remove('is-steam'), 5000);
+      }, { passive: true });
+    }
     const KEY = 'jinseongsa-popup-hide-until';
     let until = 0;
     try { until = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
@@ -185,5 +202,37 @@
     const set = () => q3.setAttribute('href', mq.matches ? 'apply.html' : pcHref);
     set();
     mq.addEventListener('change', set);
+  }
+}
+
+// ── 홈 바로가기 아이콘 움직임 (모양은 css/theme.css 의 q- 애니메이션) ──
+//  · PC(마우스): 아이콘에 마우스를 올리면 한 번 움직임
+//  · 휴대폰: 아이콘 줄이 화면에 들어오면 6개가 차례로 한 번씩
+{
+  const quick = document.querySelector('.quick');
+  if (quick) {
+    // 템플스테이 아이콘에 날릴 낙엽 4장 (오른쪽·왼쪽 위로 휙)
+    const q5 = quick.querySelector('.q5');
+    if (q5) {
+      const LEAF = c => `<svg viewBox="0 0 20 20"><path d="M10 1c2 3 6 4 8 3-1 3 0 6-2 8s-5 1-6 7c-1-6-4-5-6-7S3 7 2 4c2 1 6 0 8-3z" fill="${c}" stroke="rgba(80,40,10,.5)" stroke-width=".8"/><path d="M10 4v15" stroke="rgba(80,40,10,.55)" stroke-width=".8"/></svg>`;
+      [['#D9762B', '34px', '-30px', '220deg'], ['#C8463A', '-36px', '-22px', '-200deg'], ['#E3A33A', '26px', '-44px', '160deg'], ['#B5642A', '-22px', '-46px', '-260deg']]
+        .forEach(([c, x, y, r]) => q5.insertAdjacentHTML('beforeend', `<span class="q-leaf" aria-hidden="true" style="--lx:${x};--ly:${y};--lr:${r}">${LEAF(c)}</span>`));
+    }
+    const play = a => {
+      if (a.classList.contains('q-on')) return;
+      a.classList.add('q-on');
+      setTimeout(() => a.classList.remove('q-on'), 1800);
+    };
+    const items = [...quick.querySelectorAll('a')];
+    if (matchMedia('(hover: hover)').matches) {
+      items.forEach(a => a.addEventListener('mouseenter', () => play(a)));
+    } else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        items.forEach((a, i) => setTimeout(() => play(a), i * 250));
+        io.disconnect();
+      }, { threshold: .5 });
+      io.observe(quick);
+    }
   }
 }
