@@ -168,7 +168,7 @@
             ${subs.map(([id, label]) => `<a class="md-sub" href="${href}#${id}">${label}</a>`).join('')}
           </div>
         </div>`).join('')}
-        <a class="md-my" href="my.html">나의 동참 내역 <span aria-hidden="true">›</span></a>
+        <div class="md-g${here === 'my.html' ? ' cur' : ''}"><a class="md-main md-link" href="my.html"${here === 'my.html' ? ' aria-current="page"' : ''}>나의 동참 내역<i aria-hidden="true"></i></a></div>
       </div>`;
 
     const qNow = new URLSearchParams(location.search).get('q');
@@ -198,7 +198,7 @@
     burger.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
     drawer.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
     // 큰 메뉴(대표 메뉴)만 보이고, 누르면 그 메뉴의 작은 메뉴가 아래로 펼쳐짐 (한 번에 하나만)
-    const mdMains = [...drawer.querySelectorAll('.md-main')];
+    const mdMains = [...drawer.querySelectorAll('button.md-main')];   // 나의 동참 내역(a.md-link)은 펼침 없이 바로 이동
     const openGroup = btn => {
       mdMains.forEach(b => {
         const on = b === btn && b.getAttribute('aria-expanded') !== 'true';

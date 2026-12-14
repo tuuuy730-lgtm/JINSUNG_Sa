@@ -1371,3 +1371,11 @@ body { word-break: keep-all; overflow-wrap: break-word; }
   .f-links a + a::before { content: none; }
 }
 .f-info span { white-space: nowrap; }   /* 항목 하나(예: 종무소 09:00–17:00)가 두 줄로 끊기지 않게 */
+/* 하단 로고: 마크를 키워 글씨 두 줄 높이와 맞춤 */
+.f-logo { gap: 14px; }
+.f-logo img:not(.f-name) { height: 60px; }
+/* 휴대폰 메뉴: 나의 동참 내역도 다른 메뉴 줄과 같은 모양 (펼침 없이 바로 이동, 화살표는 오른쪽 ›) */
+@media (max-width: 67.5em) {
+  .md-main.md-link { text-decoration: none; }
+  .md-main.md-link i { transform: rotate(-45deg); }
+}

@@ -67,3 +67,23 @@ p.eyebrow, .tr-txt h3 small, li > p > small, span.d > em { color: #685A4E !impor
 .bf-kind legend em, .bf-field > span > em { color: #B0452A !important; }
 .tr-chip, .vr-chip { color: #9C3A27 !important; }
 .tr-txt.c-gold .tr-chip, .bs-chip { color: #92580A !important; }
+
+/* ── v1.86 모서리 최소: 카드·상자 4px, 버튼·칩·입력칸 3px (동그란 아이콘·점은 그대로) ── */
+.g-box, .tl-c, .s-quote, .w-cards > div, .w-path, .w-notice,
+.ap-card, .bf-field.bf-sum, .dcal, .dc-grid, .tbl-wrap, .dtable,
+.nb-list, .pl-toc, .pl-demo, .pl-toc ~ section,
+.vr-pic figcaption.vr-360, details > summary { border-radius: 4px !important; }
+.dtable th:first-child { border-radius: 4px 0 0 0 !important; }
+.dtable th:last-child { border-radius: 0 4px 0 0 !important; }
+.ap-go, .tr-chip, .bs-chip, .vr-chip, .chip, .dc-view, .dc-view button,
+.c-big, .c-lunar, .c-sun, .hs-btn, .skip, .aplus,
+.nb-search input, .nb-filters button, .sr-form input, .pl-toc a,
+.pt-tabs a, .tn-tabs a, .tc-num, h3 > em, h3 > b, li > time,
+.vr-bar, .vr-bar i, .bform, .my-form, .popup { border-radius: 3px !important; }
+.bform, .popup { border-radius: 4px !important; }
+
+/* 종무소 전화: 바탕·테두리 없이 진한 글씨만 */
+.top .hcall, .top .hcall:hover { background: none !important; border: 0 !important; box-shadow: none !important; padding-left: 0; padding-right: 0; color: #8E2B25; font-weight: 700; }
+.top .hcall:hover { text-decoration: underline; text-underline-offset: 4px; }
+.top .mcall, .top .mbig, .top .burger, .md-search input, .md-search button { border-radius: 3px !important; }
+.pl-toc ~ section tr, .terms section, .wrap > section:has(> h2) { border-radius: 4px !important; }
