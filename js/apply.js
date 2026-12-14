@@ -41,7 +41,7 @@
         <div class="bd-no"><span class="bd-pill">접수 완료</span><small>접수 번호</small><b>${esc(o.no)}</b></div>
         <dl class="bd-list">${rows}</dl>
         <ul class="bd-next">${after}</ul>
-        <p class="bd-my">접수 번호를 적어 두시면 <a href="my.html?no=${encodeURIComponent(o.no)}">나의 동참 내역</a>에서 언제든 확인하실 수 있습니다.</p>
+        <p class="bd-my">신청인 이름과 연락처만 넣으면 <a href="my.html?no=${encodeURIComponent(o.no)}">나의 동참 내역</a>에서 언제든 확인하실 수 있습니다.</p>
         <div class="bd-btns"><button type="button" class="bd-again">${esc(o.again)}</button><a class="bd-home" href="../index.html">홈으로 이동</a></div>
       </div>`;
     try { localStorage.setItem('jsLastNo', o.no); } catch (e) {}   // 나의 동참 내역 화면에서 번호를 미리 채워 줌

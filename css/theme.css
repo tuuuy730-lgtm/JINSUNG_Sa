@@ -1401,3 +1401,21 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 /* 휴대폰 큰글씨가 켜지면 단추는 '작은글씨' (가를 작게) */
 .top .mbig.is-small .mbig-ga { font-size: .875rem; line-height: 22px; }
 .top .mbig.is-small span { letter-spacing: -.04em; white-space: nowrap; }
+/* 홈 소식 탭 아래: 휴대폰은 왼쪽 쪽 번호(‹ 1 2 ›) + 오른쪽 더보기 단추, PC는 더보기 단추만 */
+.nt-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.nt-foot #nt-more { margin-top: 0; }
+.nt-pager { display: none; }
+@media (max-width: 47.5em) {
+  .nt-pager:not([hidden]) { display: flex; align-items: center; gap: 4px; }
+  .nt-pager button { min-width: 36px; height: 36px; padding: 0 6px; border: 1px solid transparent; border-radius: 3px; background: none; font: inherit; font-size: 1rem; font-weight: 600; color: #5A4C42; cursor: pointer; }
+  .nt-pager button.on { border-color: #8E2B25; color: #8E2B25; font-weight: 800; }
+  .nt-pager button:disabled { color: #C9BFB2; cursor: default; }
+  .nt-foot #nt-more { margin-left: auto; }
+}
+/* 모든 화면: 홈 소식 탭 아래 왼쪽 쪽 번호, 오른쪽 아래 더보기 단추 */
+.nt-pager:not([hidden]) { display: flex; align-items: center; gap: 4px; }
+.nt-pager button { min-width: 36px; height: 36px; padding: 0 6px; border: 1px solid transparent; border-radius: 3px; background: none; font: inherit; font-size: 1rem; font-weight: 600; color: #5A4C42; cursor: pointer; }
+.nt-pager button:hover:not(:disabled):not(.on) { color: #8E2B25; }
+.nt-pager button.on { border-color: #8E2B25; color: #8E2B25; font-weight: 800; }
+.nt-pager button:disabled { color: #C9BFB2; cursor: default; }
+.nt-foot #nt-more { margin-left: auto; align-self: auto; }

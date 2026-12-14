@@ -74,3 +74,4 @@
 @media (max-width: 47.5em) { .my-page .sec-head .pc-br { display: none; } }
 .my-page .my-help h2 { margin: 0 auto 6px; }
 .my-page .my-help h2::after { content: none !important; display: none !important; }
+.my-page .my-count::after { content: none !important; display: none !important; }

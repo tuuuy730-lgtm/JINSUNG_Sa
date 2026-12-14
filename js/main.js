@@ -79,7 +79,39 @@
   if (bar) {
     const tabs = [...bar.querySelectorAll('[role="tab"]')];
     const more = document.getElementById('nt-more');
+    // 목록은 사찰 소식 게시판과 같은 글(js/posts.js)로 4개씩 채우고, 아래 쪽 번호(‹ 1 2 ›)로 넘겨 봄
+    const PER = 4;
+    const posts = window.JS_POSTS || [];
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const pager = document.createElement('nav');
+    pager.className = 'nt-pager';
+    pager.setAttribute('aria-label', '소식 쪽 번호');
+    const foot = document.createElement('div');
+    foot.className = 'nt-foot';
+    more.before(foot);
+    foot.append(pager, more);
+    const listOf = t => document.getElementById(t.getAttribute('aria-controls'));
+    const catOf = t => (t.dataset.more.split('#')[1] || 'notice');
+    const show = (t, page) => {
+      const items = posts.filter(p => p[0] === catOf(t)).sort((a, b) => (b[4] ? 1 : 0) - (a[4] ? 1 : 0) || b[2].localeCompare(a[2]));
+      if (!items.length) { pager.hidden = true; return; }
+      const pages = Math.ceil(items.length / PER);
+      page = Math.min(Math.max(page, 1), pages);
+      listOf(t).innerHTML = items.slice((page - 1) * PER, page * PER)
+        .map(p => `<li><a href="news.html#${p[0]}">${esc(p[1])}</a><time>${p[2]}</time></li>`).join('');
+      pager.hidden = pages < 2;
+      pager.innerHTML =
+        `<button type="button" data-p="${page - 1}" aria-label="이전 쪽"${page === 1 ? ' disabled' : ''}>‹</button>` +
+        Array.from({ length: pages }, (_, i) => `<button type="button" data-p="${i + 1}"${i + 1 === page ? ' class="on" aria-current="page"' : ''}>${i + 1}</button>`).join('') +
+        `<button type="button" data-p="${page + 1}" aria-label="다음 쪽"${page === pages ? ' disabled' : ''}>›</button>`;
+    };
+    pager.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]');
+      if (!b || b.disabled) return;
+      show(tabs.find(t => t.getAttribute('aria-selected') === 'true'), +b.dataset.p);
+    });
     const pick = t => {
+      show(t, 1);
       tabs.forEach(b => {
         const on = b === t;
         b.setAttribute('aria-selected', on);
@@ -97,6 +129,7 @@
         pick(n); n.focus();
       });
     });
+    show(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0], 1);
   }
 }
 

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나의 동참 내역 | 본각산 진성사</title>
-<meta name="description" content="접수 번호와 연락처로 기도·불사·템플스테이 접수 내역과 처리 상태를 확인하실 수 있습니다.">
+<meta name="description" content="신청인 이름과 연락처로 기도·불사·템플스테이 접수 내역과 처리 상태를 확인하실 수 있습니다.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="본각산 진성사">
 <meta property="og:title" content="나의 동참 내역 | 본각산 진성사">
-<meta property="og:description" content="접수 번호와 연락처로 기도·불사·템플스테이 접수 내역을 확인하실 수 있습니다.">
+<meta property="og:description" content="신청인 이름과 연락처로 기도·불사·템플스테이 접수 내역을 확인하실 수 있습니다.">
 <meta property="og:url" content="https://tuuuy730-lgtm.github.io/JINSUNG_Sa/pages/my.html">
 <meta property="og:image" content="https://tuuuy730-lgtm.github.io/JINSUNG_Sa/images/og-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -38,19 +38,19 @@
   </div>
 </div>
 
-<!-- 나의 동참 내역: 접수 번호 + 연락처로 조회 (js/my.js, sql/02_lookup_requests.sql) -->
+<!-- 나의 동참 내역: 신청인 이름 + 연락처로 조회 (js/my.js, sql/03_lookup_by_name.sql) -->
 <main class="band sec my-page" id="content" tabindex="-1">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">MY OFFERINGS</p>
       <h2>나의 동참 내역</h2>
-      <p class="sub">접수하실 때 받은 <b>접수 번호</b>와 <b>연락처</b>를 넣으시면 <br class="pc-br">같은 연락처로 접수하신 기도·불사·템플스테이 내역을 모두 보여 드립니다.</p>
+      <p class="sub">신청하실 때 적으신 <b>이름</b>과 <b>연락처</b>를 넣으시면 <br class="pc-br">기도·불사·템플스테이 접수 내역을 모두 보여 드립니다.</p>
     </div>
 
     <form class="my-form" id="my-form" novalidate>
       <label class="my-field">
-        <span>접수 번호</span>
-        <input type="text" name="no" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예) PR-261214-1234" required>
+        <span>신청인 이름</span>
+        <input type="text" name="who" maxlength="20" autocomplete="name" spellcheck="false" placeholder="예) 김지현" required>
       </label>
       <label class="my-field">
         <span>연락처</span>
@@ -63,8 +63,8 @@
     <section class="my-result" id="my-result" aria-live="polite" hidden></section>
 
     <div class="my-help">
-      <h2>접수 번호를 잊으셨나요?</h2>
-      <p>접수 번호는 신청을 마친 화면에 나옵니다. 번호를 잊으셨으면 <span class="nw">종무소로 전화해 주세요.</span></p>
+      <h2>내역이 보이지 않으시나요?</h2>
+      <p>신청서에 적으신 이름·연락처와 똑같이 넣어 주세요. 그래도 보이지 않으면 <span class="nw">종무소로 전화해 주세요.</span></p>
       <p class="ap-call"><span>종무소</span><i aria-hidden="true"></i><a href="tel:055-000-0000">055-000-0000</a></p>
     </div>
   </div>

@@ -1,6 +1,6 @@
 // 나의 동참 내역 (pages/my.html)
-// 접수 번호 + 연락처를 Supabase 의 jinseong_lookup 함수(sql/02_lookup_requests.sql)에 보내서,
-// 둘이 맞으면 같은 연락처로 접수한 내역을 받아 카드로 보여 준다. 표를 직접 읽지는 않는다.
+// 신청인 이름 + 연락처를 Supabase 의 jinseong_lookup_name 함수(sql/03_lookup_by_name.sql)에 보내서,
+// 둘이 함께 맞는 접수 내역을 받아 카드로 보여 준다. 표를 직접 읽지는 않는다.
 {
   const form = document.getElementById('my-form');
   const out = document.getElementById('my-result');
@@ -17,29 +17,26 @@
   };
   const day = iso => { const d = new Date(iso); return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`; };
 
-  // 접수를 마친 화면에서 넘어오면 번호를 미리 채움 (my.html?no=PR-…), 아니면 이 기기에서 마지막으로 접수한 번호
-  const fromUrl = new URLSearchParams(location.search).get('no');
-  let last = '';
-  try { last = localStorage.getItem('jsLastNo') || ''; } catch (e) {}
-  form.no.value = (fromUrl || last).toUpperCase();
+  // 접수를 마친 화면에서 넘어오면(my.html?no=…) 그 접수 카드를 눈에 띄게 표시
+  const fromNo = (new URLSearchParams(location.search).get('no') || '').toUpperCase();
 
-  const lookup = async (no, tel) => {
+  const lookup = async (name, tel) => {
     if (typeof SUPABASE_URL !== 'string' || typeof SUPABASE_KEY !== 'string') throw new Error('Supabase 설정 없음');
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/jinseong_lookup`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/jinseong_lookup_name`, {
       method: 'POST',
       headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_no: no, p_phone: tel }),
+      body: JSON.stringify({ p_name: name, p_phone: tel }),
     });
     if (!res.ok) throw new Error(`조회 실패 (${res.status}) ${await res.text().catch(() => '')}`);
     return res.json();
   };
 
-  const draw = (rows, no) => {
+  const draw = rows => {
     const cards = rows.map(r => {
       const [kname, kcls] = KIND[r.kind] || ['신청', ''];
       const [sname, snote] = STATUS[r.status] || [r.status, ''];
       const items = Object.entries(r.detail || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v).replace(/\n/g, '<br>')}</dd></div>`).join('');
-      const mine = r.req_no.toUpperCase() === no;
+      const mine = fromNo && r.req_no.toUpperCase() === fromNo;
       return `
         <article class="my-card ${kcls}${mine ? ' is-now' : ''}">
           <header class="mc-head">
@@ -62,24 +59,23 @@
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const no = form.no.value.trim().toUpperCase();
+    const name = form.who.value.replace(/\s/g, '');
     const tel = form.tel.value.trim();
     const digits = tel.replace(/[^0-9]/g, '');
     let msg = '';
-    if (!no) { msg = '접수 번호를 적어 주세요.'; form.no.focus(); }
+    if (!name) { msg = '신청인 이름을 적어 주세요.'; form.who.focus(); }
     else if (digits.length < 9 || digits.length > 11) { msg = '연락처를 바르게 적어 주세요. 예) 010-1234-5678'; form.tel.focus(); }
     error.textContent = msg;
     if (msg) return;
 
     btn.disabled = true; btn.textContent = '찾는 중…';
     try {
-      const rows = await lookup(no, tel);
+      const rows = await lookup(name, tel);
       if (!rows.length) {
         out.hidden = true;
-        error.textContent = '맞는 접수 내역이 없습니다. 접수 번호와 연락처를 다시 확인해 주세요.';
+        error.textContent = '맞는 접수 내역이 없습니다. 신청하실 때 적으신 이름과 연락처를 다시 확인해 주세요.';
       } else {
-        try { localStorage.setItem('jsLastNo', no); } catch (e2) {}
-        draw(rows, no);
+        draw(rows);
       }
     } catch (err) {
       console.warn('[진성사]', err);
