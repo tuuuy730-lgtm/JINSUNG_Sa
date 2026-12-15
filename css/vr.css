@@ -1,54 +1,4 @@
-/* 가상 사찰(vr.html) — 준비 중 안내 한 화면: 왼쪽 글 · 진행 카드, 오른쪽 사진 */
-.vr-ready { background: #FAF6F0; padding: clamp(36px, 5vw, 72px) 20px; }
-.vr-ready .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-
-.vr-tag { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: .875rem; font-weight: 700; letter-spacing: .06em; }
-.vr-tag b { display: flex; align-items: center; gap: 8px; color: #1D5E6E; }
-.vr-tag b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1D5E6E; }
-.vr-tag i { width: 1px; height: 12px; background: #D6C9B6; }
-.vr-tag span { color: #D98A1F; letter-spacing: 0; }
-.vr-chip { display: inline-block; margin: 0 0 16px; padding: 4px 13px; border-radius: 999px; background: #FBE3DE; color: #B5452F; font-size: .875rem; font-weight: 600; }
-.vr-txt h1 { margin: 0 0 18px; font-size: clamp(2.125rem, 3.6vw, 3rem); line-height: 1.25; color: #2A2420; word-break: keep-all; }
-.vr-desc { margin: 0 0 28px; font-size: 1.0625rem; line-height: 1.8; color: #5A4A3E; word-break: keep-all; }
-
-/* 진행 상황 카드 */
-.vr-card { padding: 22px 24px 24px; background: #fff; border: 1px solid #E8DCCB; border-radius: 14px; box-shadow: 0 8px 24px rgba(80, 50, 20, .08); }
-.vr-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-.vr-card h2 { flex: 1; margin: 0; font-family: var(--sans); font-size: 1.1875rem; font-weight: 700; color: #2A2420; }
-.vr-card h2::after { content: none !important; }
-.vr-bar { flex: none; width: 64px; height: 6px; border-radius: 999px; background: #EDE4D8; overflow: hidden; }
-.vr-bar i { display: block; width: 70%; height: 100%; border-radius: inherit; background: #C8463A; }
-.vr-ok { flex: none; width: 22px; height: 22px; fill: none; stroke: #C8463A; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.vr-card p { margin: 0 0 18px; font-size: .9375rem; line-height: 1.75; color: #5A4A3E; word-break: keep-all; }
-.vr-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 6px; background: #C8463A; color: #fff; font-size: 1rem; font-weight: 700; box-shadow: 0 3px 0 #9C3328; transition: background .2s; }
-.vr-btn:hover { background: #B23A2F; color: #fff; text-decoration: none; }
-
-/* 오른쪽 사진: 둥근 모서리 + 네 귀퉁이 흰 꺾쇠 + 오른쪽 아래 360° 표 */
-.vr-pic { position: relative; margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(50, 35, 20, .2); }
-.vr-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 56% 50%; }   /* 가로로 긴 사진이라 양옆이 잘림 → 전각들이 가운데 오게 */
-.vr-corner, .vr-corner::before, .vr-corner::after { position: absolute; pointer-events: none; }
-.vr-corner { inset: 16px; border: 0; }
-.vr-corner::before, .vr-corner::after { content: ""; width: 34px; height: 34px; border: 2px solid rgba(255, 255, 255, .85); }
-.vr-corner::before { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; box-shadow: none; }
-.vr-corner::after { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
-.vr-pic::before, .vr-pic::after { content: ""; position: absolute; z-index: 1; width: 34px; height: 34px; border: 2px solid rgba(255, 255, 255, .85); pointer-events: none; }
-.vr-pic::before { left: 16px; bottom: 16px; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
-.vr-pic::after { content: none; }   /* 오른쪽 아래는 360° 표가 자리함 */
-.vr-360 { position: absolute; z-index: 2; right: 22px; bottom: 22px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 14px; background: rgba(255, 255, 255, .88); border-radius: 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-align: center; }
-.vr-360 b { font-family: var(--sans); font-size: 1.25rem; font-weight: 700; color: #C8463A; line-height: 1.1; }
-.vr-360 svg { width: 40px; height: 12px; fill: none; stroke: #C8463A; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.vr-360 span { margin-top: 4px; font-size: .75rem; font-weight: 600; line-height: 1.4; color: #3A2E26; }
-
-@media (max-width: 47.5em) {
-  .vr-ready .wrap { grid-template-columns: minmax(0, 1fr); }
-  .vr-desc br, .vr-card p br { display: none; }
-  .vr-card-top { flex-wrap: wrap; }
-  .vr-card h2 { flex-basis: 100%; }
-}
-/* 법회·행사, 사찰 소식 첫 화면과 같은 비율: PC에서는 글 쪽을 조금 넓게 */
-@media (min-width: 47.5625em) { .vr-ready .wrap { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); } }
-.vr-btn span { transition: transform .2s; }
-.vr-btn:hover span { transform: translateX(3px); }
+/* 가상 사찰(vr.html) — 순례자 캐릭터가 걸어 다니는 가상 순례 (js/vr.js) */
 
 /* ── 현재 위치 줄 + 안의 메뉴 둥근 버튼 (둘러보기 css/tour.css 와 같은 모양) ── */
 .tour-nav { background: #fff; border-bottom: 1px solid #E8DCCB; }
@@ -72,9 +22,116 @@
 }
 .eh-lead .nw { white-space: nowrap; }   /* 낱말 묶음이 중간에서 갈라지지 않게 */
 
+/* 순례 도장 줄 */
+.vt-stamps { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; padding: 16px 20px; background: #fff; border: 1px solid #E6DAC4; border-radius: 4px; }
+.vs-t { margin: 0; font-size: 1rem; font-weight: 700; color: #2A2420; }
+.vs-t b { color: #8E2B25; }
+.vt-stamps ol { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.vt-stamps li { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.vt-stamps li span { display: grid; place-items: center; width: 42px; height: 42px; border: 2px dashed #D8CDBC; border-radius: 50%; font-family: 'Noto Serif KR', serif; font-size: 1.125rem; font-weight: 700; color: #CFC3B1; }
+.vt-stamps li small { font-size: .75rem; color: #8A7A6E; }
+.vt-stamps li.on span { border: 2px solid #B23A2F; background: #FBEDEA; color: #B23A2F; transform: rotate(-8deg); }
+.vt-stamps li.is-new span { animation: st-in .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes st-in { 0% { transform: scale(2.2) rotate(-20deg); opacity: 0; } 100% { transform: rotate(-8deg); opacity: 1; } }
+.vs-clear { padding: 6px 12px; background: none; border: 1px solid #D8CDBC; border-radius: 3px; font: inherit; font-size: .875rem; color: #7A6A5E; cursor: pointer; }
+.vs-clear:hover { border-color: #8E2B25; color: #8E2B25; }
+@media (max-width: 47.5em) {
+  .vt-stamps { padding: 14px; }
+  .vt-stamps ol { gap: 6px; justify-content: space-between; flex-basis: 100%; }
+  .vt-stamps li span { width: 34px; height: 34px; font-size: 1rem; }
+  .vt-stamps li small { display: none; }
+}
 
-/* v1.80 가상 사찰 '준비 중' 안내: 카드 틀 없앰, 단추는 다른 메뉴 첫 화면 단추와 같은 연한 베이지 · 모서리 최소 · 그림자 없음 · 화살표 없음 */
-.vr-card { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
-.vr-btn { border-radius: 3px; background: #EADCC9; border: 1px solid #CDB08C; box-shadow: none; color: #4A3426; }
-.vr-btn:hover { background: #E1CFB7; border-color: #BF9F78; color: #3A281C; }
-.vr-btn span { display: none; }
+/* ── 3D 가상 순례 화면 ── */
+.v3-sec { background: #FBF7F1; }
+.v3 { position: relative; height: calc(100vh - 150px); height: calc(100svh - 150px); min-height: 520px; max-height: 900px; overflow: hidden; background: #E8D6B8; color: #2A2420; transition: filter .35s; }
+.v3.is-fade .v3-cv { opacity: 0; }
+.v3-cv { display: block; width: 100%; height: 100%; outline: none; touch-action: none; cursor: grab; transition: opacity .3s; }
+.v3-cv:active { cursor: grabbing; }
+.v3:fullscreen, .v3.is-max { height: 100vh; max-height: none; }
+.v3.is-max { position: fixed; inset: 0; z-index: 200; }
+.v3-under { padding-top: 16px; padding-bottom: 28px; }
+
+/* 둥근 반투명 단추 (위 왼쪽 · 위 오른쪽) */
+.v3-tl, .v3-tr { position: absolute; top: 14px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 5px; background: rgba(42, 36, 32, .62); border-radius: 4px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.v3-tl { left: 14px; }
+.v3-tr { right: 14px; }
+.v3-brand { display: flex; align-items: baseline; gap: 6px; margin: 0; padding: 0 10px 0 8px; color: #fff; }
+.v3-brand b { font-family: 'Noto Serif KR', serif; font-size: 1.0625rem; font-weight: 700; }
+.v3-brand span { font-size: .8125rem; color: #E2C9A2; }
+.v3-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); border-radius: 3px; font: inherit; font-size: .9375rem; font-weight: 600; color: #fff; cursor: pointer; }
+.v3-btn:hover { background: rgba(255, 255, 255, .24); }
+.v3-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v3-ic { width: 36px; padding: 0; justify-content: center; }
+.v3-ic .off { display: none; }
+.v3-ic[aria-pressed="false"] .on { display: none; }
+.v3-ic[aria-pressed="false"] .off { display: inline; }
+.v3-help { position: absolute; top: 20px; left: 50%; z-index: 4; margin: 0; transform: translateX(-50%); padding: 5px 12px; background: rgba(42, 36, 32, .5); border-radius: 3px; font-size: .8125rem; color: #fff; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.v3.is-in .v3-help { opacity: 1; }
+
+/* 장소 이동 목록 */
+.v3-list { position: absolute; z-index: 6; left: 14px; top: 64px; width: 230px; max-height: calc(100% - 160px); overflow-y: auto; padding: 6px; background: rgba(255, 251, 244, .97); border: 1px solid #DCCDB4; border-radius: 4px; }
+.v3-list button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 10px; background: none; border: 0; border-radius: 3px; font: inherit; font-size: 1rem; font-weight: 600; color: #2A2420; text-align: left; cursor: pointer; }
+.v3-list button:hover { background: #F3EADC; }
+.v3-list em { width: 22px; font-style: normal; font-size: .8125rem; font-weight: 700; color: #8E2B25; }
+.v3-list small { margin-left: auto; font-size: .75rem; font-weight: 600; color: #1E6B66; }
+
+/* 전각 안내 카드 (왼쪽 아래) */
+.v3-card { position: absolute; z-index: 5; left: 14px; bottom: 96px; width: 330px; max-height: calc(100% - 190px); overflow-y: auto; padding: 18px 18px 16px; background: rgba(255, 251, 244, .97); border: 1px solid #DCCDB4; border-radius: 4px; }
+.v3-card h2 { margin: 0 0 6px; font-size: 1.375rem; line-height: 1.35; color: #2A2420; }
+.v3-card h2::after { content: none !important; }
+.v3-card h2 small { font-size: .9375rem; font-weight: 500; color: #8A7A6E; }
+.vc-eye { margin: 0 0 4px; font-size: .8125rem; font-weight: 700; letter-spacing: .1em; color: #1E6B66; }
+.vc-eye b { color: #8E2B25; letter-spacing: 0; }
+.vc-short { margin: 0 0 12px; font-size: 1rem; font-weight: 600; line-height: 1.55; color: #8E2B25; word-break: keep-all; }
+.vc-text, .vc-more p { margin: 0 0 14px; font-size: .9375rem; line-height: 1.7; color: #5A4A3E; word-break: keep-all; }
+.vc-more img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 10px; border-radius: 3px; }
+.vc-btns { display: flex; gap: 8px; }
+.vc-act, .vc-tog { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 14px; border-radius: 3px; font: inherit; font-size: .9375rem; font-weight: 700; cursor: pointer; text-decoration: none; }
+.vc-act { flex: 1; background: #8E2B25; border: 0; color: #fff; }
+.vc-act:hover { background: #7A241F; color: #fff; text-decoration: none; }
+.vc-tog { background: #fff; border: 1px solid #CDB08C; color: #4A3426; }
+.vc-tog:hover { background: #FBF7F1; text-decoration: none; }
+
+/* 아래 가운데 동작 단추 */
+.v3-acts { position: absolute; z-index: 5; left: 50%; bottom: 14px; display: flex; gap: 4px; padding: 6px; transform: translateX(-50%); background: rgba(42, 36, 32, .62); border-radius: 4px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .4s; }
+.v3.is-in .v3-acts { opacity: 1; pointer-events: auto; }
+.v3-acts button { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 70px; padding: 7px 0 6px; background: none; border: 0; border-radius: 3px; font: inherit; font-size: .875rem; font-weight: 600; color: #fff; cursor: pointer; }
+.v3-acts button:hover { background: rgba(255, 255, 255, .14); }
+.v3-acts svg { width: 24px; height: 24px; fill: none; stroke: #F2D59A; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 알림 */
+.v3-toast { position: absolute; z-index: 7; left: 50%; top: 62px; width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 10px 18px; transform: translate(-50%, -8px); background: rgba(42, 36, 32, .88); border-radius: 3px; color: #fff; font-size: 1rem; line-height: 1.5; text-align: center; word-break: keep-all; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; }
+.v3-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* 입장 화면 */
+.v3-start { position: absolute; z-index: 10; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(180deg, rgba(42, 36, 32, .25), rgba(42, 36, 32, .62)); text-align: center; color: #fff; transition: opacity .6s; }
+.v3-start.is-off { opacity: 0; pointer-events: none; }
+.v3-eye { margin: 0 0 10px; font-size: .875rem; font-weight: 600; letter-spacing: .2em; color: #F2D59A; }
+.v3-start h1 { margin: 0 0 14px; font-family: 'Noto Serif KR', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: #fff; }
+.v3-start h1::after { content: none !important; }
+.v3-desc { margin: 0 0 24px; font-size: 1.0625rem; line-height: 1.75; word-break: keep-all; }
+.v3-go { padding: 15px 46px; background: #8E2B25; border: 0; border-radius: 3px; font: inherit; font-size: 1.1875rem; font-weight: 700; color: #fff; cursor: pointer; }
+.v3-go:hover { background: #7A241F; }
+.v3-how { margin: 18px 0 0; font-size: .875rem; color: rgba(255, 255, 255, .85); word-break: keep-all; }
+.v3-fail { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; font-size: 1.0625rem; line-height: 1.7; color: #4A3426; }
+.v3-fail[hidden] { display: none; }
+
+@media (max-width: 47.5em) {
+  .v3 { height: calc(100svh - 190px); min-height: 480px; }
+  .v3-tl, .v3-tr { top: 10px; }
+  .v3-tl { left: 10px; }
+  .v3-tr { right: 10px; }
+  .v3-brand span { display: none; }
+  .v3-help { top: auto; bottom: 92px; font-size: .75rem; }
+  .v3.is-in .v3-help { animation: v3-hide 1s 6s forwards; }
+  @keyframes v3-hide { to { opacity: 0; } }
+  .v3-toast { top: 58px; font-size: .9375rem; }
+  .v3-list { left: 10px; top: 58px; }
+  .v3-card { left: 10px; right: 10px; bottom: 84px; width: auto; max-height: 52%; padding: 14px; }
+  .v3-card h2 { font-size: 1.1875rem; }
+  .vc-short { margin-bottom: 10px; font-size: .9375rem; }
+  .v3-acts { bottom: 10px; }
+  .v3-acts button { width: 62px; font-size: .8125rem; }
+  .v3-desc br { display: none; }
+}
