@@ -22,25 +22,6 @@
 }
 .eh-lead .nw { white-space: nowrap; }   /* 낱말 묶음이 중간에서 갈라지지 않게 */
 
-/* 순례 도장 줄 */
-.vt-stamps { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; padding: 16px 20px; background: #fff; border: 1px solid #E6DAC4; border-radius: 4px; }
-.vs-t { margin: 0; font-size: 1rem; font-weight: 700; color: #2A2420; }
-.vs-t b { color: #8E2B25; }
-.vt-stamps ol { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; flex: 1; }
-.vt-stamps li { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.vt-stamps li span { display: grid; place-items: center; width: 42px; height: 42px; border: 2px dashed #D8CDBC; border-radius: 50%; font-family: 'Noto Serif KR', serif; font-size: 1.125rem; font-weight: 700; color: #CFC3B1; }
-.vt-stamps li small { font-size: .75rem; color: #8A7A6E; }
-.vt-stamps li.on span { border: 2px solid #B23A2F; background: #FBEDEA; color: #B23A2F; transform: rotate(-8deg); }
-.vt-stamps li.is-new span { animation: st-in .6s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes st-in { 0% { transform: scale(2.2) rotate(-20deg); opacity: 0; } 100% { transform: rotate(-8deg); opacity: 1; } }
-.vs-clear { padding: 6px 12px; background: none; border: 1px solid #D8CDBC; border-radius: 3px; font: inherit; font-size: .875rem; color: #7A6A5E; cursor: pointer; }
-.vs-clear:hover { border-color: #8E2B25; color: #8E2B25; }
-@media (max-width: 47.5em) {
-  .vt-stamps { padding: 14px; }
-  .vt-stamps ol { gap: 6px; justify-content: space-between; flex-basis: 100%; }
-  .vt-stamps li span { width: 34px; height: 34px; font-size: 1rem; }
-  .vt-stamps li small { display: none; }
-}
 
 /* ── 3D 가상 순례 화면 ── */
 .v3-sec { background: #FBF7F1; }
@@ -50,7 +31,6 @@
 .v3-cv:active { cursor: grabbing; }
 .v3:fullscreen, .v3.is-max { height: 100vh; max-height: none; }
 .v3.is-max { position: fixed; inset: 0; z-index: 200; }
-.v3-under { padding-top: 16px; padding-bottom: 28px; }
 
 /* 둥근 반투명 단추 (위 왼쪽 · 위 오른쪽) */
 .v3-tl, .v3-tr { position: absolute; top: 14px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 5px; background: rgba(42, 36, 32, .62); border-radius: 4px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -62,6 +42,7 @@
 .v3-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); border-radius: 3px; font: inherit; font-size: .9375rem; font-weight: 600; color: #fff; cursor: pointer; }
 .v3-btn:hover { background: rgba(255, 255, 255, .24); }
 .v3-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v3-btn[hidden] { display: none; }
 .v3-ic { width: 36px; padding: 0; justify-content: center; }
 .v3-ic .off { display: none; }
 .v3-ic[aria-pressed="false"] .on { display: none; }
@@ -86,9 +67,11 @@
 .vc-short { margin: 0 0 12px; font-size: 1rem; font-weight: 600; line-height: 1.55; color: #8E2B25; word-break: keep-all; }
 .vc-text, .vc-more p { margin: 0 0 14px; font-size: .9375rem; line-height: 1.7; color: #5A4A3E; word-break: keep-all; }
 .vc-more img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 10px; border-radius: 3px; }
-.vc-btns { display: flex; gap: 8px; }
+.vc-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .vc-act, .vc-tog { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 14px; border-radius: 3px; font: inherit; font-size: .9375rem; font-weight: 700; cursor: pointer; text-decoration: none; }
 .vc-act { flex: 1; background: #8E2B25; border: 0; color: #fff; }
+.vc-act, .vc-tog { white-space: nowrap; }
+.vc-full { flex-basis: 100%; }
 .vc-act:hover { background: #7A241F; color: #fff; text-decoration: none; }
 .vc-tog { background: #fff; border: 1px solid #CDB08C; color: #4A3426; }
 .vc-tog:hover { background: #FBF7F1; text-decoration: none; }
@@ -122,7 +105,7 @@
   .v3-tl, .v3-tr { top: 10px; }
   .v3-tl { left: 10px; }
   .v3-tr { right: 10px; }
-  .v3-brand span { display: none; }
+  .v3-brand { display: none; }
   .v3-help { top: auto; bottom: 92px; font-size: .75rem; }
   .v3.is-in .v3-help { animation: v3-hide 1s 6s forwards; }
   @keyframes v3-hide { to { opacity: 0; } }

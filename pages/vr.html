@@ -39,7 +39,7 @@
   </nav>
 </div>
 
-<!-- 3D 가상 순례: 순례자 캐릭터로 진성사 경내를 걸어 다니며 참배 (css/vr.css, js/lib/three.min.js, js/vr.js) -->
+<!-- 3D 가상 순례: 순례자 캐릭터로 진성사 경내를 걸어 다니고, 법당 안에 들어가 참배 (css/vr.css, js/lib/three.min.js, js/vr.js) -->
 <main class="v3-sec" id="content" tabindex="-1">
   <div class="v3" id="temple">
     <canvas class="v3-cv" id="v3-cv" tabindex="0" aria-label="진성사 3D 가상 경내. 바닥을 누르면 그곳으로 걸어갑니다."></canvas>
@@ -47,6 +47,7 @@
     <div class="v3-tl">
       <p class="v3-brand"><b>진성사</b><span>가상 순례</span></p>
       <button type="button" class="v3-btn" id="v3-places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg>장소 이동</button>
+      <button type="button" class="v3-btn" id="v3-out" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>법당 나가기</button>
     </div>
     <div class="v3-tr">
       <button type="button" class="v3-btn v3-ic" id="v3-sound" aria-pressed="true" aria-label="소리 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
@@ -68,16 +69,13 @@
     <div class="v3-start" id="v3-start">
       <p class="v3-eye">VIRTUAL TEMPLE</p>
       <h1>진성사 가상 순례</h1>
-      <p class="v3-desc">순례자가 되어 각운샘에서 산신각까지 경내를 직접 걸어 보세요. <br>전각 여덟 곳에서 참배하면 순례 도장이 모입니다.</p>
+      <p class="v3-desc">순례자가 되어 바다가 내려다보이는 경내를 직접 걸어 보세요. <br>대웅전·관음전·산신각은 안으로 들어가 참배할 수 있습니다.</p>
       <button type="button" class="v3-go" id="v3-go">입장하기</button>
       <p class="v3-how">바닥을 누르면 걸어가고, 끌면 둘러보고, 휠·두 손가락으로 확대합니다.</p>
     </div>
     <p class="v3-fail" id="v3-fail" hidden>이 기기에서는 3D 화면을 열 수 없습니다. 최신 크롬·사파리·엣지 브라우저에서 열어 주세요.</p>
   </div>
 
-  <div class="wrap v3-under">
-    <div class="vt-stamps" id="vt-stamps" aria-label="순례 도장"></div>
-  </div>
 </main>
 
 <footer class="band foot"></footer>
