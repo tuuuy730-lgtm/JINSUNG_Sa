@@ -1,5 +1,6 @@
 // 진성사 소식 글 목록 (사찰 소식 게시판 js/news.js 와 홈 소식 탭 js/main.js 가 함께 씀)
-// 글을 더하거나 고치려면 이 목록만 바꾸면 됩니다. (맨 위가 최신 글)
+// 글은 관리자 페이지(pages/admin.html)에서 쓰고 고칩니다. 그 글은 Supabase 의 jinseong_posts 표에 저장되고,
+// 페이지가 열리면 아래 불러오기가 그 글로 바꿔 보여 줍니다. 아래 목록은 Supabase 를 못 불러올 때 쓰는 예비 글입니다.
 //   [분류('notice' 공지 | 'event' 행사 | 'news' 사찰 소식), 제목, 날짜, 본문 문단들, 맨 위 고정(true면 📌)]
 window.JS_POSTS = [
     ['news', '천일기도 100일 회향 법회를 봉행했습니다', '2026.12.14', [
@@ -44,3 +45,22 @@ window.JS_POSTS = [
     ['notice', '종무소 운영 시간 변경 안내', '2026.09.01', [
       '9월부터 종무소 운영 시간이 오전 9시부터 오후 5시까지로 바뀝니다. 점심시간(12시~1시)에는 기도 접수가 어렵습니다.']],
 ];
+
+// 관리자 페이지에서 쓴 글(Supabase jinseong_posts)을 불러와 위 목록을 바꾸고, 'jsposts' 신호를 보냄
+// (게시판·홈 소식 탭이 이 신호를 받아 다시 그림). 못 불러오면 위 예비 글이 그대로 보입니다.
+// 관리자 글은 안전하게 글자로만 보여 주고, [글자](주소) 모양만 링크로 바꿉니다.
+window.JS_POST_HTML = s => String(s)
+  .replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+  .replace(/\[([^\]\n]+)\]\(((?:https?:\/\/|[a-z0-9_-]+\.html)[^)\s]*)\)/gi, '<a href="$2">$1</a>')
+  .replace(/\n/g, '<br>');
+if (typeof SUPABASE_URL === 'string' && typeof SUPABASE_KEY === 'string') {
+  fetch(`${SUPABASE_URL}/rest/v1/jinseong_posts?select=cat,title,post_date,body,pinned&order=post_date.desc,id.desc`, { headers: { apikey: SUPABASE_KEY } })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('소식 글 ' + r.status)))
+    .then(rows => {
+      if (!Array.isArray(rows) || !rows.length) return;
+      const list = rows.map(r => [r.cat, r.title, r.post_date.replace(/-/g, '.'), (r.body || []).map(window.JS_POST_HTML), !!r.pinned]);
+      window.JS_POSTS.splice(0, window.JS_POSTS.length, ...list);
+      document.dispatchEvent(new Event('jsposts'));
+    })
+    .catch(e => console.warn('[진성사]', e));
+}

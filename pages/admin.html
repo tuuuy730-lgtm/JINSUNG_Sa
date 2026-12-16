@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 | 본각산 진성사</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<meta name="theme-color" content="#7A3B1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<!-- 진성사 관리자 페이지: 메뉴 어디에도 링크하지 않는 숨은 주소. 비밀번호는 Supabase 안에서 확인 (sql/04_admin.sql, js/admin.js) -->
+
+<!-- 1. 비밀번호 화면 -->
+<main class="ad-lock" id="lock">
+  <form class="ad-lock-box" id="lock-form" novalidate>
+    <p class="ad-brand">本覺山 <b>진성사</b></p>
+    <h1>관리자</h1>
+    <label class="ad-field">
+      <span>관리자 비밀번호</span>
+      <input type="password" name="key" autocomplete="current-password" maxlength="100" required autofocus>
+    </label>
+    <button type="submit" class="ad-btn ad-main">들어가기</button>
+    <p class="ad-err" role="alert"></p>
+    <a class="ad-home" href="home.html">홈페이지로 돌아가기</a>
+  </form>
+</main>
+
+<!-- 2. 관리 화면 -->
+<div class="ad-app" id="app" hidden>
+  <header class="ad-top">
+    <p class="ad-brand">本覺山 <b>진성사</b> <span>관리자</span></p>
+    <nav class="ad-tabs" role="tablist" aria-label="관리 메뉴">
+      <button type="button" role="tab" aria-selected="true" data-tab="req">신청서 관리 <i id="newCount" hidden></i></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="post">소식 글 관리</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="set">설정</button>
+    </nav>
+    <div class="ad-top-r">
+      <a href="home.html" target="_blank" rel="noopener">홈페이지 보기</a>
+      <button type="button" id="logout">나가기</button>
+    </div>
+  </header>
+
+  <!-- 2-1. 신청서 관리 -->
+  <section class="ad-panel" id="tab-req">
+    <div class="ad-head">
+      <h2>신청서 관리</h2>
+      <p>기도·불사·템플스테이 신청서입니다. 상태를 바꾸면 신도님의 ‘나의 동참 내역’에도 바로 보입니다.</p>
+    </div>
+    <div class="ad-sum" id="sum"></div>
+    <div class="ad-tools">
+      <div class="ad-seg" id="kindSeg" role="group" aria-label="종류">
+        <button type="button" data-k="" aria-pressed="true">전체</button>
+        <button type="button" data-k="prayer" aria-pressed="false">기도</button>
+        <button type="button" data-k="bulsa" aria-pressed="false">불사</button>
+        <button type="button" data-k="stay" aria-pressed="false">템플스테이</button>
+      </div>
+      <form class="ad-search" id="reqSearch" role="search">
+        <input type="search" placeholder="이름 · 연락처 · 접수 번호" aria-label="신청서 찾기">
+        <button type="submit" class="ad-btn">찾기</button>
+      </form>
+      <button type="button" class="ad-btn ad-line" id="reload">새로 고침</button>
+      <button type="button" class="ad-btn ad-line" id="csv">엑셀로 받기</button>
+    </div>
+    <div class="ad-table-wrap">
+      <table class="ad-table">
+        <thead><tr><th>접수일</th><th>종류</th><th>신청인</th><th>연락처</th><th>접수 번호</th><th>상태</th><th><span class="sr">자세히</span></th></tr></thead>
+        <tbody id="reqRows"></tbody>
+      </table>
+    </div>
+    <p class="ad-empty" id="reqEmpty" hidden>맞는 신청서가 없습니다.</p>
+  </section>
+
+  <!-- 2-2. 소식 글 관리 -->
+  <section class="ad-panel" id="tab-post" hidden>
+    <div class="ad-head ad-head-row">
+      <div>
+        <h2>소식 글 관리</h2>
+        <p>여기서 쓴 글이 홈페이지 ‘사찰 소식’ 게시판과 홈 소식 탭에 바로 올라갑니다.</p>
+      </div>
+      <button type="button" class="ad-btn ad-main" id="newPost">+ 새 글 쓰기</button>
+    </div>
+
+    <form class="ad-editor" id="postForm" hidden novalidate>
+      <h3 id="editorTitle">새 글 쓰기</h3>
+      <div class="ad-row">
+        <label class="ad-field"><span>분류</span>
+          <select name="cat"><option value="notice">공지</option><option value="event">행사</option><option value="news">사찰 소식</option></select>
+        </label>
+        <label class="ad-field"><span>날짜</span><input type="date" name="date" required></label>
+        <label class="ad-check"><input type="checkbox" name="pinned"> <span>맨 위에 고정</span></label>
+      </div>
+      <label class="ad-field"><span>제목</span><input type="text" name="title" maxlength="100" required></label>
+      <label class="ad-field"><span>본문</span>
+        <textarea name="body" rows="9" placeholder="문단과 문단 사이는 한 줄을 띄워 주세요.&#10;&#10;링크는 [보이는 글자](주소) 모양으로 적습니다. 예) [템플스테이 안내](stay.html)"></textarea>
+      </label>
+      <div class="ad-btns">
+        <button type="submit" class="ad-btn ad-main">올리기</button>
+        <button type="button" class="ad-btn ad-line" id="cancelPost">취소</button>
+      </div>
+      <p class="ad-err" role="alert"></p>
+    </form>
+
+    <ul class="ad-posts" id="postList"></ul>
+  </section>
+
+  <!-- 2-3. 설정 -->
+  <section class="ad-panel" id="tab-set" hidden>
+    <div class="ad-head">
+      <h2>설정</h2>
+      <p>관리자 비밀번호를 바꿉니다. 바꾸면 다른 기기에서 열어 둔 관리자 화면은 다시 들어와야 합니다.</p>
+    </div>
+    <form class="ad-editor ad-pass" id="passForm" novalidate>
+      <label class="ad-field"><span>새 비밀번호 (8자 이상)</span><input type="password" name="p1" autocomplete="new-password" maxlength="100"></label>
+      <label class="ad-field"><span>새 비밀번호 한 번 더</span><input type="password" name="p2" autocomplete="new-password" maxlength="100"></label>
+      <div class="ad-btns"><button type="submit" class="ad-btn ad-main">비밀번호 바꾸기</button></div>
+      <p class="ad-err" role="alert"></p>
+    </form>
+  </section>
+</div>
+
+<p class="ad-toast" id="toast" role="status" aria-live="polite"></p>
+
+<script src="../js/supabase-config.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // 사찰 소식 게시판: 분류 버튼 · 검색 · 쪽 번호 · 제목을 누르면 내용 펼침
-// 글을 더하거나 고치려면 js/posts.js 의 목록만 바꾸면 됩니다.
+// 글은 관리자 페이지(pages/admin.html)에서 쓰고 고칩니다. (불러오기: js/posts.js)
 {
   const POSTS = window.JS_POSTS || [];   // 글 목록은 js/posts.js
   const NAME = { notice: '공지', event: '행사', news: '사찰 소식' };
@@ -92,4 +92,5 @@
     if (d) { d.open = true; d.closest('li').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
   addEventListener('hashchange', pick);
+  document.addEventListener('jsposts', draw);   // 관리자 글(Supabase)을 불러오면 다시 그림
 }

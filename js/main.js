@@ -115,8 +115,10 @@
       const pages = Math.ceil(items.length / PER);
       page = Math.min(Math.max(page, 1), pages);
       listOf(t).innerHTML = items.slice((page - 1) * PER, page * PER)
-        .map(p => `<li><a href="news.html#${p[0]}">${esc(p[1])}</a><time>${p[2]}</time></li>`).join('');
-      pager.hidden = pages < 2;
+        .map(p => `<li><a href="news.html#${p[0]}">${esc(p[1])}</a><time>${p[2]}</time></li>`).join('')
+        // 마지막 쪽 글이 4개보다 적어도 빈 줄로 채워서, 옆 사진과 목록 높이가 줄어들지 않게 함
+        + '<li class="nt-blank" aria-hidden="true">&nbsp;</li>'.repeat(PER - Math.min(PER, items.length - (page - 1) * PER));
+      pager.style.visibility = pages < 2 ? 'hidden' : '';   // 쪽 번호가 없어도 자리는 남겨 높이가 그대로
       pager.innerHTML =
         `<button type="button" data-p="${page - 1}" aria-label="이전 쪽"${page === 1 ? ' disabled' : ''}>‹</button>` +
         Array.from({ length: pages }, (_, i) => `<button type="button" data-p="${i + 1}"${i + 1 === page ? ' class="on" aria-current="page"' : ''}>${i + 1}</button>`).join('') +
@@ -147,6 +149,7 @@
       });
     });
     show(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0], 1);
+    document.addEventListener('jsposts', () => show(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0], 1));
   }
 }
 
