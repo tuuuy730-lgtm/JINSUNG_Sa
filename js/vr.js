@@ -38,7 +38,6 @@
     const t = pmrem.fromScene(s, .03).texture; g.dispose(); return t;
   }
   const ENV_OUT = makeEnv(0xCFE0EA, 0xE6E0D0, 0x55553F, [[5, 8, 5, 6, 6, 0xFFFFFF]]);
-  const ENV_IN = makeEnv(0x3A2618, 0x86592F, 0x40281A, [[0, 2, 9, 5, 4, 0xFFF0D8], [0, 6, -9, 7, 3, 0xFFC872], [-9, 4, 0, 3, 5, 0xFFE8C0], [9, 4, 0, 3, 5, 0xFFE8C0]]);
   const camera = new T.PerspectiveCamera(55, 1, 0.1, 1800);
 
   /* ── 그림 무늬(캔버스로 만드는 질감) ── */
@@ -217,24 +216,6 @@
     g.fillStyle = '#2A2420'; g.beginPath(); g.arc(52, 464, 4, 0, 7); g.arc(68, 464, 4, 0, 7); g.fill();
   });
 
-  // 열린 문 너머 법당 안 모습 (어두운 마루, 연등 불빛, 가운데 금빛 불상)
-  const glimpseTex = canvasTex(256, 256, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2A1810'); gr.addColorStop(.75, '#3E2414'); gr.addColorStop(1, '#5A3418');
-    g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    const gl = g.createRadialGradient(w / 2, h * .45, 6, w / 2, h * .45, 110); gl.addColorStop(0, 'rgba(255,214,120,.95)'); gl.addColorStop(.5, 'rgba(200,140,50,.45)'); gl.addColorStop(1, 'rgba(120,60,20,0)');
-    g.fillStyle = gl; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#F3C766'; g.beginPath(); g.ellipse(w / 2, h * .62, 46, 20, 0, 0, 7); g.fill();
-    g.beginPath(); g.moveTo(w / 2 - 34, h * .62); g.quadraticCurveTo(w / 2, h * .2, w / 2 + 34, h * .62); g.fill();
-    g.beginPath(); g.arc(w / 2, h * .33, 15, 0, 7); g.fill();
-    g.fillStyle = '#7A2A20'; g.fillRect(w * .1, h * .7, w * .8, h * .08);
-    ['#F7C9D6', '#F4D27A', '#FFFFFF', '#F3A6BC'].forEach((c, i) => { for (let k = 0; k < 4; k++) { g.fillStyle = c; g.beginPath(); g.arc(20 + k * 62 + i * 14, 18 + i * 9, 7, 0, 7); g.fill(); } });
-  });
-  const glimpseSide = canvasTex(128, 128, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#24150E'); gr.addColorStop(1, '#4A2C16');
-    g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    ['#F7C9D6', '#F4D27A', '#FFFFFF'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(25 + i * 38, 16 + (i % 2) * 10, 6, 0, 7); g.fill(); });
-    g.fillStyle = 'rgba(255,200,120,.25)'; g.fillRect(0, h * .55, w, h * .45);
-  });
   // 향 연기
   const smokeTex = canvasTex(64, 64, (g, w, h) => {
     const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
@@ -298,29 +279,43 @@
     return grp;
   }
 
-  /* 기단 + 기둥 + 문살 + 단청 + 지붕을 갖춘 전각 (앞이 +z 쪽). opendoor: 가운데 문이 열려 안이 보임 */
+  /* 기단 + 기둥 + 문살 + 단청 + 지붕을 갖춘 전각 (앞이 +z 쪽). shell: 안으로 걸어 들어가는 법당 */
   function hall(o) {
-    const { w, d, h, ph = 1, ov = 1.6, cols = 3, rh = h * .75, lift = 1, sign, opendoor, rm } = o;
+    const { w, d, h, ph = 1, ov = 1.6, cols = 3, rh = h * .75, lift = 1, sign, rm } = o;
     const g = new T.Group();
     g.add(box(w + 2.4, ph, d + 2.4, mat.stone, 0, ph / 2, 0));
     g.add(box(w + 2.5, .12, d + 2.5, M(0xDAD2C2), 0, ph, 0));
     const steps = Math.max(2, Math.round(ph / .3));
     for (let i = 0; i < steps; i++) g.add(box(3, ph * (steps - i) / steps, .45, mat.stone2, 0, ph * (steps - i) / steps / 2, d / 2 + 1.42 + i * .45));
     const bay = w / cols, y1 = ph + h / 2;
+    if (o.shell) {   // 안으로 걸어 들어가는 법당: 벽은 법당 안쪽 벽이 대신하고, 바깥에는 꽃살문·열린 가운데 문·기둥만
+      const { doorW, doorH } = o.shell, F = d / 2 + .3;
+      for (let i = 0; i < cols; i++) {
+        const x = -w / 2 + bay * (i + .5);
+        if (i === (cols - 1) / 2) continue;
+        g.add(box(bay - .45, doorH, .08, mat.door, x, ph + doorH / 2 + .05, F + .04));
+      }
+      if (cols === 1) [-1, 1].forEach(s => { const pw = (w - doorW) / 2 - .5; if (pw > .8) g.add(box(pw, doorH * .55, .08, mat.door, s * (doorW / 2 + .25 + pw / 2), ph + doorH * .55, F + .04)); });
+      g.add(box(doorW + .3, .2, .2, mat.wood, 0, ph + doorH + .1, F + .08));                 // 문 위 인방
+      g.add(box(doorW + .3, .12, .5, mat.wood, 0, ph + .06, F - .1));                        // 문지방
+      [-1, 1].forEach(s => {
+        g.add(box(.16, doorH, .22, mat.wood, s * (doorW / 2 + .08), ph + doorH / 2, F + .06));   // 문설주
+        const hinge = new T.Group(); hinge.position.set(s * doorW / 2, ph + doorH / 2 + .05, F + .1);
+        hinge.add(box(doorW / 2, doorH - .1, .07, mat.door, -s * doorW / 4, 0, 0));
+        hinge.rotation.y = s * 1.42; g.add(hinge);
+      });
+      for (let i = 0; i <= cols; i++) { const x = -w / 2 + bay * i; [F + .14, -F - .14].forEach(z => g.add(cyl(.26, .28, h, mat.pillar, x, y1, z, 12))); }
+      [-1, 1].forEach(s => g.add(cyl(.26, .28, h, mat.pillar, s * (w / 2 + .14), y1, 0, 12)));
+      g.add(box(w + 1, .5, d + 1, mat.dan, 0, ph + h - .05, 0));
+      g.add(box(w + 1.02, .12, d + 1.02, mat.gold, 0, ph + h - .32, 0));
+      g.add(roof(w + .6, d + .6, ph + h + .1, rh, ov, lift, .55, rm || mat.roof));
+      if (sign) { const s = new T.Mesh(new T.PlaneGeometry(3.4, 1.05), new T.MeshBasicMaterial({ map: signTex(sign) })); s.position.set(0, ph + h - .9, F + .55); g.add(s); }
+      return shadow(g);
+    }
     g.add(box(w, h, d, mat.wall, 0, y1, 0));
     for (let i = 0; i < cols; i++) {
-      const x = -w / 2 + bay * (i + .5), mid = i === (cols - 1) / 2, dw = bay - .5, dh = h * .78;
-      if (!opendoor) { g.add(box(dw, dh, .1, mat.door, x, ph + h * .4, d / 2 + .06)); continue; }
-      // 문을 활짝 열어 둠: 안쪽 모습(가운데는 불단의 금빛)이 보이고, 문짝은 경첩에서 바깥으로 젖혀짐
-      const ins = new T.Mesh(new T.PlaneGeometry(dw, dh), new T.MeshBasicMaterial({ map: mid ? glimpseTex : glimpseSide }));
-      ins.position.set(x, ph + h * .4, d / 2 + .055); g.add(ins);
-      g.add(box(dw + .12, .12, .14, mat.wood, x, ph + h * .4 + dh / 2, d / 2 + .1));
-      g.add(box(dw + .12, .1, .16, mat.wood, x, ph + .05, d / 2 + .12));   // 문지방
-      [-1, 1].forEach(s => {
-        const hinge = new T.Group(); hinge.position.set(x + s * dw / 2, ph + h * .4, d / 2 + .1);
-        const leaf = box(dw / 2, dh, .07, mat.door, -s * dw / 4, 0, 0); hinge.add(leaf);
-        hinge.rotation.y = s * 1.35; g.add(hinge);
-      });
+      const x = -w / 2 + bay * (i + .5), dw = bay - .5, dh = h * .78;
+      g.add(box(dw, dh, .1, mat.door, x, ph + h * .4, d / 2 + .06));
     }
     for (let i = 0; i <= cols; i++) {
       const x = -w / 2 + bay * i;
@@ -594,16 +589,21 @@
     block(x, z, cfg.w / 2 + 1.2, cfg.d / 2 + 1.2);
     block(x, z + cfg.d / 2 + 1.2 + (cfg.ph || 1) * .8, 1.5, (cfg.ph || 1) * .8);   // 앞 계단
   }
-  // 안으로 들어가는 법당: 문 앞 계단과 기단 위 문턱까지 걸어 올라갈 수 있고, 열린 문에 닿으면 안으로 들어감
+  // 안으로 걸어 들어가는 법당: 기단·벽·열린 문만 막고, 안쪽 마루는 마당처럼 걸어 다님 (안 꾸밈은 뒤에서 채움)
   const DOORS = [];
   function roomHallAt(cfg, x, z, place) {
     put(hall(cfg), x, z, place);
-    const fw = cfg.w / 2 + 1.2, d2 = cfg.d / 2, fd = d2 + 1.2, ph = cfg.ph || 1;
+    const W = cfg.w, D = cfg.d, ph = cfg.ph || 1, m = 1.2, dh = cfg.shell.doorW / 2;
     const len = Math.max(2, Math.round(ph / .3)) * .45;
-    OUT.walls.push([x - fw, x + fw, z - fd, z + d2], [x - fw, x - 1.15, z + d2, z + fd], [x + 1.15, x + fw, z + d2, z + fd]);
-    OUT.levels.push([x - 1.15, x + 1.15, z + d2, z + fd + .02, ph]);
-    OUT.ramps.push([x - 1.5, x + 1.5, z + fd, z + fd + len, ph]);
-    DOORS.push({ id: place, x, z: z + d2, ph, out: [x, z + fd + len + 1.4] });
+    OUT.walls.push(
+      [x - W / 2 - m, x + W / 2 + m, z - D / 2 - m, z - D / 2 - .2],   // 뒷벽
+      [x - W / 2 - m, x - W / 2 - .2, z - D / 2 - m, z + D / 2 + m],   // 옆벽
+      [x + W / 2 + .2, x + W / 2 + m, z - D / 2 - m, z + D / 2 + m],
+      [x - W / 2 - m, x - dh, z + D / 2 + .15, z + D / 2 + m],         // 앞벽 (가운데 문만 열림)
+      [x + dh, x + W / 2 + m, z + D / 2 + .15, z + D / 2 + m]);
+    OUT.levels.push([x - W / 2 - m, x + W / 2 + m, z - D / 2 - m, z + D / 2 + m + .02, ph + .06]);
+    OUT.ramps.push([x - 1.5, x + 1.5, z + D / 2 + m, z + D / 2 + m + len, ph]);
+    DOORS.push({ id: place, x, z: z + D / 2, ph, dw: cfg.shell.doorW, dh: cfg.shell.doorH, box: [x - W / 2 - m, x + W / 2 + m, z - D / 2 - m, z + D / 2 + m + len], out: [x, z + D / 2 + m + len + 1.4] });
   }
   // 돌 기단(난간·앞 계단): 위로 올라가 걸을 수 있음
   function terrace(x, z, w, d, h, sw = 3) {
@@ -672,23 +672,23 @@
   // 가운데: 탑 마당 · 대웅전
   put(pagoda(3, 1), 2, -4, 'tower');
   block(2, -4, 1.8, 1.8);
-  roomHallAt({ w: 16, d: 9, h: 5.4, ph: 1.6, cols: 5, sign: '大雄殿', lift: 1.4, opendoor: true }, 2, -19.5, 'daeung');
+  roomHallAt({ w: 20, d: 14, h: 8, ph: 1.6, cols: 5, sign: "大雄殿", lift: 1.6, rh: 4.6, ov: 1.9, shell: { doorW: 3.5, doorH: 4 } }, 2, -22, "daeung");
   // 왼쪽: 관음전(초록 지붕) · 요사채 · 종무소 · 그 밖의 전각
-  roomHallAt({ w: 11, d: 7, h: 4.2, ph: 1, cols: 3, sign: '觀音殿', lift: 1.1, opendoor: true, rm: mat.roofG }, -30, 10.5, 'gwaneum');
+  roomHallAt({ w: 14, d: 10, h: 7, ph: 1, cols: 3, sign: "觀音殿", lift: 1.3, rh: 3.8, ov: 1.7, rm: mat.roofG, shell: { doorW: 3.4, doorH: 3.8 } }, -30, 10.5, "gwaneum");
   hallAt({ w: 7, d: 5, h: 3.2, ph: .6, cols: 3, sign: '宗務所', lift: .8, rh: 2.4 }, -34, 27);
   hallAt({ w: 12, d: 6, h: 3.4, ph: .6, cols: 4, sign: '寮舍', lift: .8 }, -17, 27);
   // 장식용 전각은 줄이고 꼭 필요한 법당만 둠 (그 자리는 소나무·단풍 숲)
-  roomHallAt({ w: 5.5, d: 4.2, h: 3.2, ph: .8, cols: 1, sign: '山神閣', lift: .8, rh: 2.4, opendoor: true }, 30, -29, 'sansin');
+  roomHallAt({ w: 7, d: 6, h: 5, ph: .8, cols: 1, sign: "山神閣", lift: 1, rh: 2.8, ov: 1.4, shell: { doorW: 3, doorH: 3.3 } }, 30, -29, "sansin");
   // 뒤 오른쪽 육각 누각: 바다를 내려다보는 자리
   {
-    const nH = terrace(15, -31, 9, 9, 1.2);
+    const nH = terrace(19, -31, 9, 9, 1.2);
     const g = new T.Group();
-    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; g.add(cyl(.2, .22, 3.6, mat.pillar, Math.cos(a) * 2.8, 1.8, Math.sin(a) * 2.8, 8)); block(15 + Math.cos(a) * 2.8, -31 + Math.sin(a) * 2.8, .25, .25); }
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; g.add(cyl(.2, .22, 3.6, mat.pillar, Math.cos(a) * 2.8, 1.8, Math.sin(a) * 2.8, 8)); block(19 + Math.cos(a) * 2.8, -31 + Math.sin(a) * 2.8, .25, .25); }
     const ring6 = new T.Mesh(new T.CylinderGeometry(3.15, 3.15, .45, 6, 1, true), mat.dan); ring6.position.y = 3.55; g.add(ring6);
     const r6 = new T.Mesh(new T.ConeGeometry(4.6, 2.6, 6), mat.roof); r6.position.y = 5.0; g.add(r6);
     g.add(cyl(.08, .14, .9, mat.gold, 0, 6.6, 0, 6));
     for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + Math.PI / 6, c = box(.25, .6, .25, mat.ridge, Math.cos(a) * 4.3, 3.95, Math.sin(a) * 4.3); c.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); g.add(c); }
-    g.position.set(15, nH, -31);
+    g.position.set(19, nH, -31);
     out.add(shadow(g));
     g.userData.place = 'nugak'; OUT.objs.push(g);
   }
@@ -719,7 +719,7 @@
     rope.rotation.order = 'YXZ'; rope.rotation.y = -Math.atan2(dz, dx); rope.rotation.z = Math.PI / 2; out.add(rope);
     for (let i = 1; i < n; i++) {
       const t = i / n, c = LAMPS[(i + n) % LAMPS.length];
-      const l = new T.Mesh(lampGeo, new T.MeshLambertMaterial({ color: c, emissive: c, emissiveIntensity: .45 }));
+      const l = new T.Mesh(lampGeo, new T.MeshLambertMaterial({ color: c, emissive: c, emissiveIntensity: 1.25 }));
       l.scale.set(1, .85, 1); l.position.set(x1 + dx * t, y - .55, z1 + dz * t);
       l.add(cyl(.03, .03, .4, mat.gold, 0, -.55, 0, 4));
       out.add(l);
@@ -728,8 +728,8 @@
   for (let z = 56; z > 40; z -= 6) { lampLine(-1.4, z, -1.4, z - 6, 6); lampLine(5.4, z, 5.4, z - 6, 6); }
 
   /* 나무: 경내 군데군데 + 진입로 양옆 숲 */
-  const PLACES_AT = { gate: [2, 66], cw: [2, 38.5], sp: [19.6, 33], bell: [28, 21], dae: [2, -10], gw: [-30, 18], sa: [30, -23], nu: [15, -24] };
-  const near = (x, z, m) => OUT.walls.some(([a, b, c, d]) => x > a - m && x < b + m && z > c - m && z < d + m);
+  const PLACES_AT = { gate: [2, 66], cw: [2, 38.5], sp: [19.6, 33], bell: [28, 21], dae: [2, -10], gw: [-30, 19.5], sa: [30, -22], nu: [19, -24] };
+  const near = (x, z, m) => OUT.walls.concat(DOORS.map(o => o.box)).some(([a, b, c, d]) => x > a - m && x < b + m && z > c - m && z < d + m);
   [[-3, -11], [8, 1.5], [-4, 4], [9, -14], [-12, -9], [13, -16], [-6, 24], [-26, 21], [-38, 18], [-38, -4], [-36, -24], [-7, -36], [9, -24],
     [38, -26], [26, -14], [35, 24], [17, 34], [-12, 35], [-30, 34], [-3, -26], [26, 3], [-12, 2], [10, 9], [40, -36], [-40, -36],
     [-28, 2], [-36, 4], [-10, -18], [-30, -22], [-24, 34], [12, 28], [33, 31], [40, 18], [27, -36], [8, -38], [-2, 20], [-26, -6], [14, -2], [24, 18], [-36, 32], [39, -8], [-14, 18], [7, 22]].forEach(([x, z], i) => {
@@ -950,8 +950,7 @@
   function candle(sc, x, y, z, light) {
     sc.add(cyl(.12, .2, .7, mat.gold, x, y + .35, z, 8));
     sc.add(cyl(.07, .07, .5, M(0xFFFDF5), x, y + .95, z, 8));
-    const f = ball(.06, new T.MeshBasicMaterial({ color: 0xFFC35A }), x, y + 1.27, z, 1, 1.8, 1); sc.add(f);
-    if (light) { const l = new T.PointLight(0xFFB560, .7, 9, 2); l.position.set(x, y + 1.5, z); sc.add(l); }
+    const f = ball(.06, new T.MeshBasicMaterial({ color: new T.Color(0xFFC35A).multiplyScalar(5) }), x, y + 1.27, z, 1, 1.8, 1); sc.add(f);
   }
   function fruit(sc, x, y, z, c) { for (let l = 0; l < 4; l++) for (let i = 0; i < 4 - l; i++) sc.add(ball(.12, M(c), x + (i - (3 - l) / 2) * .22, y + .12 + l * .19, z)); }
   function vase(sc, x, y, z) {
@@ -964,17 +963,13 @@
   function taken(R, x, z) { R.seats.forEach(s => { if (Math.hypot(s.x - x, s.z - z) < .3) { s.free = false; R.objs.splice(R.objs.indexOf(s.m), 1); } }); }
   // 공간 하나(법당)를 만듦: 바닥 · 벽 · 꽃살 창 · 보 · 단청 천장 · 연등 · 방석
   function makeRoom(id, c) {
-    const R = { id, scene: new T.Scene(), walls: [], pick: [], objs: [], levels: [], ramps: [], npcs: [], seats: [], W: c.W, D: c.D, H: c.H };
+    const R = { id, scene: new T.Group(), walls: [], pick: [], objs: [], levels: [], ramps: [], npcs: [], seats: [], W: c.W, D: c.D, H: c.H };
     const sc = R.scene, W = c.W, D = c.D, H = c.H;
-    sc.background = new T.Color(0x1E1510);
-    sc.environment = ENV_IN;
-    sc.add(new T.AmbientLight(0xFFE6C8, .26));
-    sc.add(new T.HemisphereLight(0xFFF1DA, 0x3A2416, .26));
-    const ml = new T.PointLight(0xFFE2B0, .55, W * 2, 1.5); ml.position.set(0, H - 1.5, D * .15); sc.add(ml);
-    const fl = new T.DirectionalLight(0xFFF3DD, .32); fl.position.set(0, H, D); sc.add(fl);
+    // 법당 안은 지붕 그늘이라 어둑함: 불단 쪽을 비추는 따뜻한 등 하나
+    const ml = new T.PointLight(0xFFD9A0, c.lamp || .9, Math.max(W, D) * 1.6, 1.2); ml.position.set(0, H - 1.2, -D * .1); sc.add(ml);
     // 바닥 마루
     const pt = plankTex.clone(); pt.needsUpdate = true; pt.repeat.set(W / 4, D / 4);
-    flat(W, D, M(0xFFFFFF, { map: pt }), 0, 0, 0, 0, sc, R.pick);
+    flat(W, D, M(0xFFFFFF, { map: pt }), 0, 0, .012, 0, sc, R.pick);
     // 벽: 아래는 나무 판, 위는 흰 벽 / 옆벽은 빛이 비치는 꽃살창
     const wallM = M(0xEADBB8), panel = M(0x6B3E22);
     sc.add(box(W, H, .3, wallM, 0, H / 2, -D / 2 - .15));
@@ -986,7 +981,7 @@
       win.position.set(s * (W / 2 - .02), H * .42, D * .14); win.rotation.y = -s * Math.PI / 2; sc.add(win);
     });
     // 앞벽: 가운데 열린 문(바깥 빛), 양옆 꽃살문
-    const doorW = 3.2;
+    const doorW = c.doorW, doorH = c.doorH;
     [-1, 1].forEach(s => {
       const pw = (W - doorW) / 2;
       sc.add(box(pw, H, .3, wallM, s * (doorW / 2 + pw / 2), H / 2, D / 2 + .15));
@@ -994,13 +989,11 @@
       const dp = new T.Mesh(new T.PlaneGeometry(pw - .6, H * .55), new T.MeshBasicMaterial({ map: lt }));
       dp.position.set(s * (doorW / 2 + pw / 2), H * .32, D / 2 - .02); dp.rotation.y = Math.PI; sc.add(dp);
     });
-    sc.add(box(doorW, H - 3.4, .3, wallM, 0, 3.4 + (H - 3.4) / 2, D / 2 + .15));
-    const lightDoor = new T.Mesh(new T.PlaneGeometry(doorW, 3.4), new T.MeshBasicMaterial({ color: 0xFFF6E2 }));
-    lightDoor.position.set(0, 1.7, D / 2 + .32); lightDoor.rotation.y = Math.PI; sc.add(lightDoor);
-    const doorTrim = box(doorW + .3, .25, .4, M(0x6B3E1E), 0, 3.45, D / 2); sc.add(doorTrim);
+    sc.add(box(doorW, H - doorH, .3, wallM, 0, doorH + (H - doorH) / 2, D / 2 + .15));
+    sc.add(box(doorW + .3, .25, .4, M(0x6B3E1E), 0, doorH + .05, D / 2));
     // 기둥 (벽 둘레 + 안쪽 높은 기둥)
     const cols = Math.round(W / 4.5);
-    for (let i = 0; i <= cols; i++) { const x = -W / 2 + W * i / cols; [-D / 2 + .25, D / 2 - .25].forEach(z => { if (z < 0 && Math.abs(x) < W * .3) return; sc.add(cyl(.28, .3, H, mat.pillar, x, H / 2, z, 12)); }); }
+    for (let i = 0; i <= cols; i++) { const x = -W / 2 + W * i / cols; [-D / 2 + .25, D / 2 - .25].forEach(z => { if (z < 0 ? Math.abs(x) < W * .3 : Math.abs(x) < doorW / 2 + .5) return; sc.add(cyl(.28, .3, H, mat.pillar, x, H / 2, z, 12)); }); }
     [-1, 1].forEach(s => { [-D / 2 + .25, D / 2 - .25].forEach(z => sc.add(cyl(.28, .3, H, mat.pillar, s * (W / 2 - .25), H / 2, z, 12))); });
     if (c.inner) c.inner.forEach(([x, z]) => { sc.add(cyl(.34, .36, H, mat.pillar, x, H / 2, z, 12)); block(x, z, .4, .4, R.walls); });
     // 단청 보 · 천장
@@ -1010,10 +1003,11 @@
     const ct = ceilTex(c.ceil || '#2E6B5E', c.ring || '#3F8F7A'); ct.repeat.set(W / 2.4, D / 2.4);
     const ceil = new T.Mesh(new T.PlaneGeometry(W, D), new T.MeshLambertMaterial({ map: ct }));
     ceil.rotation.x = Math.PI / 2; ceil.position.y = H; sc.add(ceil);
+    R.mark = sc.children.length;   // 여기까지는 건물(바닥·벽·기둥·천장), 아래부터는 안 꾸밈(가까이 있을 때만 그림)
     // 매달린 연등
     if (c.lamps) {
       const [nx, nz, cols2] = c.lamps, N = nx * nz;
-      const im = new T.InstancedMesh(new T.SphereGeometry(.36, 12, 10), new T.MeshBasicMaterial({ color: 0xFFFFFF }), N);
+      const im = new T.InstancedMesh(new T.SphereGeometry(.36, 12, 10), new T.MeshBasicMaterial({ color: new T.Color(1.7, 1.6, 1.45) }), N);
       const tag = new T.InstancedMesh(new T.BoxGeometry(.13, .5, .01), new T.MeshBasicMaterial({ color: 0xFFFBEF }), N);
       const m4 = new T.Matrix4(), cc = new T.Color();
       let n = 0;
@@ -1033,9 +1027,9 @@
       for (let r = 0; r < rows; r++) for (let i = 0; i < per; i++) {
         const x = (i - (per - 1) / 2) * 1.5;
         if (Math.abs(x) < .9) continue;
-        const cm = new T.Mesh(new T.BoxGeometry(1, .1, 1, 1, 1, 1), new T.MeshStandardMaterial({ color: col, roughness: .95 }));
+        const cm = new T.Mesh(new T.BoxGeometry(1, .1, 1, 1, 1, 1), new T.MeshStandardMaterial({ color: col, roughness: .95, envMapIntensity: .25 }));
         cm.position.set(x, .05, z0 + r * 1.7); cm.receiveShadow = true; sc.add(cm);
-        cm.add(box(.84, .03, .84, new T.MeshStandardMaterial({ color: new T.Color(col).multiplyScalar(.82), roughness: .95 }), 0, .06, 0));
+        cm.add(box(.84, .03, .84, new T.MeshStandardMaterial({ color: new T.Color(col).multiplyScalar(.82), roughness: .95, envMapIntensity: .25 }), 0, .06, 0));
         const seat = { x, z: z0 + r * 1.7, m: cm, free: true };
         cm.userData.seat = seat; R.seats.push(seat); R.objs.push(cm);
       }
@@ -1050,26 +1044,26 @@
   const ROOMS = {};
   const ROOM_CFG = {
     daeung: {
-      W: 24, D: 17, H: 9, ceil: '#2E6B5E', ring: '#3F8F7A', lamps: [8, 3, [0xF3A6BC, 0xF7C9D6, 0xF4D27A, 0xA8D5B0, 0xFFFFFF, 0xF08FA8]], mats: [4, 10, 0x8C8F9A, -1.3], lookY: 2.4,
+      W: 20, D: 14, H: 8, doorW: 3.5, doorH: 4, lamp: 1.1, ceil: "#2E6B5E", ring: "#3F8F7A", lamps: [7, 2, [0xF3A6BC, 0xF7C9D6, 0xF4D27A, 0xA8D5B0, 0xFFFFFF, 0xF08FA8]], mats: [4, 10, 0x8C8F9A, -1.3], lookY: 2.4,
       inner: [[-7.6, -2.6], [7.6, -2.6]], spot: [0, -1.4], face: [0, -8.5],
       build(R) {
         const sc = R.scene, D = R.D, bz = -D / 2;
         // 후불탱화
-        const tg = new T.Mesh(new T.PlaneGeometry(16, 6.6), new T.MeshLambertMaterial({ map: tangTex, emissive: 0x140804 }));
-        tg.position.set(0, 4.9, bz + .03); sc.add(tg);
+        const tg = new T.Mesh(new T.PlaneGeometry(15, 5.6), new T.MeshLambertMaterial({ map: tangTex, emissive: 0x140804 }));
+        tg.position.set(0, 4.3, bz + .03); sc.add(tg);
         // 불단 (조각한 나무 단)
         const at = altarTex('#7A4426', '#D9B25A');
         sc.add(box(15.5, 1.5, 3.4, new T.MeshLambertMaterial({ map: at }), 0, .75, bz + 2.1));
         sc.add(box(15.9, .14, 3.7, mat.gold, 0, 1.52, bz + 2.1));
         // 삼존불 + 광배
         const c0 = buddha(1.45, 'buddha'); c0.position.set(0, 1.55, bz + 2.1); sc.add(c0);
-        sc.add(halo(6.2, 7.2, 0, 4.85, bz + .6));
+        sc.add(halo(5.6, 6.4, 0, 4.5, bz + .6));
         [-1, 1].forEach(s => { const b = buddha(.95, 'bosal'); b.position.set(s * 4.9, 1.55, bz + 2.3); sc.add(b); sc.add(halo(3.8, 4.6, s * 4.9, 3.9, bz + .9)); });
         // 닫집 (부처님 위 화려한 지붕)
         const bm = new T.MeshLambertMaterial({ map: beamTex });
-        sc.add(box(6.6, .9, 3.2, bm, 0, 8.0, bz + 2.2));
-        sc.add(box(7, .25, 3.6, mat.gold, 0, 7.45, bz + 2.2));
-        for (let i = 0; i < 9; i++) { const cn = new T.Mesh(new T.ConeGeometry(.12, .5, 6), mat.gold); cn.rotation.x = Math.PI; cn.position.set(-3.2 + i * .8, 7.1, bz + 3.95); sc.add(cn); }
+        sc.add(box(6.6, .9, 3.2, bm, 0, 7.3, bz + 2.2));
+        sc.add(box(7, .25, 3.6, mat.gold, 0, 6.75, bz + 2.2));
+        for (let i = 0; i < 9; i++) { const cn = new T.Mesh(new T.ConeGeometry(.12, .5, 6), mat.gold); cn.rotation.x = Math.PI; cn.position.set(-3.2 + i * .8, 6.45, bz + 3.95); sc.add(cn); }
         // 원불 벽 (양옆)
         [-1, 1].forEach(s => {
           const tw = new T.Mesh(new T.PlaneGeometry(4.6, 5.4), new T.MeshLambertMaterial({ map: thousandTex, emissive: 0x1A0E04 }));
@@ -1083,16 +1077,16 @@
         [[-6.8, 1.52], [6.8, 1.52], [-4.3, .9], [4.3, .9]].forEach(([x, y], i) => vase(sc, x, y, i < 2 ? bz + 3.2 : bz + 4.6));
         [-3.2, -1.6, 1.6, 3.2].forEach(x => fruit(sc, x, 1.52, bz + 3.6, pickOf([0xE8892F, 0xE8C23A, 0xC2403A, 0xF3E3B5])));
         // 기도하는 스님들 (가운데 길은 비워 둠)
-        [[-2.25, .4], [-3.75, .4], [-5.25, .4], [2.25, .4], [3.75, .4], [5.25, .4], [-3.75, 2.1], [-5.25, 2.1], [3.75, 2.1], [5.25, 2.1]].forEach(([x, z]) => {
+        [[-2.25, .4], [-3.75, .4], [-5.25, .4], [2.25, .4], [3.75, .4], [5.25, .4]].forEach(([x, z]) => {
           const m = monk(); m.position.set(x, 0, z); m.rotation.y = Math.PI; sc.add(m); R.npcs.push(m); taken(R, x, z); block(x, z, .5, .5, R.walls);
         });
-        block(0, bz + 2.6, 8.4, 2.8, R.walls);
+        block(0, bz + 2.3, 8.4, 2.5, R.walls);
         c0.userData.place = 'daeung'; R.objs.push(c0);
       },
     },
     gwaneum: {
-      W: 18, D: 13, H: 8, ceil: '#24605C', ring: '#2F8F86', lamps: [5, 2, [0xFFFFFF, 0xF7C9D6, 0xF4D27A]], mats: [3, 8, 0xD9B45A, .7], lookY: 3.4,
-      spot: [0, 0], face: [0, -6.5],
+      W: 14, D: 10, H: 7, doorW: 3.4, doorH: 3.8, ceil: "#24605C", ring: "#2F8F86", lamps: [4, 2, [0xFFFFFF, 0xF7C9D6, 0xF4D27A]], mats: [2, 8, 0xD9B45A, .7], lookY: 3.4,
+      spot: [0, .9], face: [0, -6.5],
       build(R) {
         const sc = R.scene, D = R.D, bz = -D / 2;
         // 천불 벽 (뒤 · 양옆)
@@ -1109,38 +1103,55 @@
         sc.add(box(8.6, 1.6, 3.4, new T.MeshLambertMaterial({ map: at }), 0, .8, bz + 2.2));
         sc.add(box(9, .16, 3.7, M(0xE9E4DA), 0, 1.62, bz + 2.2));
         // 관세음보살 (보관을 쓰고 오른손에 연꽃) + 큰 불꽃 광배
-        const g0 = buddha(1.6, 'gwaneum'); g0.position.set(0, 1.7, bz + 2.2); sc.add(g0);
-        sc.add(halo(7, 7.4, 0, 4.9, bz + .45));
+        const g0 = buddha(1.35, "gwaneum"); g0.position.set(0, 1.7, bz + 2.2); sc.add(g0);
+        sc.add(halo(5.6, 6, 0, 4, bz + .45));
         // 촛대 · 꽃 · 향로
         sc.add(box(3.4, .8, 1, M(0x8A5A34), 0, .4, bz + 4.5));
         burner(sc, 0, .8, bz + 4.5); R.burner = [0, 1.2, bz + 4.5];
         candle(sc, -1.1, 1.62, bz + 3.7, true); candle(sc, 1.1, 1.62, bz + 3.7, true);
         [-3.6, 3.6].forEach(x => vase(sc, x, 1.62, bz + 3.4));
         [-1, 1].forEach(s => { const m = monk(); m.position.set(s * 3.75, 0, .7); m.rotation.y = Math.PI; sc.add(m); R.npcs.push(m); taken(R, s * 3.75, .7); block(s * 3.75, .7, .5, .5, R.walls); });
-        block(0, bz + 2.6, 4.8, 2.6, R.walls);
+        block(0, bz + 2.4, 4.8, 2.4, R.walls);
         g0.userData.place = 'gwaneum'; R.objs.push(g0);
       },
     },
     sansin: {
-      W: 10, D: 9, H: 6, ceil: '#2E6B5E', ring: '#B5452F', mats: [1, 4, 0x8C8F9A, -.6], lookY: 2.1,
-      spot: [0, -.6], face: [0, -4.5],
+      W: 7, D: 6, H: 5, doorW: 3, doorH: 3.3, lamp: .7, ceil: "#2E6B5E", ring: "#B5452F", mats: [1, 4, 0x8C8F9A, -.6], lookY: 2.1,
+      spot: [0, -.2], face: [0, -4.5],
       build(R) {
         const sc = R.scene, bz = -R.D / 2;
-        const p = new T.Mesh(new T.PlaneGeometry(4.3, 5), new T.MeshLambertMaterial({ map: sanshinTex, emissive: 0x100804 }));
-        p.position.set(0, 3.3, bz + .05); sc.add(p);
+        const p = new T.Mesh(new T.PlaneGeometry(3.4, 3.9), new T.MeshLambertMaterial({ map: sanshinTex, emissive: 0x100804 }));
+        p.position.set(0, 2.8, bz + .05); sc.add(p);
         sc.add(box(5, 1.0, 1.6, new T.MeshLambertMaterial({ map: altarTex('#7A4426', '#D9B25A') }), 0, .5, bz + 1.1));
         candle(sc, -1.6, 1, bz + 1.2, true); candle(sc, 1.6, 1, bz + 1.2, false);
         burner(sc, 0, 1, bz + 1.3); R.burner = [0, 1.4, bz + 1.3];
         fruit(sc, -.8, 1, bz + 1.1, 0xE8892F); fruit(sc, .8, 1, bz + 1.1, 0xC2403A);
-        block(0, bz + 1, 2.8, 1.2, R.walls);
+        block(0, bz + 1, 2.8, 1, R.walls);
         p.userData.place = 'sansin'; R.objs.push(p);
       },
     },
   };
-  function room(id) {
-    if (!ROOMS[id]) { const c = ROOM_CFG[id], R = makeRoom(id, c); c.build(R); R.spot = c.spot; R.face = c.face; R.lookY = c.lookY || 2; ROOMS[id] = R; }
-    return ROOMS[id];
-  }
+  // 법당 안 꾸밈을 바깥 전각 속에 그대로 넣음: 문을 지나 마당처럼 걸어 들어감 (좌표는 경내 좌표로 바꿔 둠)
+  OUT.npcs = [];
+  DOORS.forEach(d => {
+    const c = ROOM_CFG[d.id], R = makeRoom(d.id, c); c.build(R);
+    const ox = d.x, oz = d.z - c.D / 2, oy = d.ph + .06;
+    Object.assign(R, { ox, oz, oy, lookY: c.lookY || 2, door: d });
+    R.scene.position.set(ox, oy, oz); out.add(R.scene);
+    const det = new T.Group(); R.scene.children.slice(R.mark).forEach(o => det.add(o)); R.scene.add(det); R.detail = det;
+    R.center = new T.Vector3(ox, oy + 2, oz);
+    R.scene.traverse(o => { if (o.isMesh) { o.receiveShadow = true; o.castShadow = false; } });   // 작은 물건은 그림자를 만들지 않음 (가벼움)
+    R.scene.children.forEach(o => { if (o.isMesh && o !== det) o.castShadow = true; });
+    R.walls.forEach(([a, b, cc, dd]) => OUT.walls.push([a + ox, b + ox, cc + oz, dd + oz]));
+    R.seats.forEach(s => { s.x += ox; s.z += oz; });
+    R.spot = [c.spot[0] + ox, c.spot[1] + oz]; R.face = [c.face[0] + ox, c.face[1] + oz];
+    R.spawn = [R.spawn[0] + ox, R.spawn[1] + oz];
+    R.box = [ox - c.W / 2, ox + c.W / 2, oz - c.D / 2, oz + c.D / 2];
+    R.pick.forEach(p => OUT.pick.push(p)); R.objs.forEach(o => OUT.objs.push(o)); R.npcs.forEach(n => OUT.npcs.push(n));
+    ROOMS[d.id] = R;
+  });
+  const room = id => ROOMS[id];
+  const roomAt = (x, z) => Object.values(ROOMS).find(R => x > R.box[0] && x < R.box[1] && z > R.box[2] && z < R.box[3] - .2) || null;
 
   /* ── 장소: 서는 자리(x, z)와 바라볼 곳(fx, fz). room: 안으로 들어가는 법당 ── */
   const PLACES = {
@@ -1165,21 +1176,21 @@
       short: '대웅전 앞마당에 선, 진성사에서 가장 오래된 탑',
       text: '조선 초에 세운 화강암 탑으로, 임진왜란의 불길 속에서도 무너지지 않았습니다. 기단에는 활짝 핀 연꽃이 새겨져 있습니다.',
       act: '탑돌이 하기', done: '소원을 품고 탑을 한 바퀴 천천히 돌았습니다.' },
-    daeung:   { x: 2, z: -10.2, fx: 2, fz: -19.5, name: '대웅전', han: '大雄殿', kind: '법당', room: true, img: '대웅전_암봉_바다.jpg',
+    daeung:   { x: 2, z: -10.2, fx: 2, fz: -22, name: '대웅전', han: '大雄殿', kind: '법당', room: true, img: '대웅전_암봉_바다.jpg',
       short: '석가모니 부처님을 모신 진성사의 중심 법당',
       inShort: '가운데 석가모니 부처님, 양옆에 두 보살님을 모셨습니다. 빈 방석을 누르면 가서 앉습니다.',
       text: '1664년 다시 지은 건물로, 연꽃과 모란을 새긴 꽃살문과 2026년에 새로 칠한 단청이 아름답습니다. 하루 세 번 예불이 올려집니다.',
       act: '삼배 올리기', done: '부처님께 정성껏 세 번 절을 올렸습니다.', hello: '대웅전 안입니다. 부처님 앞으로 걸어가 삼배를 올려 보세요.' },
-    gwaneum:  { x: -30, z: 18.6, fx: -30, fz: 10.5, name: '관음전', han: '觀音殿', kind: '법당', room: true, img: '관음전_정면.jpg',
+    gwaneum:  { x: -30, z: 19.4, fx: -30, fz: 10.5, name: '관음전', han: '觀音殿', kind: '법당', room: true, img: '관음전_정면.jpg',
       short: '자비의 관세음보살을 모신 기도 공간',
       inShort: '연꽃을 든 관세음보살님과 천 분의 작은 부처님을 모셨습니다. 빈 방석을 누르면 가서 앉습니다.',
       text: '세상의 소리를 들어 주는 관세음보살께 가족의 평안을 비는 기도가 이곳에서 올려집니다.',
       act: '소원 연등 올리기', done: '가족의 평안을 비는 연등 하나가 법당 위로 떠올랐습니다.', hello: '관음전 안입니다. 관세음보살님께 소원 연등을 올려 보세요.' },
-    nugak:    { x: 15, z: -31, fx: 15, fz: -80, name: '누각', kind: '전망', img: '누각_바다_전망.jpg',
+    nugak:    { x: 19, z: -31, fx: 19, fz: -80, name: '누각', kind: '전망', img: '누각_바다_전망.jpg',
       short: '경내 끝 언덕, 바다를 내려다보는 육각 누각',
       text: '계곡 너머로 바다와 섬들이 한눈에 내려다보입니다. 예불을 마친 스님들이 잠시 쉬어 가는 자리입니다.',
       act: '바다 바라보기', done: '계곡 너머로 펼쳐진 바다를 한참 바라보았습니다.' },
-    sansin:   { x: 30, z: -23.4, fx: 30, fz: -29, name: '산신각', han: '山神閣', kind: '법당', room: true, img: '사찰_가을_암벽.jpg',
+    sansin:   { x: 30, z: -22, fx: 30, fz: -29, name: '산신각', han: '山神閣', kind: '법당', room: true, img: '사찰_가을_암벽.jpg',
       short: '경내 안쪽 언덕에 산신을 모신 작은 전각',
       inShort: '소나무 아래 호랑이와 함께 앉은 산신 탱화를 모셨습니다. 빈 방석을 누르면 가서 앉습니다.',
       text: '본각산을 지키는 산신을 모셨습니다. 산길을 오가는 이들의 무사함을 빕니다.',
@@ -1192,7 +1203,7 @@
   let SP = OUT;   // 지금 있는 공간 (바깥 경내 또는 법당 안)
   char.position.set(PLACES.gate.x, 0, PLACES.gate.z);
   char.rotation.y = Math.PI; char.userData.turn = Math.PI;
-  const look = new T.Vector3(), want = new T.Vector3();
+  const look = new T.Vector3(), want = new T.Vector3(), lookCur = new T.Vector3();
 
   function heightAt(x, z) {
     if (SP !== OUT) return 0;
@@ -1292,8 +1303,7 @@
   const face = (fx, fz) => { char.userData.turn = Math.atan2(fx - char.position.x, fz - char.position.z); };
   function goPlace(id) {
     const p = PLACES[id];
-    if (SP !== OUT) return;
-    if (p.room) { const d = DOORS.find(o => o.id === id); S.armDoor = true; walkTo(d.x, d.z + .5); return; }   // 열린 문까지 걸어가면 저절로 들어감
+    if (p.room) { enter(id); return; }   // 법당: 열린 문으로 걸어 들어가 부처님 앞쪽까지
     walkTo(p.x, p.z, () => face(p.fx, p.fz));
   }
 
@@ -1305,41 +1315,22 @@
     stage.classList.add('is-fade');
     setTimeout(() => { fn(); S.snap = true; stage.classList.remove('is-fade'); fading = false; }, 280);
   }
-  function setSpace(sp) {
-    SP = sp;
-    sp.scene.add(char); sp.scene.add(ring);
-    S.path = []; S.then = null; S.busy = false; S.anim = null; S.tour = false;
-    floats.forEach(f => f.m.parent && f.m.parent.remove(f.m)); floats.length = 0;
-    outBtn.hidden = sp === OUT;
-    cardId = null; showCard(null);
-  }
-  function enter(id) {
-    if (!PLACES[id].room || fading) return;
-    swap(() => {
-      const R = room(id);
-      setSpace(R);
-      S.room = id; S.armExit = false; S.sit = false;
-      // 문지방 안쪽에서 시작해 몇 걸음 걸어 들어옴
-      char.position.set(0, 0, R.bounds[3] - .15);
-      char.rotation.y = Math.PI; char.userData.turn = Math.PI;
-      S.yaw = 0; S.pitch = .3;
-      walkTo(R.spawn[0], R.spawn[1]);
-      toast(PLACES[id].hello);
-    });
+  // 법당 들어가기 · 나오기: 화면 전환 없이 그대로 걸어서 (jump: 장소 목록에서 바로 옮겨 감)
+  function enter(id, jump) {
+    const R = ROOMS[id]; if (!R || S.busy) return;
+    if (jump) {
+      swap(() => {
+        char.position.set(R.spawn[0], R.oy, R.spawn[1]);
+        char.rotation.y = Math.PI; char.userData.turn = Math.PI;
+        S.yaw = 0; S.pitch = .3; S.path = [];
+      });
+      return;
+    }
+    walkTo(R.spawn[0], R.spawn[1], () => face(R.face[0], R.face[1]));
   }
   function exit() {
-    if (!S.room || fading) return;
-    const id = S.room, d = DOORS.find(o => o.id === id);
-    swap(() => {
-      setSpace(OUT);
-      S.room = null; S.sit = false; S.armDoor = false;
-      // 열린 문 앞 기단 위에서 나와 계단을 내려감
-      char.position.set(d.x, d.ph, d.z + .6);
-      char.rotation.y = 0; char.userData.turn = 0;
-      S.yaw = 0; S.pitch = .42;
-      walkTo(d.out[0], d.out[1]);
-      toast('');
-    });
+    const R = ROOMS[S.room]; if (!R || S.busy) return;
+    walkTo(R.door.out[0], R.door.out[1]);
   }
   outBtn.addEventListener('click', exit);
 
@@ -1385,21 +1376,21 @@
     const stick = cyl(.01, .012, .24, wood, 0, -.34, .1, 6); stick.rotation.x = 1.2; J.el[1].add(stick);
     PROPS.mok = [mk, stick];
     const inc = cyl(.008, .008, .34, M(0x8A4A2A), 0, -.38, .08, 5); inc.rotation.x = .9; J.el[1].add(inc);
-    inc.add(ball(.014, new T.MeshBasicMaterial({ color: 0xFF7A30 }), 0, .17, 0));
+    inc.add(ball(.014, new T.MeshBasicMaterial({ color: new T.Color(0xFF7A30).multiplyScalar(4) }), 0, .17, 0));
     PROPS.inc = inc;
     [mk, stick, inc].forEach(m => { m.visible = false; });
   }
   const smokes = [];
   function offerIncense() {
     if (S.busy || !S.room) return;
-    const R = SP;
+    const R = ROOMS[S.room];
     if (Math.hypot(char.position.x - R.spot[0], char.position.z - R.spot[1]) > .4) { walkTo(R.spot[0], R.spot[1], () => { face(R.face[0], R.face[1]); setTimeout(offerIncense, 200); }); return; }
     face(R.face[0], R.face[1]);
     doAct('incense', () => toast('향 한 자루를 사르어 올렸습니다. 향 연기가 법당 안에 은은히 퍼집니다.'));
     S.anim.mid = () => {   // 향로에 향을 꽂음
       const [x, y, z] = R.burner, sx = x + (Math.random() - .5) * .14;
       const st = cyl(.01, .01, .42, M(0x8A4A2A), sx, y + .18, z, 5);
-      st.add(ball(.016, new T.MeshBasicMaterial({ color: 0xFF7A30 }), 0, .21, 0));
+      st.add(ball(.016, new T.MeshBasicMaterial({ color: new T.Color(0xFF7A30).multiplyScalar(4) }), 0, .21, 0));
       R.scene.add(st);
       smokes.push({ sc: R.scene, x: sx, y: y + .4, z, t: 0, acc: 0, puffs: [] });
     };
@@ -1407,11 +1398,10 @@
   const floats = [];
   function floatLamp() {
     const c = LAMPS[Math.floor(Math.random() * LAMPS.length)];
-    const l = new T.Mesh(lampGeo, new T.MeshBasicMaterial({ color: c, transparent: true }));
+    const l = new T.Mesh(lampGeo, new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(2.4), transparent: true }));
     l.scale.set(1, .85, 1);
     l.position.set(char.position.x, char.position.y + 2.4, char.position.z);
-    l.add(new T.PointLight(0xFFB566, 1.2, 8));
-    SP.scene.add(l); floats.push({ m: l, t: 0, y0: l.position.y, top: SP === OUT ? 99 : SP.H - 1 });
+    out.add(l); floats.push({ m: l, t: 0, y0: l.position.y, top: S.room ? ROOMS[S.room].oy + ROOMS[S.room].H - 1 : 99 });
   }
   let bellSwing = 0, hitT = -1;
   const ripples = [];
@@ -1421,7 +1411,7 @@
     const finish = () => { toast(p.done); showCard(id, true); };
     // 법당 안: 먼저 부처님 앞 자리로 걸어감
     if (S.room) {
-      const R = SP;
+      const R = ROOMS[S.room];
       if (Math.hypot(char.position.x - R.spot[0], char.position.z - R.spot[1]) > .4) { walkTo(R.spot[0], R.spot[1], () => { face(R.face[0], R.face[1]); setTimeout(() => pray(id), 250); }); return; }
       face(R.face[0], R.face[1]);
       if (id === 'daeung') doAct('bow', finish, 3);   // 무릎 꿇고 큰절 세 번
@@ -1497,9 +1487,9 @@
     const id = b.dataset.id, p = PLACES[id];
     toggleList(false);
     if (S.busy || !S.entered) return;
-    if (p.room) { enter(id); return; }
+    if (p.room) { enter(id, true); return; }
     swap(() => {
-      if (SP !== OUT) { setSpace(OUT); S.room = null; }
+      S.path = [];
       char.position.set(p.x, heightAt(p.x, p.z), p.z);
       const a = Math.atan2(p.fx - p.x, p.fz - p.z);
       char.rotation.y = a; char.userData.turn = a;
@@ -1553,17 +1543,20 @@
     const hit = ray.intersectObjects(SP.objs.concat(SP.pick), true)[0];
     if (!hit) return;
     let o = hit.object;
-    for (let q = o; q; q = q.parent) if (q.userData.seat && S.room) {   // 방석: 가서 부처님 쪽을 보고 앉음
-      const seat = q.userData.seat, R = SP;
+    for (let q = o; q; q = q.parent) if (q.userData.seat) {   // 방석: 가서 부처님 쪽을 보고 앉음
+      const seat = q.userData.seat, R = roomAt(seat.x, seat.z);
       if (S.busy) return;
       walkTo(seat.x, seat.z, () => { face(R.face[0], R.face[1]); S.sit = true; toast('방석에 앉았습니다. 바닥을 누르면 일어나 걸어갑니다.'); });
       return;
     }
     while (o && !o.userData.place) o = o.parent;
-    if (o && SP === OUT) { goPlace(o.userData.place); return; }
-    if (o && S.room) { const R = SP; walkTo(R.spot[0], R.spot[1], () => face(R.face[0], R.face[1])); return; }
+    if (o) {
+      const id = o.userData.place, R = ROOMS[id];
+      if (R && S.room === id) walkTo(R.spot[0], R.spot[1], () => face(R.face[0], R.face[1]));   // 법당 안: 부처님 앞으로
+      else goPlace(id);
+      return;
+    }
     const x = hit.point.x, z = hit.point.z;
-    if (S.room && z > SP.exitZ - .6 && Math.abs(x) < 2.2) { walkTo(Math.max(-1.5, Math.min(1.5, x)), SP.bounds[3] - .05); return; }   // 문 쪽을 누르면 밖으로
     walkTo(x, z);
   }
   const KEYS = { ArrowUp: 'f', KeyW: 'f', ArrowDown: 'b', KeyS: 'b', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' };
@@ -1599,7 +1592,7 @@
       window.scrollTo({ top: stage.getBoundingClientRect().top + window.scrollY - (top ? top.offsetHeight : 0), behavior: 'smooth' });
     }
     cv.focus({ preventScroll: true });
-    toast('바닥을 눌러 걸어 보세요. 대웅전·관음전·산신각은 누르면 안으로 들어갑니다.');
+    toast(SOFT ? "브라우저의 하드웨어 가속이 꺼져 있어 화면이 느릴 수 있습니다. 설정 → 시스템에서 \"그래픽 가속 사용\"을 켜 주세요." : "바닥을 눌러 걸어 보세요. 대웅전·관음전·산신각은 문으로 걸어 들어갈 수 있습니다.");
   });
 
   /* ── 몸짓: 상황에 맞는 목표 자세를 만들고, 지금 자세를 그쪽으로 부드럽게 섞음 ── */
@@ -1638,7 +1631,6 @@
     applyPose(char, P, dt, k);
   }
   // 스님들: 앉아서 숨쉬며 가끔 합장하고 앉은 채로 절함 / 탑돌이·경내 걷기
-  OUT.npcs = [];
   {
     const a = monk('tour'); a.userData.npc.r = 5.4; out.add(a); OUT.npcs.push(a);
     const b = monk('walk'); b.userData.npc.route = [[-3, 17], [-3, 8], [-9, 8], [-9, 17]]; b.userData.npc.i = 0; b.position.set(-3, 0, 17); out.add(b); OUT.npcs.push(b);
@@ -1670,13 +1662,130 @@
     applyPose(m, P, dt, k);
   }
 
+  /* ── 가볍게 그리기: 움직이지 않는 물건은 같은 재질끼리 한 덩어리로 합쳐 한 번에 그림 (그리는 횟수를 크게 줄여 끊김 없이) ──
+     움직이는 것(사람·종·당목)과 누르는 것(바닥·방석·불상 등 장소)은 그대로 둠 */
+  function mergeStatic(scene, keep) {
+    scene.updateMatrixWorld(true);
+    const buckets = new Map();
+    const mkey = m => [m.type, m.color && m.color.getHexString(), m.map && m.map.uuid, m.emissive && m.emissive.getHexString(), m.emissiveIntensity,
+      m.transparent, m.alphaTest, m.side, m.metalness, m.roughness, m.envMapIntensity, m.flatShading, m.opacity].join('|');
+    const walk = (o, root) => {
+      if (o.userData.npc || o.userData.dyn || keep.has(o)) return;
+      if (o !== scene && (o.userData.place || o.userData.root)) root = o;
+      o.children.slice().forEach(c => walk(c, root));
+      if (!o.isMesh || o.isInstancedMesh || o.userData.place || o.userData.seat || o.children.length) return;
+      const a = o.geometry.attributes;
+      if (!a.position || !a.normal || !a.uv || a.color || Array.isArray(o.material) || o.material.vertexColors) return;
+      const k = root.uuid + '|' + mkey(o.material) + '|' + o.castShadow + o.receiveShadow;
+      if (!buckets.has(k)) buckets.set(k, { root, mat: o.material, cast: o.castShadow, recv: o.receiveShadow, list: [] });
+      buckets.get(k).list.push(o);
+    };
+    walk(scene, scene);
+    const inv = new T.Matrix4(), m4 = new T.Matrix4();
+    const cat = arrs => { const r = new Float32Array(arrs.reduce((s, x) => s + x.length, 0)); let i = 0; arrs.forEach(x => { r.set(x, i); i += x.length; }); return r; };
+    buckets.forEach(b => {
+      if (b.list.length < 2) return;
+      inv.copy(b.root.matrixWorld).invert();
+      const P = [], N = [], U = [];
+      b.list.forEach(o => {
+        const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+        m4.multiplyMatrices(inv, o.matrixWorld); g.applyMatrix4(m4);
+        P.push(g.attributes.position.array); N.push(g.attributes.normal.array); U.push(g.attributes.uv.array);
+        g.dispose(); o.parent.remove(o);
+      });
+      const g = new T.BufferGeometry();
+      g.setAttribute('position', new T.BufferAttribute(cat(P), 3));
+      g.setAttribute('normal', new T.BufferAttribute(cat(N), 3));
+      g.setAttribute('uv', new T.BufferAttribute(cat(U), 2));
+      g.computeBoundingSphere();
+      const mm = new T.Mesh(g, b.mat); mm.castShadow = b.cast; mm.receiveShadow = b.recv; b.root.add(mm);
+    });
+  }
+  bellMesh.userData.dyn = striker.userData.dyn = true;
+  Object.values(ROOMS).forEach(R => { R.scene.userData.root = R.detail.userData.root = true; });
+  mergeStatic(out, new Set([char, ring].concat(OUT.pick)));
+
+  /* ── 2단계 화질: 밝은 빛이 은은하게 번지고(블룸) 화면 가장자리가 살짝 어두워짐(비네트). WebGL2가 안 되면 그냥 그림 ── */
+  const post = (() => {
+    if (!renderer.capabilities.isWebGL2) return null;
+    try {
+      const hf = { type: T.HalfFloatType };
+      const rt = new T.WebGLRenderTarget(4, 4, Object.assign({ samples: PHONE ? 2 : 4 }, hf));
+      const ba = new T.WebGLRenderTarget(4, 4, hf), bb = new T.WebGLRenderTarget(4, 4, hf);
+      const vs = 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+      const mk = (fs, u, tm) => new T.ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: fs, depthTest: false, depthWrite: false, toneMapped: !!tm });
+      // 1) 아주 밝은 곳(촛불·연등·햇빛 반사)만 골라냄
+      const bright = mk(`uniform sampler2D t; varying vec2 vUv;
+void main() { vec3 c = texture2D(t, vUv).rgb; float l = max(max(c.r, c.g), c.b); gl_FragColor = vec4(c * smoothstep(1.05, 2.4, l), 1.); }`, { t: { value: null } });
+      // 2) 작게 줄여 흐리게 번지게 함
+      const blur = mk(`uniform sampler2D t; uniform vec2 d; varying vec2 vUv;
+void main() {
+  vec3 s = texture2D(t, vUv).rgb * .227;
+  s += (texture2D(t, vUv + d * 1.385).rgb + texture2D(t, vUv - d * 1.385).rgb) * .316;
+  s += (texture2D(t, vUv + d * 3.231).rgb + texture2D(t, vUv - d * 3.231).rgb) * .070;
+  gl_FragColor = vec4(s, 1.);
+}`, { t: { value: null }, d: { value: new T.Vector2() } });
+      // 3) 원래 화면 + 번진 빛 + 가장자리 어둡게 → 영화 같은 색 변환(ACES)
+      const comp = mk(`uniform sampler2D t; uniform sampler2D b; uniform float k; uniform float v; varying vec2 vUv;
+void main() {
+  vec3 c = texture2D(t, vUv).rgb + texture2D(b, vUv).rgb * k;
+  vec2 q = vUv - .5; c *= 1. - dot(q, q) * v;
+  gl_FragColor = vec4(c, 1.);
+  #include <tonemapping_fragment>
+  #include <encodings_fragment>
+}`, { t: { value: null }, b: { value: null }, k: { value: .6 }, v: { value: .62 } }, true);
+      const qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new T.Mesh(new T.PlaneGeometry(2, 2), comp);
+      quad.frustumCulled = false; qs.add(quad);
+      const pass = (m, target) => { quad.material = m; renderer.setRenderTarget(target); renderer.render(qs, qc); };
+      const sz = new T.Vector2();
+      let W = 0, H = 0, bw = 1, bh = 1;
+      return {
+        render(scene, cam) {
+          renderer.getDrawingBufferSize(sz);
+          if (sz.x !== W || sz.y !== H) { W = sz.x; H = sz.y; bw = Math.max(1, W >> 2); bh = Math.max(1, H >> 2); rt.setSize(W, H); ba.setSize(bw, bh); bb.setSize(bw, bh); }
+          renderer.setRenderTarget(rt); renderer.render(scene, cam);
+          bright.uniforms.t.value = rt.texture; pass(bright, ba);
+          for (let i = 1; i <= 2; i++) {
+            blur.uniforms.t.value = ba.texture; blur.uniforms.d.value.set(i / bw, 0); pass(blur, bb);
+            blur.uniforms.t.value = bb.texture; blur.uniforms.d.value.set(0, i / bh); pass(blur, ba);
+          }
+          comp.uniforms.t.value = rt.texture; comp.uniforms.b.value = ba.texture; pass(comp, null);
+        },
+      };
+    } catch (e) { return null; }
+  })();
+  let postOK = !!post;
+  function draw() {
+    if (postOK) { try { post.render(out, camera); return; } catch (e) { postOK = false; renderer.setRenderTarget(null); } }
+    renderer.render(out, camera);
+  }
+
   /* ── 매 장면 ── */
   let last = performance.now(), running = false, nearT = 0;
+  // 기기가 버거워하면(2초 평균 40fps 아래) 화질을 한 단계씩 낮춤: 해상도 → 빛 번짐 끄기·그림자 줄이기
+  const perf = { t: 0, n: 0, q: 2, wait: 3 };
+  function lowerQuality() {
+    perf.q--;
+    if (perf.q === 1) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    else {
+      postOK = false; renderer.setPixelRatio(1);
+      sun.shadow.mapSize.set(2048, 2048); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+    }
+    size();
+  }
+  // 브라우저 하드웨어 가속이 꺼져 있으면(그래픽 카드 대신 CPU로 그림) 처음부터 가장 가볍게
+  const SOFT = (() => { try { const gl = renderer.getContext(), x = gl.getExtension("WEBGL_debug_renderer_info"); return !!x && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)); } catch (e) { return false; } })();
+  if (SOFT) { lowerQuality(); lowerQuality(); }
   function frame(now) {
     if (!running) return;
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
+    if (perf.wait > 0) perf.wait -= raw;   // 처음 몇 초(준비 중)는 재지 않음
+    else if (perf.q > 0 && raw < 1) {
+      perf.t += raw; perf.n++;
+      if (perf.t > 2) { if (perf.t / perf.n > 1 / 40) { lowerQuality(); perf.wait = 1.5; } perf.t = perf.n = 0; }
+    }
     update(dt, now);
-    renderer.render(SP.scene, camera);
+    draw();
     requestAnimationFrame(frame);
   }
   function update(dt, now) {
@@ -1716,23 +1825,21 @@
     // 돌 기단·계단 높이를 따라 오르내림
     const gy = heightAt(P.x, P.z);
     P.y += (gy - P.y) * Math.min(1, dt * 14);
-    // 법당 안: 문턱에 닿으면 밖으로 / 바깥: 열린 법당 문에 닿으면 안으로
-    if (S.room && !fading) {
-      if (!S.armExit && P.z < SP.exitZ - .5) S.armExit = true;
-      if (S.armExit && P.z > SP.exitZ && Math.abs(P.x) < 2) exit();
-    } else if (SP === OUT && !fading && S.entered) {
-      const dr = DOORS.find(d => Math.abs(P.x - d.x) < 1 && P.z < d.z + .7 && P.z > d.z - .5);
-      if (dr && S.armDoor) enter(dr.id);
-      else if (!dr && !S.armDoor && DOORS.every(d => Math.hypot(P.x - d.x, P.z - d.z) > 1.8)) S.armDoor = true;
+    // 지금 어느 법당 안에 있는지 (문턱을 넘으면 저절로 바뀜)
+    const nr = roomAt(P.x, P.z), nid = nr ? nr.id : null;
+    if (nid !== S.room) {
+      S.room = nid; outBtn.hidden = !nid; cardId = null;
+      if (nid && S.entered) toast(PLACES[nid].hello);
     }
     let df = char.userData.turn - char.rotation.y;
     df = Math.atan2(Math.sin(df), Math.cos(df));
     char.rotation.y += df * Math.min(1, dt * 10);
     playerPose(dt);
-    (SP.npcs || []).forEach(m => npcPose(m, dt));
+    // 법당 안 꾸밈은 카메라가 가까울 때만 그리고 움직임 (멀리서는 건물 껍데기만)
+    Object.values(ROOMS).forEach(R => { R.detail.visible = S.room === R.id || Math.hypot(camera.position.x - R.door.x, camera.position.z - R.door.z) < 26; });
+    OUT.npcs.forEach(m => { if (!m.parent || m.parent.visible) npcPose(m, dt); });
     // 향 연기: 가늘게 피어올라 퍼지며 사라짐
     smokes.forEach(s => {
-      if (s.sc !== SP.scene) return;
       s.t += dt; s.acc += dt;
       if (s.t < 90 && s.acc > .16) {
         s.acc = 0;
@@ -1773,27 +1880,39 @@
       camera.position.set(4 + Math.sin(a) * 70 * k, 44 * k, -12 + Math.cos(a) * 82 * k);
       camera.lookAt(4, -4, -22);
     } else {
-      const inside = SP !== OUT, dist = inside ? Math.min(S.dist, 6) : S.dist;
+      const R = S.room && ROOMS[S.room], inside = !!R && P.z < R.box[3] - 1.2;   // 문턱을 한 걸음 넘으면 카메라도 따라 들어감
+      const dist = inside ? Math.min(S.dist, 6) : S.dist;
+      const D0 = !inside && DOORS.find(d => Math.abs(P.x - d.x) < 2.6 && P.z > d.z - 2.6 && P.z < d.z + 4.5);
       const by = P.y + 1.35;
       want.set(P.x + Math.sin(S.yaw) * Math.cos(S.pitch) * dist, by + Math.sin(S.pitch) * dist, P.z + Math.cos(S.yaw) * Math.cos(S.pitch) * dist);
       if (inside) {   // 법당 벽·천장 밖으로 나가지 않게 (가까워진 만큼 조금 높여 어깨 너머로 봄)
-        const wx = Math.max(-SP.W / 2 + .5, Math.min(SP.W / 2 - .5, want.x));
-        const wz = Math.max(-SP.D / 2 + .5, Math.min(SP.D / 2 - .3, want.z));
+        const wx = Math.max(R.box[0] + .5, Math.min(R.box[1] - .5, want.x));
+        const dd = R.door, thru = Math.abs(want.x - dd.x) < dd.dw / 2 - .5;   // 문과 일직선이면 열린 문 밖에서 들여다보듯 물러날 수 있음
+        const wz = Math.max(R.box[2] + .5, Math.min(thru ? R.box[3] + 4 : R.box[3] - .3, want.z));
         const lost = Math.hypot(want.x - wx, want.z - wz);
-        want.set(wx, Math.min(SP.H - .8, want.y + lost * .3), wz);
+        let wy = Math.min(R.oy + R.H - .8, want.y + lost * .3);
+        if (wz > R.box[3] - .3) wy = Math.min(wy, dd.ph + dd.dh - .3);
+        want.set(wx, wy, wz);
+      } else if (D0) {   // 법당 문간: 카메라를 문 높이 아래·문 폭 안으로 맞춰 열린 문 너머로 들여다봄
+        want.y = Math.min(want.y, D0.ph + D0.dh - .3);
+        if (want.z > D0.z - .4) want.x = Math.max(D0.x - D0.dw / 2 + .5, Math.min(D0.x + D0.dw / 2 - .5, want.x));
+        else { const Rd = ROOMS[D0.id]; want.x = Math.max(Rd.box[0] + .5, Math.min(Rd.box[1] - .5, want.x)); want.z = Math.max(Rd.box[2] + .5, want.z); }
       } else {   // 바깥: 카메라가 탑·전각 속으로 들어가지 않게 가까이 당김
         const inWall = (x, z) => OUT.walls.some(([a, b, c, d]) => x > a - .3 && x < b + .3 && z > c - .3 && z < d + .3);
         let k = 1;
         if (want.y < P.y + 7) for (let s = .2; s <= 1.001; s += .1) if (inWall(P.x + (want.x - P.x) * s, P.z + (want.z - P.z) * s)) { k = Math.max(.3, s - .12); break; }
         if (k < 1) want.set(P.x + (want.x - P.x) * k, by + (want.y - by) * k + (1 - k) * 2.2, P.z + (want.z - P.z) * k);
       }
+      const snapNow = S.snap;
       if (S.snap) { camera.position.copy(want); S.snap = false; }
       else if (S.intro) { camera.position.lerp(want, Math.min(1, dt * 1.6)); if (camera.position.distanceTo(want) < .3) S.intro = false; }
       else camera.position.lerp(want, Math.min(1, dt * 9));
       S.low = (S.low || 0) + (((S.sit || (S.anim && S.anim.kind === 'bow')) ? 1 : 0) - (S.low || 0)) * Math.min(1, dt * 3);
-      if (inside) look.set(P.x - Math.sin(S.yaw) * 1.2 * (1 - S.low * .6), P.y + 1 + SP.lookY * .35 - S.low * .75, P.z - Math.cos(S.yaw) * 1.2 * (1 - S.low * .6));   // 법당 안: 캐릭터 앞쪽(불단 쪽)을 봄
+      if (inside) look.set(P.x - Math.sin(S.yaw) * 1.2 * (1 - S.low * .6), P.y + 1 + R.lookY * .35 - S.low * .75, P.z - Math.cos(S.yaw) * 1.2 * (1 - S.low * .6));   // 법당 안: 캐릭터 앞쪽(불단 쪽)을 봄
       else look.set(P.x, P.y + 1.25, P.z);
-      camera.lookAt(look);
+      if (snapNow || !S.lookInit) { lookCur.copy(look); S.lookInit = true; }
+      lookCur.lerp(look, Math.min(1, dt * 7));
+      camera.lookAt(lookCur);
       // 안내 카드: 바깥은 가까운 곳, 법당 안은 그 법당
       nearT -= dt;
       if (nearT <= 0) {
@@ -1826,10 +1945,10 @@
   new ResizeObserver(size).observe(stage);
   size();
   let inView = true;
-  function run(on) { if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) running = false; }
+  function run(on) { if (on && !running) { running = true; last = performance.now(); perf.wait = 1; requestAnimationFrame(frame); } else if (!on) running = false; }
   new IntersectionObserver(es => { inView = es[0].isIntersecting; run(inView && !document.hidden); }).observe(stage);
   document.addEventListener('visibilitychange', () => run(inView && !document.hidden));
   renderList();
   run(true);
-  window.JS_VR = { S, PLACES, char, goPlace, walkTo, pray, doAct, update, enter, exit, render: () => renderer.render(SP.scene, camera), camera, space: () => SP };   // 점검용
+  window.JS_VR = { S, PLACES, char, goPlace, walkTo, pray, doAct, update, enter: id => enter(id, true), walkIn: enter, exit, render: draw, camera, room: () => S.room, ROOMS, findPath, blocked, renderer, scene: out };   // 점검용
 })();
